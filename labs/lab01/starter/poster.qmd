@@ -1,0 +1,61 @@
+---
+title: "Your geographic question"
+author:
+  - name: Your name
+    affiliations:
+      - name: Geography and Environmental Systems, UMBC
+format:
+  sciposter-typst:
+    poster:
+      size: "40x30"
+      columns: 3
+      theme: generic
+      base-font-size: 28pt
+      theme-overrides:
+        caption-text-args:
+          size: "28pt"
+      footer:
+        left: "GES 486 / 687"
+        right: "Research in progress"
+---
+
+# Why this place?
+
+Which spatial relationship interests you? Name a process, a location and the people who could use your findings.
+
+# Who made the data?
+
+Identify the collector, purpose, date and geographic unit. Whose labor made these records possible?
+
+# Method
+
+Describe your comparison, denominator, projection and one decision that might change the result.
+
+::: {.col-break}
+:::
+
+# Main map
+
+Replace this paragraph with your QGIS export. Describe the variable, unit and period in the caption.
+
+<!-- Save a map in figures/ and uncomment the next line when ready. -->
+<!-- ![Replace with an interpretive caption.](figures/main-map.png){width="100%"} -->
+
+::: {.takeaway label="Working claim"}
+Write a claim after you have evidence. A result that contradicts your expectation is welcome.
+:::
+
+::: {.col-break}
+:::
+
+# Analysis figure
+
+Use a chart or a second view to test the main map. What changes when you vary one assumption?
+
+# Limits and accountability
+
+Which interpretation is unsupported? Who should review this before circulation? What should stay private?
+
+# Sources and contributors
+
+Credit data producers, collaborators, software, dates and licenses. Provide enough information to recover your sources.

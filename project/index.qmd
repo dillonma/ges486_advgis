@@ -1,0 +1,57 @@
+---
+title: "Individual research poster"
+subtitle: "One question, two critiques and a reproducible argument"
+---
+
+Your poster should change how someone understands a place. You can work on housing, transportation, labor, environmental justice, land use or another geographic problem. The shared Baltimore examples teach methods. Your own project does not have to be about buildings.
+
+[Download the portfolio starter](../downloads/Portfolio.zip){.primary-action}
+
+## Choose a relationship
+
+“Vacancy in Baltimore” identifies a topic. “Do city vacancy notices concentrate among parcels held by repeat owners, and how might inspection practices shape that pattern?” identifies a relationship and a rival explanation. You would need a parcel inventory to construct an ownership denominator, not just a list of notices. Do not publish identifiable household records.
+
+After [Lab 2](../labs/lab02/index.qmd), add a working sentence to your poster notes: “I count ___ among ___. That choice leaves out ___.” If a rate does not suit your project, name the records eligible to enter your comparison instead. Revisit that choice in the proposal.
+
+## Milestones {#assessment}
+
+Each number below is a percentage point toward the course grade. The five pieces total **50 points**.
+
+### Proposal · {{< var proposal >}} · 10 points
+
+Submit one page. Name your question and audience (2), the process and a competing explanation (2), two feasible data sources and their producers (2), a geographic unit and comparison (2), and an ethical risk with a concrete response (2).
+
+### First draft · {{< var first >}} · 10 points
+
+Bring a rendered poster with a specific question (2), a working map (3), an account of how the data were made and who is missing (3), and the comparison you will test next (2). Label unfinished claims as questions. The room should be able to tell you what would make the argument stronger.
+
+### Full draft · {{< var full >}} · 10 points
+
+Show a claim with supporting evidence (3), a main map finished in QGIS (3), a second analytical figure or sensitivity test (2), and readable labels, credits and limits (2). Bring the whole page, not a collection of files.
+
+### Peer critique · {{< var critique >}} · 5 points
+
+Review two posters. For each, restate the argument in your own words, identify a spatial or statistical assumption, and recommend one specific change to the figure or caption (2 points per review). Then explain one revision you will make to your own work (1).
+
+### Final poster and files · 15 points
+
+Present at the **{{< var showcase >}}** showcase. Final files: {{< var final >}}
+
+- **Geographic argument (4):** connect a mapped relation to a process and consider a plausible alternative.
+- **Analysis (4):** justify scale, units and method. Show what changes when you vary an assumption.
+- **Cartography (3):** establish hierarchy, balance and legibility. State what color, area or height encodes.
+- **Reproducibility (2):** submit the PDF, source, analysis, QGIS project, exported figures, permitted inputs and a short README. A peer should be able to rerun the analysis and follow any manual export steps.
+- **Accountability (2):** credit sources and contributors. Explain uncertainty, omissions and one distribution decision.
+
+**GES 687:** Include a two-page methods and positionality memo drawing on Carter and Wyly. Explain why you retained one method and rejected another, how your position affects interpretation and who could challenge your claim. The memo supplies evidence for the analysis and accountability criteria, not extra points.
+
+## Prepare the page
+
+Use the supplied 40 × 30 inch landscape template. Aim for at least 28 pt for body text and labels at the final size. Confirm that the PDF is one page. A screen presentation is sufficient. If you plan to apply to [URCAD](https://ur.umbc.edu/urcad/resources/posters-guidelines/), check its current eligibility, format and printing rules separately.
+
+1. Export only the map composition from QGIS to `figures/main-map.png`. Keep the QGIS project and style settings.
+2. In `poster.qmd` replace the prompt in the middle column. Remove the surrounding HTML comment markers on the image line. Add an interpretive caption with unit, date and source.
+3. Render again. Check the actual PDF for cropped legends and text, including captions inside images. Do not squeeze the whole argument into a smaller font.
+4. Ask a classmate to read the poster for 30 seconds. Can they identify the claim, evidence and a limitation?
+
+Use the [lab sequence](../labs/index.qmd) to decide what to carry forward. A well-supported decision to omit a 3D view is good cartography.

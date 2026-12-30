@@ -1,0 +1,111 @@
+---
+title: "The vertical city"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  message: false
+---
+
+## Before looking
+
+What do you expect to see in a skyline of Downtown and Upper Fells Point? What evidence would change your mind?
+
+```{r}
+library(sf)
+library(dplyr)
+source("R/windows.R")
+source("R/oblique.R")
+b <- st_read("data/buildings.geojson", quiet = TRUE) |>
+  st_transform(26985)
+stopifnot(!anyDuplicated(b$id), all(st_is_valid(b)))
+squares <- make_windows()
+b$window <- assign_window(b, squares)
+stopifnot(!anyNA(b$window))
+```
+
+## A coverage audit
+
+Read `data/README.md`. A source can report a height that was modelled rather than surveyed.
+
+```{r}
+b <- b |> mutate(reported = !is.na(height_m) & height_m > 0)
+audit <- b |> st_drop_geometry() |>
+  group_by(window) |>
+  summarise(footprints = n(), supplied = sum(reported),
+            pct = round(100 * supplied / footprints, 1))
+audit
+table(b$window, b$height_src, useNA = "ifany")
+```
+
+What is the unit of this table? Why would ranking the three places by supplied counts alone be misleading?
+
+## Build a sensitivity test
+
+The scenario below is a deliberate assumption, not an estimate validated in Baltimore. Set `metres_per_floor` to a different defensible value for a second render. Keep a record of both runs.
+
+```{r}
+metres_per_floor <- 3
+b <- b |> mutate(
+  basis = case_when(reported ~ "Supplied",
+                    !is.na(floors) & floors > 0 ~ "Floor scenario",
+                    TRUE ~ "Unknown"),
+  scenario_m = case_when(reported ~ height_m,
+                         basis == "Floor scenario" ~ floors * metres_per_floor,
+                         TRUE ~ NA_real_)
+)
+table(b$window, b$basis)
+# Your turn: group by window, then compare the sum of height times
+# footprint area before and after the scenario. State the units and
+# what you excluded. Is this a valid measure of housing supply?
+```
+
+## Send layers to QGIS
+
+Close the GeoPackage in QGIS before running this chunk again. The export replaces these named layers, not your separate QGIS project.
+
+```{r}
+dir.create("output", showWarnings = FALSE)
+layers <- list(footprints = b, windows = squares,
+               supplied = filter(b, reported),
+               scenario = filter(b, !is.na(scenario_m)))
+for (nm in names(layers)) {
+  st_write(layers[[nm]], "output/city.gpkg", layer = nm,
+           append = FALSE, quiet = TRUE)
+}
+st_layers("output/city.gpkg")
+write.csv(audit, "output/coverage.csv", row.names = FALSE)
+```
+
+## A view to check against QGIS
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-cap: "Downtown. Teal prisms use supplied heights. Gray footprints lack a supplied height. Looking obliquely, not to map scale."
+oblique(b, place = "Downtown", field = "height_m")
+```
+
+Try `place = "Upper Fells Point"` and `field = "scenario_m"`. The second view adds ochre prisms only where a floor count substitutes for a missing height. Keep the same camera for a fair comparison.
+
+## My two views
+
+Save your QGIS exports beside this file in `figures/`. Remove the comment markers around each image after it exists and replace both captions.
+
+<!-- ![Plan: name the place, unit and denominator.](figures/plan.png) -->
+
+<!-- ![Oblique: state field, view direction and missingness.](figures/scene.png) -->
+
+## My claim
+
+In 120 to 180 words compare two windows. Identify one conclusion the data support, one they do not, and one source you would consult to study ownership, investment or care work. Which view belongs on your poster? Why?
+
+## Reading response
+
+Use Kwan to discuss one choice of viewpoint, symbol or layer. Whose perspective might change your decision?
+
+## Sources
+
+Overture Maps Foundation, 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints. [ODbL and attribution](https://docs.overturemaps.org/attribution/) and [field definitions](https://docs.overturemaps.org/schema/reference/buildings/building/).

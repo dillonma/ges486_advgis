@@ -1,0 +1,68 @@
+---
+title: "Who appears in a skyline?"
+subtitle: "Lab 1 · RStudio, Quarto and the beginnings of a poster"
+---
+
+**Due {{< var labone >}}** · 3 lab points · Submit through Blackboard.
+
+[Download Portfolio.zip](../../downloads/Portfolio.zip){.primary-action} [Lecture slides (.pptx)](../../slides/01-thinking-geographically.pptx){.next-action}
+
+Maybe you know a block well enough to notice when a building is missing from a map. What if the map includes the footprint, but the database lacks its height? Start with a simple table. You’ll come back to the buildings in [Lab 6](../vertical-city/index.qmd).
+
+## Before class
+
+Install [R](https://cran.r-project.org/) first, then [RStudio Desktop](https://posit.co/download/rstudio-desktop/) and [Quarto](https://quarto.org/docs/get-started/). On a lab computer, check what is already installed. In the RStudio Console, run the following once if these packages are missing. Do not put installation commands inside your notebook.
+
+```r
+install.packages(c("knitr", "rmarkdown"))
+```
+
+Next week’s [Lab 2](../lab02/index.qmd) includes the Census data. Request a [Census API key](https://api.census.gov/data/key_signup.html) privately only if you plan to try the optional live query. Never put it in your notebook, ZIP, screenshot or public repository.
+
+## Open the project · 10 minutes
+
+1. Download and extract the entire ZIP. Move **Portfolio** somewhere you can find it next week.
+2. Open `Portfolio.Rproj`. The project name should appear in the upper right. Open `lab01.qmd` from the Files pane. Choose Source if you want your screen to match the example.
+3. In the Console run `file.exists("data/windows.csv")`. If it says `FALSE`, find the extracted project rather than rewriting the path to point at your own computer.
+
+![RStudio with the notebook in Source, code in the Console, one table in the Environment and the project files at right.](../../assets/rstudio.jpg){fig-alt="RStudio project Portfolio with Render above the editor and lab01.qmd open. The Files pane includes data, _extensions and poster.qmd."}
+
+## Read the three rows · 20 minutes
+
+Open `data/README.md`. Tell a partner what a row counts. Run the first chunk with the small green triangle, then the next chunk. The `<-` operator stores a result. The `$` operator selects one column. The Console is a place to experiment. Save the commands that matter in your notebook.
+
+```r
+windows <- read.csv("data/windows.csv")
+windows$footprints
+sum(windows$footprints)
+```
+
+Each square is 600 m on a side. A footprint is assigned by a point inside it, so its edges can cross the dotted line. The squares are samples, not official boundaries.
+
+![Downtown, Harbor East and Upper Fells Point, from left to right. Teal marks supplied heights. Gray marks footprints without a height. North is up.](../../assets/windows.png){fig-alt="Three equal squares contain 177, 96 and 1,851 footprints. The last contains many more small, gray footprints."}
+
+**Your turn.** Replace `NA_real_` in the last chunk with a calculation using the two relevant columns. Compute a percentage for each row, not one percentage for the entire table. Check that your results lie between 0 and 100. Compare two windows using both counts and shares. Would a blank entry tell you whether anyone lives there?
+
+## Render and break something · 15 minutes
+
+1. Replace the author and write your interpretation. Save. Use **Render** to produce `lab01.html`. Open it outside RStudio.
+2. Change the input path from `windows.csv` to `window.csv` and render again. Read the first useful error with a partner. Restore the correct path.
+3. Restart R and render without running code in the Console first. If it fails, look for an object you created interactively but never defined in the document.
+
+[Quarto’s RStudio tutorial](https://quarto.org/docs/get-started/hello/rstudio.html) and [Posit’s project guide](https://docs.posit.co/ide/user/ide/guide/code/projects.html) show these controls.
+
+## Give your poster a question · 25 minutes
+
+Open `poster.qmd`. Replace the title and author, then write a paragraph under **Why this place?** Name a social or environmental process, a spatial comparison, and someone who might use or challenge your result. Change one more section to name a source and something it cannot tell you. Leave the other prompts intact.
+
+Render the poster. Check for **one landscape PDF page, 40 × 30 inches**. The starter includes the [sciposter extension](https://github.com/chrischizinski/quarto-sciposter). If the format is missing, restore the entire `_extensions` folder before trying again. Do not install a different template.
+
+## Submit · 5 minutes
+
+Zip the project folder with both source files, data, extension, rendered HTML and poster PDF. Include your short response to this week’s reading in the notebook. Keep your editable copy for the [next milestone](../../project/index.qmd).
+
+- **1 point:** the notebook renders in a fresh session using a relative path.
+- **1 point:** your two-window comparison uses correct denominators and distinguishes missing data from absence.
+- **1 point:** your poster renders and identifies a question, audience and data limitation.
+
+**Data:** [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), release 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints under ODbL 1.0.

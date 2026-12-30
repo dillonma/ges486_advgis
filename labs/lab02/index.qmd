@@ -1,0 +1,116 @@
+---
+title: "Who gets counted?"
+subtitle: "Lab 2 · Rental housing, census tracts and the choice of a denominator"
+---
+
+**Due {{< var labtwo >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
+
+[Download Tenure.zip](../../downloads/Tenure.zip){.primary-action} [Lecture slides (.pptx)](../../slides/02-who-gets-counted.pptx){.next-action}
+
+A Baltimore tenant union has enough volunteers to start in one tract this evening. One organizer wants to reach the largest possible number of renter households. Another wants to start where renting is most common. Would you send them to the same place?
+
+## Encounter: choose a tract
+
+![Central Baltimore City, north up. Teal marks the two options, not how many people rent. Boundaries: [U.S. Census Bureau, 2024 TIGER/Line](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/).](../../assets/tenure-tracts.png){fig-alt="Tract 402 touches the northwest part of tract 2201. Both are highlighted against nearby tracts." width="82%"}
+
+| Census tract | Renter-occupied units | All occupied units |
+|:--|--:|--:|
+| 2201 | 1,835 | 2,805 |
+| 402 | 517 | 531 |
+
+Source: U.S. Census Bureau, [2020–2024 American Community Survey (ACS), table B25003](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003). These are estimates for one five-year period.
+
+1. Pick a tract using only the renter count. Write down what you think that number tells the organizers.
+2. In the RStudio Console, calculate `100 * renter / occupied` with the numbers from each row. Do not type the thousands separators.
+3. Compare your choices. Name one condition that could prevent volunteers from reaching households in either tract. Keep your prediction for the notebook.
+
+## Demonstrate: rebuild the comparison
+
+Extract **Tenure** and open `Tenure.Rproj`, then `lab02.qmd` in RStudio Desktop, **Source** mode. Use R 4.1 or later. If needed, run `install.packages(c("dplyr", "ggplot2"))` once in the Console. You also need knitr and rmarkdown from [Lab 1](../lab01/index.qmd). The data are included. You can finish the entire assignment without an API key.
+
+### Check the records
+
+Read `data/README.md` alongside the [Census field definitions](https://api.census.gov/data/2024/acs/acs5/groups/B25003.html). Identify the universe, the set of units eligible for this table, and distinguish it from the geography of a row. The estimates refer to housing units, not people. Run the setup and import chunks, then add checks such as:
+
+```r
+nrow(housing)
+n_distinct(housing$GEOID)
+all(grepl("^24510[0-9]{6}$", housing$GEOID))
+all(housing$owner + housing$renter == housing$occupied)
+```
+
+Expect 199 distinct 11-character tract keys, one for each row. The prefix `24510` selects Baltimore City, not Baltimore County. Keep both the short label and full ID as text. The short label alone is not a national key.
+
+![RStudio Desktop after import. Check the project name, the notebook in Source and the object in Environment.](../../assets/tenure-rstudio.jpg){fig-alt="Tenure project with lab02.qmd open, housing listed as 199 observations and eight variables, and the Console showing the row and key checks."}
+
+### Find a fraction that fails
+
+Type this in the audit chunk. The pipe `|>` passes a result to the next function. The single `|` inside the test means “or.”
+
+```r
+housing |>
+  filter(is.na(occupied) | occupied <= 0) |>
+  select(GEOID, tract, occupied, renter)
+```
+
+Compare `0 / 0` with `0 / 100` in the Console. Explain why mapping both values as 0% would be misleading. If a negative code appears, consult the data dictionary before proceeding.
+
+Use [mutate()](https://dplyr.tidyverse.org/reference/mutate.html) to add a percentage called `pct` to a new object called `city`. Inside the calculation, [na_if(occupied, 0)](https://dplyr.tidyverse.org/reference/na_if.html) turns a zero divisor into a missing value without changing the original count. Keep the entire row. Report the number of missing shares and check that every defined share lies between 0 and 100. Round only for display.
+
+### Make two charts
+
+Use the two full IDs supplied in the notebook. Create a smaller object with `pair <- city |> filter(GEOID %in% ids)`. Check that it contains exactly two rows. Print tract, renter, occupied and pct together.
+
+```r
+ggplot(pair, aes(tract, renter)) +
+  geom_col(fill = "#006860", width = 0.6) +
+  labs(x = "Census tract", y = "Renter-occupied units") +
+  theme_minimal(base_size = 15)
+```
+
+1. Make a second chart for `pct`. Keep tract order fixed, label the new axis and use a 0 to 100 scale. Do not put two units on one axis.
+2. Compare your charts with `ggplot(pair, aes(tract)) + geom_bar()`. Why do two bars of height one appear? See the [ggplot2 distinction between counting and plotting values](https://ggplot2.tidyverse.org/reference/geom_bar.html).
+3. Write a caption naming the source, period, table, geography, denominator and one unsupported inference. Describe the estimates without claiming a statistically significant difference.
+
+## Critique: revise your claim
+
+Consider an apartment occupied without rent, with its owner living elsewhere. Where does the [ACS tenure definition](https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf) put it? What happens to a vacant apartment or a bed in group quarters? Revise the sentence “97.4% of people in tract 402 pay rent and face eviction.” Identify each claim the table cannot support.
+
+A single landlord could own many units. A tenant might lose a day’s wages waiting for a repair. Pick one of those relationships. Name evidence you would need beyond B25003 and explain how you would protect the people involved.
+
+### Wednesday studio
+
+Choose **two other tracts** with positive occupied totals. Predict the ordering, then report their counts and shares. The order need not reverse. Decide which measure, if either, you would recommend to the union. Explain the limits of judging a whole city from selected pairs.
+
+For your [poster](../../project/index.qmd), finish: “I count ___ among ___. That choice leaves out ___. To understand ___, I would also need ___.” Use your own topic, even if it has nothing to do with housing.
+
+**Reading response, scored separately.** Read [D’Ignazio and Klein, chapter 4](https://data-feminism.mitpress.mit.edu/pub/h1w0nbqp/release/2) and [Walker, chapters 2 and 3](https://walker-data.com/census-r/). Name a specific argument, identify the decision it challenges and show how it changed a category, label or claim in your work.
+
+## Submit and keep a copy
+
+Export the full `city` table to `output/tracts.csv` using `write.csv()` with `row.names = FALSE`. Read the file back with the same `colClasses`. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.
+
+Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for [Lab 3](../index.qmd#lab3). A count’s margin of error is in housing units. It does not become a margin in percentage points.
+
+| Point | What to show |
+|:--|:--|
+| Workflow · 1 | A portable render, two labeled charts and a complete table that can be read back. |
+| Check · 1 | Unique text keys, a defensible zero rule and a second tract comparison. |
+| Interpretation · 1 | A caption, outreach decision, missing relationship and revised sentence for your poster. |
+
+## Optional: trace the download
+
+The [course extraction script](https://github.com/dillonma/ges486_advgis/blob/main/data_prep/tenure.R) reads the Census summary file without a key. If you already have a Census key configured privately, use [Walker’s get_acs() guide](https://walker-data.com/tidycensus/reference/get_acs.html) to compare the same fields. Run this separately, not during projection or in your submitted notebook. The live query is not graded.
+
+```r
+api_check <- tidycensus::get_acs(
+  geography = "tract", state = "24", county = "510",
+  variables = c(occupied = "B25003_001", owner = "B25003_002",
+                renter = "B25003_003"),
+  year = 2024, survey = "acs5", output = "wide",
+  geometry = FALSE
+)
+setequal(api_check$GEOID, housing$GEOID)
+```
+
+Use the supplied CSV for submission. Never paste a key into code, screenshots or files you share.

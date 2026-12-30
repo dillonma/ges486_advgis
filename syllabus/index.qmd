@@ -1,0 +1,70 @@
+---
+title: "Syllabus"
+subtitle: "Advanced Applications of Geographic Information Systems"
+---
+
+[GES 486](https://umbc.edu/academics/courses/ges-486/) and [GES 687](https://umbc.edu/academics/courses/ges-687/) · **{{< var term >}}** · 3 credits · {{< var meeting >}} · {{< var room >}}
+
+**Instructor:** {{< var instructor >}} (he/him) · [{{< var contact >}}](mailto:dillonm@umbc.edu)  
+**Office hours:** {{< var office >}}  
+**Preparation:** GES 486 requires a C or better in GES 386. Bring your desktop GIS skills. We’ll start R together.
+
+## What you will learn
+
+A concentration of vacant building notices can tell us something about the city’s enforcement practices. It cannot, by itself, explain why capital left a block, who keeps homes habitable or how tenants experience the threat of displacement. Those distinctions shape which records we join, how we define a neighborhood and whether we publish a map at all.
+
+By the showcase you will be able to:
+
+- Build a portable RStudio project that renders a Quarto analysis from documented inputs.
+- Choose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.
+- Interpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.
+- Finish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.
+- Present an individual research poster that makes a geographic argument, names the labor behind its data and addresses foreseeable harms.
+
+## How we work
+
+We start with a geographic problem you can try on your own computer. You might compare two Baltimore blocks, diagnose a missing file or decide whether a gray footprint means a vacant home. Save your first attempt, even if the code fails. We will work through it live and compare the claims our different choices support.
+
+Mondays combine discussion with live coding. Wednesdays move from a short exercise into project studio. Bring your working folder and a question. During the self-paced week, use the assigned notebook and Blackboard discussion instead of attending a regular meeting.
+
+Start with [R](https://cran.r-project.org/), [RStudio Desktop](https://posit.co/download/rstudio-desktop/) and [Quarto](https://quarto.org/docs/get-started/). We use RStudio Desktop in Source mode for all live coding and screenshots. Install [QGIS](https://qgis.org/download/) by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.
+
+Use [Blackboard](https://my3.my.umbc.edu/go/blackboard) for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.
+
+## Readings
+
+Use David O’Sullivan’s [Computing Geographically](https://www.routledge.com/Computing-Geographically-Bridging-Giscience-and-Geography/OSullivan/p/book/9781462553938) as our core text. Walker refers to [Analyzing US Census Data](https://walker-data.com/census-r/). Online references include [R for Data Science](https://r4ds.hadley.nz/) and [Geocomputation with R](https://r.geocompx.org/). Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code.
+
+## Schedule {#calendar}
+
+{{< include _calendar.md >}}
+
+The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-calendar/) lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2.
+
+## Grading {#grading}
+
+| Work | Course weight | Evidence |
+|:--|--:|:--|
+| Ten labs | 30% | 3 points each: a working workflow, an analytical check and an interpretation for the poster. |
+| Reading responses | 10% | Ten short responses, one per lab. Use a reading to challenge a choice in that lab. |
+| Studio participation | 10% | Attend prepared, share a specific problem and help a peer test a solution. Contact me if you need another way to participate. |
+| Individual poster | 50% | Proposal 10, first draft 10, full draft 10, written peer critique 5, final poster and reproducible files 15. See the [rubric](../project/index.qmd#assessment). |
+
+The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.
+
+**GES 486 letter-grade thresholds:** A 90%, B 80%, C 70%, D 60%, F below 60%.  
+**GES 687 thresholds (draft):** A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation.
+
+## Expectations and support
+
+**Deadlines.** Work through the labs in order. Lab submissions are due Friday of the assigned week at 11:59 p.m. Eastern unless the schedule specifies a class critique. Bring critique materials to the start of class. Late work loses 5% for each 24-hour period after the deadline. Request an extension before the deadline when possible. Contact me promptly if unexpected circumstances intervene.
+
+**Academic integrity.** Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Fabrication, plagiarism, cheating and helping someone misrepresent work violate [UMBC’s academic conduct policy](https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.03%20Undergraduate%20Student%20Academic%20Conduct%20Policy.pdf).
+
+**Care in mapping.** Do not publish a tenant’s address, a shelter location, a sensitive interview transcript or an API key. Choose an appropriate level of aggregation and discuss risks before collecting personal information. You do not have to disclose a personal experience to complete a project.
+
+## University notices and resources
+
+The following language comes from the [UMBC Office of Equity and Civil Rights, 2026–27](https://ecr.umbc.edu/sample-title-ix-responsible-employee-syllabus-language/).
+
+{{< include _campus.md >}}

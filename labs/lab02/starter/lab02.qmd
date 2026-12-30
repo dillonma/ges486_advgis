@@ -1,0 +1,91 @@
+---
+title: "Who gets counted?"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+editor: source
+execute:
+  message: false
+---
+
+## A decision before the calculation
+
+A tenant union can visit one tract first. I would start in ... because ... . If the goal changed to ... I would reconsider.
+
+```{r}
+#| label: setup
+library(dplyr)
+library(ggplot2)
+dir.create("output", showWarnings = FALSE)
+```
+
+## Read one row per tract
+
+```{r}
+#| label: import
+types <- c(GEOID = "character", tract = "character")
+housing <- read.csv("data/tenure.csv", colClasses = types)
+head(housing, 3)
+# Check the number of rows, distinct keys, key width and tenure totals.
+```
+
+One row represents ... . The universe of B25003 is ... . I checked ... .
+
+## Test a denominator
+
+```{r}
+#| label: audit
+# Find all nonpositive or missing denominators before calculating a share.
+# Create city with a pct column. Leave undefined shares as NA.
+# Count the rows again and inspect the percentage range.
+```
+
+For a tract with ... I chose ... because ... .
+
+## Compare the same places twice
+
+```{r}
+#| label: compare
+ids <- c("24510220100", "24510040200")
+# Filter city using the two IDs. Print the label, count, denominator and share.
+```
+
+```{r}
+#| label: counts
+#| fig-width: 7
+#| fig-height: 3
+# Draw the count chart. Give the vertical axis a unit.
+```
+
+```{r}
+#| label: shares
+#| fig-width: 7
+#| fig-height: 3
+# Draw the share chart. Keep the tract order and set the scale to 0 through 100.
+```
+
+Caption: [comparison, survey, table, period, geography, universe and one limit].
+
+## A different pair and my poster
+
+```{r}
+#| label: transfer
+# Choose two other tracts with positive denominators. Test your prediction.
+```
+
+What happened to the order? Which measure fits the proposed use? Whose relationship to housing remains invisible? What additional evidence would help?
+
+For my own poster, I would count ... among ... . This leaves out ... .
+
+## Reading response
+
+Name the passage and explain a change you made to a label, denominator or claim because of it.
+
+## Carry the full table to Lab 3
+
+```{r}
+#| label: export
+# Save city (not the pair) as output/tracts.csv without row numbers.
+# Read it back with the same column types and check IDs, rows and MOE columns.
+```

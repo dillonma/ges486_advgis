@@ -1,0 +1,55 @@
+---
+pagetitle: "Advanced GIS"
+page-layout: full
+toc: false
+---
+
+::::: {.opening}
+::: {.intro-copy}
+[{{< var term >}} · UMBC]{.eyebrow}
+
+# Advanced GIS {.unlisted}
+
+Who appears in a skyline? In this course you’ll investigate how people produce spatial data, whose work disappears from the map and what a geographic argument can establish.
+
+[Start Lab 1](labs/lab01/index.qmd){.primary-action} [View the syllabus](syllabus/index.qmd){.next-action}
+:::
+
+::: {.intro-map}
+![](assets/downtown.png){fig-alt="Parallel view of Downtown Baltimore. Only the 45 footprints with supplied heights rise above the 132 gray footprints."}
+
+[Downtown Baltimore.]{.accent} Of 177 footprints in this sample, only 45 have a height in the [Overture record](https://docs.overturemaps.org/attribution/). The other 132 remain flat.
+:::
+:::::
+
+::::: {.below-fold}
+## One poster, built over the semester
+
+:::: {.pathway}
+::: {.route}
+### Start in RStudio
+
+Open a project, compare three Baltimore samples and render your first Quarto document. Put your own research question on the poster in the first week.
+
+[Lab 1 and slides](labs/lab01/index.qmd)
+:::
+::: {.route}
+### Finish a map in QGIS
+
+Carry the same records from R into QGIS. Build a plan and a three-dimensional view, then decide which tells the more defensible story.
+
+[The vertical city](labs/vertical-city/index.qmd)
+:::
+::: {.route}
+### Defend your argument
+
+Develop the evidence, test another explanation and use peer critique to revise. A screen presentation is enough. No paid printing required.
+
+[Milestones and rubric](project/index.qmd)
+:::
+::::
+:::::
+
+::: {.source-credit}
+Map: © OpenStreetMap contributors, Overture Maps Foundation and Microsoft Global ML Building Footprints, [ODbL](https://docs.overturemaps.org/attribution/). December 2026 release. Simplified R rendering of a 600 m square, not a neighborhood boundary.
+:::

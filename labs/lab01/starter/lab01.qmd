@@ -1,0 +1,51 @@
+---
+title: "Whose Baltimore appears in a skyline?"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+## What can we count?
+
+Each row describes a 600 m square in Baltimore. Read `data/README.md` before interpreting these records.
+
+```{r}
+windows <- read.csv("data/windows.csv")
+windows
+```
+
+## Build a denominator
+
+Run this chunk. Identify the numerator and denominator with a partner.
+
+```{r}
+total <- sum(windows$footprints)
+known <- sum(windows$with_height)
+round(100 * known / total, 1)
+```
+
+Across all three squares, `r known` of `r total` records have a positive height.
+
+## Compare two places
+
+```{r}
+# Replace NA with a calculation using the two columns, not the totals.
+windows$percent <- NA_real_
+windows
+```
+
+Which two squares would look most different if a map omitted every missing height? Include both denominators. Explain why a missing height is not an empty property.
+
+## My project
+
+Write a question about a process, a place and a relation. Who might use the answer? Name a data producer and a group whose work or experience their records might omit. Move your question and audience into `poster.qmd`.
+
+## Reading response
+
+Use this week’s reading to question one choice in your comparison. What did you do differently as a result?
+
+## Source
+
+[Overture Maps Foundation](https://docs.overturemaps.org/attribution/), 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints, ODbL 1.0.
