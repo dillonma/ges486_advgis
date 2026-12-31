@@ -16,6 +16,7 @@ A concentration of vacant building notices can tell us something about the cityâ
 By the showcase you will be able to:
 
 - Build a portable RStudio project that renders a Quarto analysis from documented inputs.
+- Acquire and screen a satellite image, align grids and test how resolution, boundaries and weighting affect a claim about heat.
 - Choose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.
 - Interpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.
 - Finish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.
@@ -30,6 +31,8 @@ Mondays combine discussion with live coding. Wednesdays move from a short exerci
 Start with [R](https://cran.r-project.org/), [RStudio Desktop](https://posit.co/download/rstudio-desktop/) and [Quarto](https://quarto.org/docs/get-started/). We use RStudio Desktop in Source mode for all live coding and screenshots. Install [QGIS](https://qgis.org/download/) by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.
 
 Use [Blackboard](https://my3.my.umbc.edu/go/blackboard) for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.
+
+Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyoneâ€™s personal exposure.
 
 ## Readings
 

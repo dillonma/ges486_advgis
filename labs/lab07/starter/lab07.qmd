@@ -1,0 +1,93 @@
+---
+title: "How hot is Baltimore?"
+subtitle: "Lab 7 | Audit a Landsat overpass"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+  fig-width: 8
+  fig-height: 5
+---
+
+## Encounter: the coldest cell
+
+Run this chunk. What might explain the minimum? Record a prediction before opening the quality band.
+
+```{r}
+#| label: setup
+library(terra)
+source("R/acquire.R")
+source("R/flags.R")
+dir.create("output", showWarnings = FALSE)
+scene <- open_scene()
+city <- vect("data/zones.gpkg", layer = "city")
+dim(scene)
+res(scene)
+global(scene$thermal_dn * 0.00341802 + 149 - 273.15,
+       "min", na.rm = TRUE)
+```
+
+## Find and inspect the scene
+
+From the Console only, try `source("R/get-scene.R")` once. Record live or archived, item ID, acquisition time, percent cloud and why you would not just pick the newest scene. The notebook uses the same pinned item offline.
+
+```{r}
+#| label: inspect
+meta <- jsonlite::read_json("data/scene.json")
+meta$id
+head(read.csv("data/candidates.csv"), 3)
+# Add extent, origin, CRS and range checks. Compare city and scene.
+# Crop with snap = "out", then mask by cell center. Call the result x.
+```
+
+## Screen the digital numbers
+
+```{r}
+#| label: screen
+# bad <- flag(x$qa_pixel, 0:5)
+# Distinguish water (bit 7) from bad retrievals and thermal fill.
+# Build a logical rule, scale to Celsius, and name the result temp.
+# Compare unscreened and screened ranges and counts in the city.
+```
+
+Why did the minimum change? Give two reasons a blank cell may not be a cool place.
+
+## Compare the same land
+
+```{r}
+#| label: index
+# Scale red and near infrared before computing NDVI.
+# Guard the denominator. Name the result ndvi and count shared cells.
+# Map temp and ndvi side by side. State your comparison rule.
+```
+
+```{r}
+#| label: scale
+# Compare low and high NDVI bins using zonal().
+# Compare the maximum with a 3 by 3 block mean. What is its cell size?
+```
+
+## Hand off to Lab 8
+
+```{r}
+#| label: export
+# Uncomment after you have created both layers.
+# surface <- c(temp, ndvi)
+# names(surface) <- c("temp_c", "ndvi")
+# writeRaster(surface, "output/surface.tif", overwrite = TRUE, datatype = "FLT4S")
+# again <- rast("output/surface.tif")
+# stopifnot(compareGeom(surface, again), identical(names(surface), names(again)))
+# stopifnot(compareGeom(again[[1]], rast("data/restart.tif")[[1]]))
+```
+
+## Critique and poster transfer
+
+Replace this with your dated caption and a note for the worker center. What can the sensor see? What would you need to ask workers before designating a site unsafe? Name a change to your own poster.
+
+## Reading response and credits
+
+Use one specific passage to revisit a choice. Credit data, code and help. Consult `data/README.md` and [the assignment](https://dillonma.github.io/ges486_advgis/labs/lab07/).

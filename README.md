@@ -4,12 +4,13 @@ Students start an individual research poster in RStudio and Quarto in the first 
 
 ## Spring 2027
 
-This is the reusable course base. [Lab 1](labs/lab01/index.qmd), [Lab 2](labs/lab02/index.qmd) and [Lab 6](labs/vertical-city/index.qmd) have full instructions, portable projects, data, slide decks and grading criteria. The [other seven labs](labs/index.qmd) are briefs, not complete teaching units. See the [syllabus](syllabus/index.qmd) and [poster milestones](project/index.qmd).
+This is the reusable course base. [Lab 1](labs/lab01/index.qmd), [Lab 2](labs/lab02/index.qmd), [Lab 6](labs/vertical-city/index.qmd), [Lab 7](labs/lab07/index.qmd) and [Lab 8](labs/lab08/index.qmd) have full instructions, portable projects, data, slides and grading criteria. [Labs 3–5, 9 and 10](labs/index.qmd) are briefs. See the [syllabus](syllabus/index.qmd) and [poster milestones](project/index.qmd).
 
 - **Course site:** [GitHub Pages](https://dillonma.github.io/ges486_advgis/) serves `docs/` from `main`.
 - **Classroom:** Use RStudio Desktop in Source mode for the live demonstrations. Each lecture starts with a short problem students try on their own computer before the walkthrough.
 - **Positron (optional):** If you already use [Positron for Quarto](https://positron.posit.co/quarto), you can use it for independent work. We teach, demonstrate and troubleshoot in RStudio Desktop, Source mode. You do not need to install a second editor.
-- **Instructor material:** keep solutions, keys and student work out of this public repository, including branches and commit history. Use only the student edition of each PowerPoint. The build checks for the teaching scripts’ standard cues, but read through all notes and comments before committing. The three class projects need no credentials.
+- **Instructor material:** keep solutions, keys and student work out of this public repository, including branches and commit history. Use only the student edition of each PowerPoint. The build checks for the teaching scripts’ standard cues, but read through all notes and comments before committing. None of the class projects require credentials.
+- **Raster sequence:** open the same [Heat project](labs/lab07/starter/) both weeks. Use `source("R/get-scene.R")` once in the Console for the automated Landsat search and download. Both notebooks render offline. If you missed the first week, Lab 8 has a recovery raster.
 
 ## Build and check
 
@@ -23,6 +24,8 @@ python -m http.server 8000 --directory docs
 Open [the local preview](http://localhost:8000/). The build creates the student ZIPs from the `starter/` folders, stages only course content, renders Quarto, checks pages, local links and copies, then replaces the generated `docs/`. Do not hand-edit generated HTML or archives. Commit source, downloads and rendered output together. See [the review checklist](FLOWS.md).
 
 Student projects are standalone. Extract each ZIP **outside** the course repository before testing. Render `lab01.qmd` and `poster.qmd` inside Portfolio, `lab02.qmd` inside Tenure and `vertical-city.qmd` inside VerticalCity. Close any open QGIS layers before rerunning the latter. The poster extension and its license are bundled. See [data preparation](data_prep/README.md) for the Overture and Census extracts.
+
+Render `lab07.qmd` and `lab08.qmd` in Heat. Test once with no generated files and again with the previous week’s export. See the [raster input guide](labs/lab07/starter/data/README.md).
 
 When adding a lab, register its page in `_quarto.yml`, add its starter to `packets` in `tools/build.py`, and add its editable deck in `slides/`. Update the lab list, schedule, readings, assessment and poster milestone together. Add any new file types deliberately to the ZIP allowlist and test the extracted project.
 

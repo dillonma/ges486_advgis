@@ -10,6 +10,10 @@
 **/starter/.quarto/
 **/starter/*_files/
 **/starter/output/
+/Heat-*/
+*.gpkg-wal
+*.gpkg-shm
+*.tif.aux.xml
 **/starter/*.html
 **/starter/*.pdf
 **/starter/*.qgz

@@ -1,0 +1,40 @@
+{
+  "id": "LC09_L2SP_015033_20240716_02_T1",
+  "acquired_utc": "2024-07-16T15:45:53.893847Z",
+  "cloud_pct": 0.25,
+  "search": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-76.72,39.19,-76.52,39.38&datetime=2024-06-01T00:00:00Z/2024-08-31T23:59:59Z&limit=60",
+  "request": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/351915,4339215,368715,4359915/560x690.tif?collection=landsat-c2-l2&item=LC09_L2SP_015033_20240716_02_T1&assets=lwir11&assets=red&assets=nir08&assets=qa_pixel&coord_crs=EPSG:32618&dst_crs=EPSG:32618",
+  "retrieved_utc": "2026-12-31 22:05:46 UTC",
+  "band_order": ["lwir11", "red", "nir08", "qa_pixel"],
+  "metadata": {
+    "lwir11": {
+      "unit": "kelvin",
+      "scale": 0.00341802,
+      "nodata": 0,
+      "offset": 149,
+      "data_type": "uint16",
+      "spatial_resolution": 30
+    },
+    "red": {
+      "scale": 2.75e-05,
+      "nodata": 0,
+      "offset": -0.2,
+      "data_type": "uint16",
+      "spatial_resolution": 30
+    },
+    "nir08": {
+      "scale": 2.75e-05,
+      "nodata": 0,
+      "offset": -0.2,
+      "data_type": "uint16",
+      "spatial_resolution": 30
+    },
+    "qa_pixel": {
+      "unit": "bit index",
+      "nodata": 1,
+      "data_type": "uint16",
+      "spatial_resolution": 30
+    }
+  },
+  "md5": "c7ad98fe61becf8660abb3a4928a727b"
+}

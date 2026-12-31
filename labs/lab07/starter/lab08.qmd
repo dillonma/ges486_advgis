@@ -1,0 +1,119 @@
+---
+title: "Who bears the heat?"
+subtitle: "Lab 8 | Boundaries, weights and residential heat"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+  fig-width: 8
+  fig-height: 5
+---
+
+## Encounter: two legitimate averages
+
+```{r}
+#| label: setup
+library(terra)
+library(dplyr)
+dir.create("output", showWarnings = FALSE)
+weighted.mean(c(40, 30), c(9, 1))
+weighted.mean(c(40, 30), c(1, 9))
+path <- "output/surface.tif"
+if (!file.exists(path)) path <- "data/restart.tif"
+print(path)
+surface <- rast(path)
+stopifnot(identical(names(surface), c("temp_c", "ndvi")))
+template <- rast("data/restart.tif")[[1]]
+if (!compareGeom(surface[[1]], template, stopOnError = FALSE))
+  stop("Check Lab 7: crop with snap = 'out' and export the two 30 m bands.")
+imp <- rast("data/impervious.tif")
+groups <- vect("data/zones.gpkg", layer = "groups")
+types <- c(GEOID = "character", tract = "character")
+tenure <- read.csv("data/tenure.csv", colClasses = types)
+```
+
+The hotter group has nine units of valid area and one of population. Explain which mean answers which question. Note which input path you used and why.
+
+## Align the grids
+
+```{r}
+#| label: align
+res(surface)
+res(imp)
+compareGeom(surface[[1]], imp, stopOnError = FALSE)
+# Diagnose the mismatch, project imp onto the first band template,
+# name the new layer impervious, verify and combine into layers.
+```
+
+## Account for partial cells
+
+```{r}
+#| label: keys
+key <- as.data.frame(groups)
+key$ID <- seq_len(nrow(key))
+stopifnot(!anyDuplicated(key$GEOID), !anyDuplicated(tenure$GEOID),
+          setequal(key$tract_id, tenure$GEOID))
+# pixels <- terra::extract(layers, groups, exact = TRUE)
+# Inspect ID and fraction before calculating the common valid weight w.
+```
+
+```{r}
+#| label: helper
+# Keep empty zones visible instead of returning a false zero.
+avg <- function(z, w) {
+  keep <- is.finite(z) & is.finite(w) & w > 0
+  if (!any(keep)) return(NA_real_)
+  weighted.mean(z[keep], w[keep])
+}
+```
+
+```{r}
+#| label: zones
+# Use group_by(ID) and summarise() on pixels. Compute cells, footprint,
+# bg_c, green and sealed_pct. Join key, compute coverage and name it zones.
+# Count empty groups and the people their estimates represent.
+```
+
+## Change geography and weights separately
+
+```{r}
+#| label: weight
+# Complete this function, or write your own.
+# by_tract <- function(df) {
+#   df |>
+#     group_by(tract_id) |>
+#     summarise(area_c = avg(bg_c, ...), pop_c = avg(bg_c, ...),
+#               coverage = sum(cells) / sum(footprint),
+#               resident_est = sum(population),
+#               included = sum(population[is.finite(bg_c)])) |>
+#     mutate(gap = pop_c - area_c)
+# }
+# tracts <- by_tract(zones)
+# Join to tenure by text ID, compute renter percentage and call it result.
+```
+
+```{r}
+#| label: sensitivity
+# Compare one tract with its constituent groups. Identify a large gap.
+# Recalculate after a coverage cutoff. Report what and whom it removes.
+# Plot one comparison, give it units and mark the case you investigated.
+```
+
+```{r}
+#| label: export
+# stopifnot(nrow(result) == 199, !anyDuplicated(result$GEOID))
+# write.csv(result, "output/heat-tracts.csv", row.names = FALSE)
+# write.csv(zones, "output/heat-groups.csv", row.names = FALSE)
+```
+
+## Critique and poster transfer
+
+Write your finding, a rival explanation and one action a tenant organization could take to check it safely. How would changing the units or weights affect your own poster?
+
+## Reading response and credits
+
+Connect a passage to a technical change. Credit data, code and help. Consult `data/README.md` and [the assignment](https://dillonma.github.io/ges486_advgis/labs/lab08/).

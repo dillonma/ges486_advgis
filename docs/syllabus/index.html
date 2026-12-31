@@ -171,6 +171,7 @@ ul.task-list li input[type="checkbox"] {
 <p>By the showcase you will be able to:</p>
 <ul>
 <li>Build a portable RStudio project that renders a Quarto analysis from documented inputs.</li>
+<li>Acquire and screen a satellite image, align grids and test how resolution, boundaries and weighting affect a claim about heat.</li>
 <li>Choose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.</li>
 <li>Interpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.</li>
 <li>Finish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.</li>
@@ -183,6 +184,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Mondays combine discussion with live coding. Wednesdays move from a short exercise into project studio. Bring your working folder and a question. During the self-paced week, use the assigned notebook and Blackboard discussion instead of attending a regular meeting.</p>
 <p>Start with <a href="https://cran.r-project.org/">R</a>, <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a> and <a href="https://quarto.org/docs/get-started/">Quarto</a>. We use RStudio Desktop in Source mode for all live coding and screenshots. Install <a href="https://qgis.org/download/">QGIS</a> by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.</p>
 <p>Use <a href="https://my3.my.umbc.edu/go/blackboard">Blackboard</a> for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.</p>
+<p>Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.</p>
 </section>
 <section id="readings" class="level2">
 <h2 class="anchored" data-anchor-id="readings">Readings</h2>
@@ -232,7 +234,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">Mar 8</td>
 <td style="text-align: left;"><strong>What is your argument?</strong> Bring a draft, not a new reading.</td>
-<td style="text-align: left;"><strong>Draft 1: Wednesday, March 10.</strong> Studio critique.</td>
+<td style="text-align: left;"><strong>Draft 1: Wednesday, March 10.</strong> Studio critique. Before the break install terra and jsonlite and open the <a href="../labs/lab07/index.html">Heat project</a>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Mar 15</td>
@@ -241,18 +243,18 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Mar 22</td>
-<td style="text-align: left;"><strong>What changes with scale?</strong> O’Sullivan 5 and <a href="https://r.geocompx.org/">Geocomputation with R 4–5</a>.</td>
-<td style="text-align: left;"><a href="../labs/index.html#lab7">Lab 7</a>: overlay and two geographic units.</td>
+<td style="text-align: left;"><strong>How hot is Baltimore?</strong> <a href="https://r.geocompx.org/raster-vector">Geocomputation with R §6.2</a> and <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged">USGS on missing temperatures</a>.</td>
+<td style="text-align: left;"><a href="../labs/lab07/index.html">Lab 7</a>: Landsat acquisition, masks, NDVI and resolution. <strong>Due Friday, March 26.</strong></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Mar 29</td>
-<td style="text-align: left;"><strong>Is a cluster an explanation?</strong> O’Sullivan 6.</td>
-<td style="text-align: left;"><a href="../labs/index.html#lab8">Lab 8</a>: neighbors, global and local Moran’s I.</td>
+<td style="text-align: left;"><strong>Who bears the heat?</strong> <a href="https://r.geocompx.org/raster-vector">Geocomputation with R §6.3</a> and <a href="https://research.fs.usda.gov/treesearch/56190">Grove et al.</a>.</td>
+<td style="text-align: left;"><a href="../labs/lab08/index.html">Lab 8</a>: raster alignment, zonal summaries, scale and weighting. <strong>Due Friday, April 2.</strong></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Apr 5</td>
-<td style="text-align: left;"><strong>Which process could explain this pattern?</strong> O’Sullivan 8 and <a href="https://www.jstor.org/stable/143793">Smith</a>.</td>
-<td style="text-align: left;"><a href="../labs/index.html#lab9">Lab 9</a>: one method, one diagnostic. Graduate students add <a href="https://doi.org/10.1080/00330120902931952">Wyly</a>.</td>
+<td style="text-align: left;"><strong>Is a cluster an explanation?</strong> O’Sullivan 6. Graduate students add <a href="https://doi.org/10.1080/00330120902931952">Wyly</a>.</td>
+<td style="text-align: left;"><a href="../labs/index.html#lab9">Lab 9</a>: neighbors, global and local Moran’s I. Wednesday: <a href="../project/index.html#method">poster method check</a>, using O’Sullivan 8 or <a href="https://www.jstor.org/stable/143793">Smith</a> as appropriate.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Apr 12</td>

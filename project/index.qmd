@@ -25,6 +25,12 @@ Submit one page. Name your question and audience (2), the process and a competin
 
 Bring a rendered poster with a specific question (2), a working map (3), an account of how the data were made and who is missing (3), and the comparison you will test next (2). Label unfinished claims as questions. The room should be able to tell you what would make the argument stronger.
 
+### Method check · April 7 studio {#method}
+
+Use the [Lab 7](../labs/lab07/index.qmd) measurement audit and the [Lab 8](../labs/lab08/index.qmd) comparison of units to revisit your own evidence. What can your instrument or record observe? Whose work or living conditions fall outside that frame? You do not need a raster on your poster.
+
+Bring one figure and explain why you chose this method over another. Test one assumption: vary a bandwidth and consider the population at risk, withhold points and report interpolation error, compare raster alignment and scale, change a neighborhood rule or check regression residuals for spatial dependence. Use the result in the full draft. This is studio preparation, not an eleventh lab or an additional graded milestone.
+
 ### Full draft · {{< var full >}} · 10 points
 
 Show a claim with supporting evidence (3), a main map finished in QGIS (3), a second analytical figure or sensitivity test (2), and readable labels, credits and limits (2). Bring the whole page, not a collection of files.

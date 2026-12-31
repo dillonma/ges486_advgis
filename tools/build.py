@@ -61,7 +61,7 @@ def check_public_slides(folder):
 
 
 check_public_slides(Path("slides"))
-packets = {"Portfolio":"lab01", "Tenure":"lab02", "VerticalCity":"vertical-city"}
+packets = {"Portfolio":"lab01", "Tenure":"lab02", "VerticalCity":"vertical-city", "Heat":"lab07"}
 Path("downloads").mkdir(exist_ok=True)
 for name, lab in packets.items():
     source = Path("labs", lab, "starter")
@@ -70,7 +70,7 @@ for name, lab in packets.items():
             rel = f.relative_to(source)
             if not f.is_file() or any(p.startswith(".") for p in rel.parts):
                 continue
-            if f.suffix not in {".Rproj",".qmd",".md",".csv",".geojson",".yml",".lua",".typ",".json",".R"} and f.name != "LICENSE":
+            if f.suffix not in {".Rproj",".qmd",".md",".csv",".geojson",".yml",".lua",".typ",".json",".R",".gpkg",".tif"} and f.name != "LICENSE":
                 continue
             if rel.parts[0] == "output" or "_files" in str(rel):
                 continue
@@ -92,7 +92,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check_links(site)
     for p in ["index.html","syllabus/index.html","labs/index.html","project/index.html",
               "labs/lab01/index.html","labs/lab02/index.html",
-              "labs/vertical-city/index.html","search.json"]:
+              "labs/vertical-city/index.html","labs/lab07/index.html","labs/lab08/index.html","search.json"]:
         assert (site/p).is_file(), p
     for prefix in ["slides","downloads"]:
         for p in Path(prefix).iterdir():

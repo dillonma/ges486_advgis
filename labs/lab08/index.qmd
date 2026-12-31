@@ -1,0 +1,104 @@
+---
+title: "Who bears the heat?"
+subtitle: "Lab 8 · Raster alignment, boundaries and population weights"
+---
+
+**Due {{< var labeight >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
+
+[Open the shared Heat download](../../downloads/Heat.zip){.primary-action} [Lecture slides (.pptx)](../../slides/08-who-bears-the-heat.pptx){.next-action}
+
+A tenants’ organization asks whether the hottest land is also where residents live. One map will go into a meeting about cooling and housing repairs. What would change if we gave people, rather than square meters, more weight?
+
+## Encounter: settle a disagreement
+
+Continue in the **same Heat project** from [Lab 7](../lab07/index.qmd). Open `lab08.qmd` in RStudio Desktop, Source mode. The setup reads `output/surface.tif`. If it is absent, it reads `data/restart.tif`. State which one you used. Do not overwrite a classmate’s output or claim the recovery file as your Lab 7 analysis.
+
+| Illustrative group | Surface mean | Valid area units | Population units |
+|:--|--:|--:|--:|
+| Hotter | 40 °C | 9 | 1 |
+| Cooler | 30 °C | 1 | 9 |
+
+Run the two `weighted.mean()` lines on your computer. Which result would you quote in a discussion about paving? Which would you take to a tenants’ meeting? Write down one thing neither can tell you.
+
+If the setup stops on the grid check, return to Lab 7 and set `snap = "out"` when cropping. The default can trim a row even when the valid count looks right. Re-export both original 30 m bands. If you need to continue now, rename your own file rather than deleting it and document the restart.
+
+## Demonstrate: align the grids
+
+Use `res()`, `ext()`, `origin()` and `crs()` on the two rasters. The [2024 Annual NLCD layer](https://www.usgs.gov/centers/eros/science/annual-nlcd-fractional-impervious-surface) measures the percentage of each cell covered by constructed surfaces. Both inputs have nominal 30 m cells. Predict the result of `compareGeom()` before running it.
+
+![RStudio Desktop after projecting the impervious grid and extracting fractional cell intersections. The rectangular source extends beyond the city.](../../assets/heat-zones.png){fig-alt="RStudio shows a purple map of impervious surface and a Console table with polygon IDs and fractional cell coverage."}
+
+```r
+sealed <- project(imp, surface[[1]], method = "bilinear")
+names(sealed) <- "impervious"
+stopifnot(compareGeom(surface[[1]], sealed), same.crs(groups, surface))
+layers <- c(surface, sealed)
+global(layers, c("min", "max"), na.rm = TRUE)
+```
+
+Explain why you used a template, rather than assigning a CRS label. Why might bilinear interpolation be reasonable for a percentage but wrong for a quality code? If you were accounting for a conserved total, what would you want to check?
+
+### Count parts of cells
+
+Run the keys chunk. There should be 618 block groups and 199 tract keys. An extraction ID indexes the polygon order, not a Census identifier. Keep `GEOID` as text. Use [exact polygon extraction](https://rspatial.github.io/terra/reference/extract.html) and inspect a few rows. This may take a minute.
+
+```r
+pixels <- terra::extract(layers, groups, exact = TRUE)
+stopifnot(setequal(pixels$ID, key$ID))
+pixels <- pixels |>
+  mutate(ok = is.finite(temp_c) & is.finite(ndvi) & is.finite(impervious),
+         w = if_else(ok, fraction, 0))
+```
+
+A cell with one quarter of its area inside a group contributes 0.25 cell equivalents if all three layers are valid. Otherwise it contributes zero **weight**, not zero degrees. Boundary fractions cannot restore cells already excluded by Lab 7. Read the supplied `avg()` helper. What happens when a whole group has no usable values?
+
+```r
+zones <- pixels |>
+  group_by(ID) |>
+  summarise(cells = sum(w), footprint = sum(fraction),
+            bg_c = avg(temp_c, w), green = avg(ndvi, w),
+            sealed_pct = avg(impervious, w)) |>
+  left_join(key, by = "ID") |>
+  mutate(coverage = cells / footprint)
+```
+
+Check that every group remains and coverage runs from zero to one. Count groups without a temperature and sum their estimated populations. Inspect one low-coverage location. Distinguish missing observations from water and from a published population estimate of zero.
+
+### Change the unit, then change the weight
+
+Complete the `by_tract()` scaffold. Within each `tract_id`, calculate two means of the **same block-group temperatures**:
+
+- **Area mean:** weight by valid cell equivalents, `cells`. On this grid each full cell has the same projected area.
+- **Residential proxy:** weight by `population`, the [ACS 2020–2024 B01003 estimate](https://data.census.gov/table/ACSDT5Y2024.B01003). Assigning a group mean to everyone in it is an assumption. Retain both the total and the included population.
+
+Compute `gap = pop_c - area_c`. Also summarize greenness and impervious cover with area weights. Join the tract table back to Lab 2:
+
+```r
+stopifnot(!anyDuplicated(tracts$tract_id),
+          setequal(tracts$tract_id, tenure$GEOID))
+result <- tenure |>
+  mutate(rent_pct = 100 * renter / na_if(occupied, 0)) |>
+  left_join(tracts, by = c("GEOID" = "tract_id"))
+```
+
+The [tenure table](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003) counts occupied housing units, not residents. Report any undefined share and keep the tract. Plot `area_c` against `pop_c` with a line of equality, and mark a tract with a large absolute gap.
+
+### Wednesday studio: put the boundary back
+
+1. Show the selected tract alongside its constituent block groups. Compare temperature, estimated population, valid area, NDVI and impervious cover. What does aggregation hide? Describe the scale dimension of the modifiable areal unit problem in your own words.
+2. Hold boundaries fixed. Explain the direction of the gap using the actual weights. This is a weighting effect, not a change of geographic scale.
+3. Recompute the citywide population proxy using `avg(zones$bg_c, zones$population)` before and after restricting to `coverage >= 0.5`. Count groups and estimated residents excluded, including any already missing, and remaining tracts. Explain why a cutoff could make some places disappear. Never average tract means without stating what each tract represents.
+
+## Critique: make a claim the evidence supports
+
+Write 100–150 words for the organization. Give the tract, both estimates and the difference in degrees. Discuss one process worth investigating, such as unequal public investment or landlords’ control over repairs. Why can’t these data identify the conditions of renters, shift workers or unpaid caregivers? Propose a way to check the claim without releasing addresses. Transfer one test of scale or weighting to your own poster.
+
+**Reading response:** connect a passage from [Grove et al. on Baltimore’s histories of segregation](https://research.fs.usda.gov/treesearch/56190) or [Geocomputation with R `6.3](https://r.geocompx.org/raster-vector) to one technical decision. Explain what you changed.
+
+## Submit and keep
+
+Submit your Heat project, edited notebook, self-contained HTML, figure, group comparison, recommendation, reading response and both CSVs. Keep `output/heat-tracts.csv` for [Lab 9](../index.qmd#lab9). Omit duplicate live downloads.
+
+- **Workflow (1):** reproducible alignment and extraction, `heat-groups.csv` and `heat-tracts.csv` with intact keys.
+- **Check (1):** valid coverage, omitted residents, within-tract comparison, two weights and a sensitivity test.
+- **Interpretation (1):** a bounded place-based claim and a change to your poster. The reading response is graded separately.

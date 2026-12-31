@@ -8,6 +8,8 @@ project:
     - labs/lab01/index.qmd
     - labs/lab02/index.qmd
     - labs/vertical-city/index.qmd
+    - labs/lab07/index.qmd
+    - labs/lab08/index.qmd
     - project/index.qmd
   resources:
     - "downloads/*.zip"

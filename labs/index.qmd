@@ -41,23 +41,23 @@ Use one rate, extent, palette and set of polygons. Compare equal intervals, quan
 
 Return to the three samples. Audit the provenance of their heights, join the spatial features in R and use QGIS to compare a plan with an oblique view. Decide what your own poster needs.
 
-## Lab 7 · Do boundaries change the result? {#lab7}
+## Lab 7 · How hot is Baltimore? {#lab7}
 
-Compare one relationship at two scales. Assign points once to tracts and again to a coarser geography, or aggregate compatible counts before recomputing rates. Inspect unmatched and boundary points. If you allocate across misaligned boundaries, state your weighting assumption. Removing water for display must not quietly change your denominator.
+[Open Lab 7](lab07/index.qmd) · [Heat project for both weeks](../downloads/Heat.zip) · [PowerPoint](../slides/07-how-hot-is-baltimore.pptx)
 
-**Submit:** two matched views and a caption identifying one stable pattern and one conclusion sensitive to the units. Name the modifiable areal unit problem in your own words.
+Diagnose an impossible temperature. Search for a Landsat scene, mask suspect pixels, calculate land surface temperature and NDVI, then test what disappears at a coarser resolution. Save your GeoTIFF for Lab 8.
 
-## Lab 8 · Is a cluster an explanation? {#lab8}
+## Lab 8 · Who bears the heat? {#lab8}
 
-Construct a neighbors list and weights for an areal variable. Check islands before computing global Moran’s I. Compare contiguity with another defensible neighborhood definition. For a local permutation analysis, record your seed, permutations, multiple-testing decision and treatment of islands. Compare to the null expectation, not a rule that −1 means randomness.
+[Open Lab 8](lab08/index.qmd) · [Same Heat project](../downloads/Heat.zip) · [PowerPoint](../slides/08-who-bears-the-heat.pptx)
 
-**Submit:** a weights diagram or diagnostic table, a local cluster map and a caveat distinguishing spatial association from a causal process. Explain whose idea of proximity your weights encode.
+Align impervious cover to your grid. Compare block groups with tracts, then change the weights from valid area to estimated residents. Identify whose conditions remain invisible in a residential average.
 
-## Lab 9 · Choose a method for a process {#lab9}
+## Lab 9 · Is a cluster an explanation? {#lab9}
 
-Choose one method with the instructor. For point intensity, vary the bandwidth and discuss the population at risk. For interpolation, withhold observations and report validation error. For a raster comparison, check resolution and alignment. For regression, inspect residual spatial dependence before interpreting coefficients.
+Use a tract variable from Lab 8. Construct a neighbors list and weights. Check missing values and islands before computing global Moran’s I. Compare contiguity with another defensible neighborhood definition. For a local permutation analysis, record your seed, permutations, multiple-testing decision and treatment of islands. Compare to the null expectation, not a rule that −1 means randomness.
 
-**Submit:** one analytical figure, an explicit assumption and a diagnostic. Write two sentences explaining why this method fits your question better than another option.
+**Submit:** a weights diagram or diagnostic table, a local cluster map and a caveat distinguishing spatial association from a causal process. Explain whose idea of proximity your weights encode. Bring a method and diagnostic for the [poster studio](../project/index.qmd#method).
 
 ## Lab 10 · What should the reader see first? {#lab10}
 

@@ -1,5 +1,13 @@
 # Data provenance
 
+## Baltimore heat, Labs 7 and 8
+
+The [input dictionary](../labs/lab07/starter/data/README.md) contains units, IDs and source links. Students use `Heat.Rproj`, not the maintainer rebuild. From that project, `source("R/get-scene.R")` searches the [Planetary Computer catalog](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2), sorts eligible scenes and retrieves the pinned July 16, 2024 item. The script keeps the local scene if the search, network or checks fail. See [acquire.R](../labs/lab07/starter/R/acquire.R) and the [request manifest](../labs/lab07/starter/data/scene.json).
+
+From the repository root, run `Rscript data_prep/heat.R` to stage a **candidate** directory, never to replace class files in place. Requires sf, terra and jsonlite. Optionally supply a directory with `md-bg.zip` and `b01003.dat`. The script fetches missing inputs from [TIGER/Line 2024](https://www2.census.gov/geo/tiger/TIGER2024/BG/tl_2024_24_bg.zip) and [2020–24 ACS B01003](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat), checks the Lab 2 tenure join and downloads [Annual NLCD through MRLC](https://www.mrlc.gov/data-services-page). The original request is in the script. Keep raw statewide and national files out of Git.
+
+The Lab 8 recovery raster is produced separately by rendering a verified Lab 7 analysis on the selected inputs, not by the download script. Confirm the 30 m grid, original band names, outward crop and documented screening rules. Check it against a second implementation before copying the result as `restart.tif`. Review the screenshots, dates, candidate ranks and assignment checks before replacing any archived input. A site build never contacts the imagery services.
+
 ## Baltimore City tenure, Lab 2
 
 Run `Rscript data_prep/tenure.R` from the repository root to reproduce the CSV from the Census Bureau’s [2020–2024 ACS five-year B25003 summary file](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat). The script also accepts a local file as its first argument. The December 30, 2026 source had SHA-256 `68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c`. The [data dictionary](../labs/lab02/starter/data/README.md) documents the universe and field mapping.

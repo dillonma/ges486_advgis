@@ -1,0 +1,80 @@
+---
+title: "How hot is Baltimore?"
+subtitle: "Lab 7 · What a satellite can measure"
+---
+
+**Due {{< var labseven >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
+
+[Download Heat.zip](../../downloads/Heat.zip){.primary-action} [Lecture slides (.pptx)](../../slides/07-how-hot-is-baltimore.pptx){.next-action}
+
+A worker center wants to know where to start documenting dangerous summer conditions. You have one daytime satellite image. Before you recommend a place to visit, find out why part of Baltimore looks colder than Antarctica.
+
+## Encounter: find the coldest cell
+
+Extract **Heat** once for both weeks. Open `Heat.Rproj` and `lab07.qmd` in RStudio Desktop, Source mode. Run `install.packages(c("terra", "jsonlite", "dplyr"))` in the Console if needed. You also need knitr and rmarkdown from Lab 1. Run the setup chunk. Write down your minimum and two possible explanations. Which could you check without a thermometer?
+
+![The Heat project in RStudio. Read the minimum in the Console before you look at the map.](../../assets/heat-first.png){fig-alt="Lab 7 in Source mode. The Console reports a 690 by 560 grid with four bands and a minimum of minus 124.15 degrees Celsius."}
+
+## Demonstrate: acquire and inspect the scene
+
+In the **Console**, run the command once, not on every render:
+
+```r
+source("R/get-scene.R")
+```
+
+The script searches the [Planetary Computer catalog](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2) for summer 2024 Landsat 8 and 9 scenes, checks coverage and required bands, and ranks eligible scenes by cloud cover. It downloads four bands of the [July 16 Landsat 9 item](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1) over Baltimore into a new folder under `output/acquired/`. It checks the metadata, grid and values. It never overwrites `data/`.
+
+**No connection?** Use the supplied scene and candidate list. Record the path the Console prints. No account or key is required. To compare a successful download with the archived file, run `all.equal(values(scene), values(open_scene()))`. Report any difference rather than mixing inputs. Render from the archived scene so everyone analyzes the same pixels.
+
+Read `data/README.md` and inspect `scene.json`. Record acquisition time, scene ID, sensor, full-scene cloud percentage and the next candidate. Why might the ranking differ if you measured clouds only over the city?
+
+### Crop, mask and screen
+
+Print `dim(scene)`, `names(scene)`, `ext(scene)`, `origin(scene)`, `res(scene)` and `crs(scene, describe = TRUE)`. Compare the city and grid before combining them.
+
+```r
+stopifnot(same.crs(scene, city))
+raw <- crop(scene, city, snap = "out")
+x <- mask(raw, city, touches = FALSE)
+bad <- flag(x$qa_pixel, 0:5)
+water <- flag(x$qa_pixel, 7)
+global(c(bad, water, x$thermal_dn == 0), "sum", na.rm = TRUE)
+```
+
+What is still inside the rectangle after cropping? The mask uses cell centers. Bits 0–5 flag fill, dilated cloud, cirrus, cloud, cloud shadow or snow. Water is a separate analytical exclusion for a land comparison. Flags can overlap. Do not add their counts to estimate total loss. See the [USGS quality guide](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands).
+
+Use `ifel(condition, value, NA)` to keep clear land with a thermal digital number from 293 to 65535. Apply the [USGS conversion](https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products) once: `thermal_dn * 0.00341802 + 149 - 273.15`. Call the layer `temp`. Compare its minimum, maximum, mean and valid count with the unscreened calculation inside the same boundary. Show what happens to a fill value of zero.
+
+### Compare temperature and greenness
+
+1. Convert red and near infrared **separately** with `DN * 0.0000275 - 0.2`. Retain reflectance between 0 and 1 on clear land. Require a positive sum.
+2. Compute [NDVI](https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index) as `(nir - red) / (nir + red)`. Check that finite values fall in [−1, 1]. Explain why using unscaled integers changes the result.
+3. Count common cells with `global(!is.na(temp) & !is.na(ndvi), "sum")`. Map both layers with the same extent, separate keys and an exclusion note. Compare the mean temperature for NDVI below 0.2 and at least 0.6. These are teaching cutoffs, not definitions of shade.
+
+```r
+bins <- ifel(ndvi < 0.2, 1, ifel(ndvi >= 0.6, 3, 2))
+zonal(temp, bins, "mean", na.rm = TRUE)
+zonal(ifel(!is.na(temp), 1, NA), bins, "sum", na.rm = TRUE)
+coarse <- aggregate(temp, fact = 3, fun = "mean", na.rm = TRUE)
+```
+
+Compare the original maximum with the maximum of the block means. Record both cell sizes and explain how missing values enter a block. The [thermal instrument](https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites) samples at 100 m before resampling to a 30 m grid. Can you assign a separate reading to each rowhouse?
+
+### Wednesday studio: prepare the handoff
+
+Finish the export chunk. Write `output/surface.tif` with two bands named `temp_c` and `ndvi`, in that order. Reopen it and compare geometry, names and valid counts. In QGIS add the GeoTIFF twice. Under **Layer Properties → Symbology**, choose **Singleband pseudocolor** and select a different band on each copy. Record the legend endpoints and the treatment of NoData. Close both layers before rerendering.
+
+## Critique: revise the request
+
+Write a 100–150 word recommendation to the worker center. Give one comparison with units, date and time. Explain why surface temperature does not measure indoor air, the length of a shift or access to paid breaks. Propose a safe follow-up that workers would help design. For your own poster, replace one claim about people with a more precise statement about what your source observes.
+
+**Reading response:** use [Geocomputation with R `6.2](https://r.geocompx.org/raster-vector) or [USGS on gaps in temperature retrievals](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged) to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause.
+
+## Submit and keep
+
+Submit the Heat folder with project, scripts, data, edited notebook, rendered HTML, paired maps, recommendation and GeoTIFF. Omit the duplicate `output/acquired/` downloads. Keep your working copy for [Lab 8](../lab08/index.qmd).
+
+- **Workflow (1):** a fresh render from the documented scene and a readable two-band GeoTIFF.
+- **Check (1):** before and after values, common cells, NDVI comparison and the scale test.
+- **Interpretation (1):** a defensible recommendation and a concrete change to your poster. The reading response is graded separately.
