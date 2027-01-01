@@ -13,6 +13,8 @@ Your poster should change how someone understands a place. You can work on housi
 
 After [Lab 2](../labs/lab02/index.qmd), add a working sentence to your poster notes: “I count ___ among ___. That choice leaves out ___.” If a rate does not suit your project, name the records eligible to enter your comparison instead. Revisit that choice in the proposal.
 
+Use [Lab 3](../labs/lab03/index.qmd) to write your own data biography. In [Lab 4](../labs/lab04/index.qmd), identify what your proposed spatial relationship leaves unmatched. After [Lab 5](../labs/lab05/index.qmd), save two versions of one figure and note who or what changes category. For [Lab 6](../labs/vertical-city/index.qmd), decide whether a second perspective clarifies your claim or hides the missing observations. These are working notes for the existing milestones, not extra assignments.
+
 ## Milestones {#assessment}
 
 Each number below is a percentage point toward the course grade. The five pieces total **50 points**.

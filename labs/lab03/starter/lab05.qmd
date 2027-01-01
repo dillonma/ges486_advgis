@@ -1,0 +1,84 @@
+---
+title: "Which classification changes the story?"
+subtitle: "Lab 5 | Baltimore housing"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+  fig-width: 8
+  fig-height: 5
+---
+
+## Encounter: who qualifies for a visit?
+
+A field team proposes to visit only the tracts in the darkest class. Predict what will happen to tract 203 if the threshold changes from 80% to 75%. Follow the [Lab 5 guide](https://dillonma.github.io/ges486_advgis/labs/lab05/).
+
+```{r}
+#| label: setup
+library(sf)
+library(dplyr)
+library(ggplot2)
+source("R/input.R")
+source("R/panels.R")
+dir.create("output", showWarnings = FALSE)
+city <- use_map() |> arrange(GEOID)
+p <- city$pct
+summary(p)
+city |> st_drop_geometry() |> filter(tract %in% c("203","1303","1509","1003")) |>
+  select(tract, pct)
+```
+
+## Three ways to partition the same range
+
+```{r}
+#| label: breaks
+# Equal widths across 0 to 100. Interior quintiles using type 7.
+# Near parity: 0, 25, 45, 55, 75, 100. Explain the purpose of each.
+# cuts <- list("Equal width" = equal, "Quintiles" = quintile, "Near parity" = parity)
+# Print the full table before rounding any labels.
+```
+
+```{r}
+#| label: assign
+probe <- c(0, 20, 45, 55, 100, NA)
+# Write band(x,b). Reject duplicated breaks, keep ties together and
+# test the endpoints. Use integer codes 1 through 5. Preserve missingness.
+# classes <- lapply(cuts, function(b) band(p, b))
+# Count every class, including empty ones, plus NA for each method.
+```
+
+## Hold the geography and symbols still
+
+```{r}
+#| label: maps
+#| fig-width: 12
+#| fig-height: 6.5
+# maps <- panels(city, classes, cuts)
+# maps
+# ggsave("output/three-maps.png", maps, width=12, height=6.5, dpi=220, bg="white")
+```
+
+## Who changes class?
+
+```{r}
+#| label: compare
+# Build result from city with fixed, rank5, near and changed.
+# Count each pairwise change, then count distinct tracts changing at least once.
+# Compare 203, 1303, 1509, 1003 and a tract of your choosing.
+```
+
+```{r}
+#| label: export
+# write.csv(data.frame(method=names(cuts),do.call(rbind,cuts)), "output/breaks.csv", row.names=FALSE)
+# write.csv(st_drop_geometry(result), "output/classes.csv", row.names=FALSE)
+# st_write(result, "output/classes.gpkg", layer="classes", append=FALSE, quiet=TRUE)
+# Reopen the layer. Audit its keys and the missing category.
+```
+
+## Defend an invitation rule, not a neighborhood label
+
+Write about 100 words for an audience. Use a changed tract and a stable one, name the consequence of a cutoff and justify what belongs on your poster. Add the reading response and credits. What would be different if the classes described race rather than tenure?

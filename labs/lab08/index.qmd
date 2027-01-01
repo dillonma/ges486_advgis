@@ -93,7 +93,7 @@ The [tenure table](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003) co
 
 Write 100–150 words for the organization. Give the tract, both estimates and the difference in degrees. Discuss one process worth investigating, such as unequal public investment or landlords’ control over repairs. Why can’t these data identify the conditions of renters, shift workers or unpaid caregivers? Propose a way to check the claim without releasing addresses. Transfer one test of scale or weighting to your own poster.
 
-**Reading response:** connect a passage from [Grove et al. on Baltimore’s histories of segregation](https://research.fs.usda.gov/treesearch/56190) or [Geocomputation with R `6.3](https://r.geocompx.org/raster-vector) to one technical decision. Explain what you changed.
+**Reading response:** connect a passage from [Grove et al. on Baltimore’s histories of segregation](https://research.fs.usda.gov/treesearch/56190) or [Geocomputation with R §6.3](https://r.geocompx.org/raster-vector) to one technical decision. Explain what you changed.
 
 ## Submit and keep
 

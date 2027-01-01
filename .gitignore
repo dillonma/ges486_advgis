@@ -11,6 +11,8 @@
 **/starter/*_files/
 **/starter/output/
 /Heat-*/
+/Housing-*/
+/labs/lab03/starter/input/*.csv
 *.gpkg-wal
 *.gpkg-shm
 *.tif.aux.xml

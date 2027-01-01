@@ -11,6 +11,8 @@ A worker center wants to know where to start documenting dangerous summer condit
 
 ## Encounter: find the coldest cell
 
+In [Lab 6](../vertical-city/index.qmd) a flat footprint did not mean a building was absent. Today the missing observation may be stored as a number. What would a map of the raw minimum tell the worker center?
+
 Extract **Heat** once for both weeks. Open `Heat.Rproj` and `lab07.qmd` in RStudio Desktop, Source mode. Run `install.packages(c("terra", "jsonlite", "dplyr"))` in the Console if needed. You also need knitr and rmarkdown from Lab 1. Run the setup chunk. Write down your minimum and two possible explanations. Which could you check without a thermometer?
 
 ![The Heat project in RStudio. Read the minimum in the Console before you look at the map.](../../assets/heat-first.png){fig-alt="Lab 7 in Source mode. The Console reports a 690 by 560 grid with four bands and a minimum of minus 124.15 degrees Celsius."}
@@ -25,7 +27,9 @@ source("R/get-scene.R")
 
 The script searches the [Planetary Computer catalog](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2) for summer 2024 Landsat 8 and 9 scenes, checks coverage and required bands, and ranks eligible scenes by cloud cover. It downloads four bands of the [July 16 Landsat 9 item](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1) over Baltimore into a new folder under `output/acquired/`. It checks the metadata, grid and values. It never overwrites `data/`.
 
-**No connection?** Use the supplied scene and candidate list. Record the path the Console prints. No account or key is required. To compare a successful download with the archived file, run `all.equal(values(scene), values(open_scene()))`. Report any difference rather than mixing inputs. Render from the archived scene so everyone analyzes the same pixels.
+**Which file did you use?** Print `scene_file`. A path beginning with `output/acquired/` means the download passed its checks. A path of `data/scene.tif` means you are using the archive. Record the path and any message. No account or key is required. Compare `all.equal(values(scene), values(open_scene()))`. A match alone cannot prove the download succeeded: you may be comparing the archive with itself.
+
+**No connection or a changed scene?** Continue with the supplied scene and candidate list, for the same credit. If a request stalls, press Escape and run `scene <- open_scene()`. Keep acquisition out of the notebook. Render from the archive so everyone analyzes the same pixels.
 
 Read `data/README.md` and inspect `scene.json`. Record acquisition time, scene ID, sensor, full-scene cloud percentage and the next candidate. Why might the ranking differ if you measured clouds only over the city?
 
@@ -69,7 +73,7 @@ Finish the export chunk. Write `output/surface.tif` with two bands named `temp_c
 
 Write a 100–150 word recommendation to the worker center. Give one comparison with units, date and time. Explain why surface temperature does not measure indoor air, the length of a shift or access to paid breaks. Propose a safe follow-up that workers would help design. For your own poster, replace one claim about people with a more precise statement about what your source observes.
 
-**Reading response:** use [Geocomputation with R `6.2](https://r.geocompx.org/raster-vector) or [USGS on gaps in temperature retrievals](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged) to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause.
+**Reading response:** use [Geocomputation with R §6.2](https://r.geocompx.org/raster-vector) or [USGS on gaps in temperature retrievals](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged) to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause.
 
 ## Submit and keep
 

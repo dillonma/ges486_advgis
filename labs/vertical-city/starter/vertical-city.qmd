@@ -5,6 +5,7 @@ format:
   html:
     embed-resources: true
     toc: true
+editor: source
 execute:
   message: false
 ---
@@ -60,6 +61,8 @@ table(b$window, b$basis)
 # Your turn: group by window, then compare the sum of height times
 # footprint area before and after the scenario. State the units and
 # what you excluded. Is this a valid measure of housing supply?
+# Keep both scenario results in this render. Compare the contributing
+# IDs, not just the sums. Restore 3 m for the four-layer export.
 ```
 
 ## Send layers to QGIS
@@ -76,6 +79,9 @@ for (nm in names(layers)) {
            append = FALSE, quiet = TRUE)
 }
 st_layers("output/city.gpkg")
+back <- st_read("output/city.gpkg", layer = "footprints", quiet = TRUE)
+stopifnot(identical(back$id, b$id), st_crs(back)$epsg == 26985,
+          identical(is.na(back$height_m), is.na(b$height_m)))
 write.csv(audit, "output/coverage.csv", row.names = FALSE)
 ```
 

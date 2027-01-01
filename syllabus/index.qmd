@@ -32,6 +32,8 @@ Start with [R](https://cran.r-project.org/), [RStudio Desktop](https://posit.co/
 
 Use [Blackboard](https://my3.my.umbc.edu/go/blackboard) for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.
 
+[Labs 3–5](../labs/lab03/index.qmd) share one Housing project. Keep the unrounded Lab 2 export. During the week of February 8, complete Lab 3 independently and post your revised claim and one question to Blackboard. Install sf before Lab 4. Your own poster proposal is a separate assignment due with Lab 4. Install QGIS before Lab 6. Each shared project includes recovery data so that one unfinished week need not block the next.
+
 Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.
 
 ## Readings

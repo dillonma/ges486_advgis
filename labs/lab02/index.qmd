@@ -90,7 +90,7 @@ For your [poster](../../project/index.qmd), finish: “I count ___ among ___. Th
 
 Export the full `city` table to `output/tracts.csv` using `write.csv()` with `row.names = FALSE`. Read the file back with the same `colClasses`. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.
 
-Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for [Lab 3](../index.qmd#lab3). A count’s margin of error is in housing units. It does not become a margin in percentage points.
+Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for [Lab 3](../lab03/index.qmd). A count’s margin of error is in housing units. It does not become a margin in percentage points.
 
 | Point | What to show |
 |:--|:--|

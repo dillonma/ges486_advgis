@@ -19,21 +19,21 @@ Where should a tenant union start? Compare two Baltimore City tracts by renter-o
 
 ## Lab 3 · How uncertain is the comparison? {#lab3}
 
-Use the saved tract table. For one directly published estimate, graph its 90% margin of error on either side of the estimate. Compare two tracts with similar point estimates. Do not reuse a count’s margin of error as the uncertainty for a ratio. Explain why overlapping intervals alone do not settle a significance test.
+[Open Lab 3](lab03/index.qmd) · [Housing project for Labs 3–5](../downloads/Housing.zip) · [Self-paced slides](../slides/03-how-uncertain.pptx)
 
-**Submit:** an interval plot and a 150-word data biography naming the survey, geography, time period, population, uncertainty and one omission. Choose a sentence to carry into the poster’s data panel.
+Start with two estimates one unit apart. Plot their margins, test the difference and write a short data biography. Use Blackboard instead of attending a regular meeting this week.
 
 ## Lab 4 · What does a projection decide? {#lab4}
 
-Join a matching-vintage tract geometry to your table. Count duplicate IDs and unmatched rows on each side. Compare the units of longitude and latitude with a local projected CRS. For Maryland use EPSG:26985 for the planar exercise. Transform coordinates rather than relabel them.
+[Open Lab 4](lab04/index.qmd) · [Same Housing project](../downloads/Housing.zip) · [PowerPoint](../slides/04-what-does-a-projection-decide.pptx)
 
-**Submit:** your first map and a join audit. Explain the consequences of one missing or mismatched unit. Submit the [proposal](../project/index.qmd#assessment) separately.
+Diagnose a map with the right number of polygons and a missing relationship. Measure the same tracts in two projections and locate the three building samples. Submit the [proposal](../project/index.qmd#assessment) separately.
 
 ## Lab 5 · Which classification changes the story? {#lab5}
 
-Use one rate, extent, palette and set of polygons. Compare equal intervals, quantiles and breaks justified by a substantive threshold. Make missing values visible in all three. Identify one place that changes category. If you use race categories, describe who specified them, where categories overlap and why you kept or combined them.
+[Open Lab 5](lab05/index.qmd) · [Same Housing project](../downloads/Housing.zip) · [PowerPoint](../slides/05-which-classification.pptx)
 
-**Submit:** three small multiples, the break values and a 100-word choice of map for your audience. Explain the social consequence of one classification decision.
+Compare three rules for assigning the darkest fill. Test ties and missing values, follow one tract through three maps and defend your choice to an organizing team.
 
 ## Lab 6 · The vertical city
 

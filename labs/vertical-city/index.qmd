@@ -3,7 +3,7 @@ title: "The vertical city"
 subtitle: "Lab 6 · Building footprints, missing heights and 3D cartography"
 ---
 
-**Due {{< var labsix >}}** · 3 lab points · Submit through Blackboard.
+**Due {{< var labsix >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
 [Download VerticalCity.zip](../../downloads/VerticalCity.zip){.primary-action} [Lecture slides (.pptx)](../../slides/06-the-vertical-city.pptx){.next-action}
 
@@ -13,7 +13,14 @@ Downtown and Upper Fells Point have 45 and 43 supplied heights in our samples. O
 
 ## Prepare and inspect · 15 minutes
 
-Extract the ZIP and open `VerticalCity.Rproj`. Install `sf`, `dplyr`, `knitr` and `rmarkdown` once if needed. Open `vertical-city.qmd`. Read `data/README.md`, record your prediction and run the first two chunks.
+Extract the project and open `VerticalCity.Rproj` in RStudio Desktop, **Source** mode. Install `sf`, `dplyr`, `knitr` and `rmarkdown` once if needed. Open `vertical-city.qmd`. Read `data/README.md`, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:
+
+```r
+nrow(b)
+sum(b$height_m > 0, na.rm = TRUE)
+```
+
+Run the coverage chunk. In [Lab 4](../lab04/index.qmd) you assigned the centers of these squares to tracts. Now assign a point inside each building to a square. What changed about the unit? In [Lab 5](../lab05/index.qmd) an undefined share had its own symbol. What will stand for unknown height here?
 
 1. Inspect the [Overture schema](https://docs.overturemaps.org/schema/reference/buildings/building/). A building is not necessarily a home or a parcel. Heights can come from a different provider than the footprint.
 2. Read `R/windows.R`. The workflow transforms WGS84 coordinates to NAD83 / Maryland (EPSG:26985) and assigns one interior point per footprint to an equal-size square. Explain why counting every polygon intersection could double-count a building.
@@ -31,7 +38,9 @@ b$area_m2 <- as.numeric(sf::st_area(b))
 # Report how many records each sum includes.
 ```
 
-The result is a simplified envelope volume, not floor area or rental value. Missing records make it a partial sum. Keep the two estimates and denominators in your notebook.
+Keep a three-column comparison for each square: supplied heights alone, the 3 m scenario and your alternative. Record the number of contributing buildings for each sum. Confirm that every supplied value stays fixed, the same IDs enter both scenarios and unknowns stay missing. Describe why the first comparison changes membership while the second changes a parameter. Restore 3 m for the common map.
+
+The result is a partial envelope volume in cubic meters, not floor area, housing supply or rental value. We use the entire footprint when its interior point qualifies, even if a wall crosses the edge of a square.
 
 ![Downtown under the 3 m per floor scenario. Ochre adds 17 prisms to the 45 teal ones. Gray remains unknown.](../../assets/scenario.png){fig-alt="Simplified R view of Downtown with supplied heights in teal, floor-based scenarios in ochre and unknown footprints flat."}
 
@@ -67,7 +76,11 @@ dev.off()
 
 Close the GeoPackage in QGIS before rerendering, especially on Windows. Uncomment both figures and replace the captions. Write 120–180 words on what your comparison supports, what it cannot establish and what you would need to study property relations or care work. Bring one layout decision to your own poster. Do not force a skyline into an unrelated project.
 
-**Submit:** the project ZIP, including the notebook and HTML, GeoPackage, QGIS project, two exports, comparison and reading response.
+**Reading response, scored separately:** use [Kwan on feminist visualization](https://doi.org/10.1111/1467-8306.00309) to change a viewpoint, symbol or layer. Explain whose experience the change still cannot show.
+
+**Submit:** one compressed project folder with the notebook and HTML, coverage table, volume comparison, GeoPackage, QGIS project, two exports, interpretation and reading response. Reopen a copy from another directory before uploading. Keep one figure or a reason to omit it for your [first poster draft](../../project/index.qmd#assessment).
+
+**For [Lab 7](../lab07/index.qmd):** write one sentence distinguishing a missing height from a zero. What would be the analogous mistake in a temperature raster?
 
 - **1 point:** valid spatial assignment, complete denominator and reproducible GeoPackage.
 - **1 point:** two labelled views, clear treatment of unknowns and a documented sensitivity test.

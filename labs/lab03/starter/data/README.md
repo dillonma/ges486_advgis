@@ -1,0 +1,12 @@
+# Housing | Baltimore City, Maryland
+
+Use this single RStudio project for Labs 3–5. Work in order. Your notebooks print the path they read. These files are recovery inputs, not work to claim as your own.
+
+- **lab02.csv** is a reproducible copy of the full Lab 2 output, built from the [2020–24 American Community Survey five-year B25003](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003) [summary file](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat). One row per Baltimore City tract. GEOID is 11-character text, tract is a local display label. Keep both as text. Do not open and resave in spreadsheet software.
+- **occupied, owner, renter** are B25003_001E through _003E, respectively. Fields ending in _moe are their 90% count margins, B25003_001M through _003M. The [dictionary](https://api.census.gov/data/2024/acs/acs5/groups/B25003.html) defines the fields. Occupied housing units exclude vacant units and group quarters. Renter occupancy includes no-cash-rent units. This is not a roster of people, leases or owners.
+- **pct** is 100 times renter divided by occupied, missing where the denominator is zero. No margin for this derived percentage is supplied. See [Census testing guidance](https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2024_Instructions_for_Stat_Testing_ACS.pdf).
+- **tracts.gpkg**, layer tracts: [2024 TIGER/Line Maryland tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip), state 24, county equivalent 510. Source geometry in NAD83 geographic coordinates (EPSG:4269), including water. tr_name is NAME. These are statistical boundaries, not resident-defined neighborhoods.
+- **centres.csv** contains the three instructor-selected sample centers used in Lab 6. Their labels are shorthand. lon and lat refer to WGS84 decimal degrees. They do not locate households, represent tract centroids or delimit neighborhoods.
+- **restart.gpkg**, layer housing: projected geometry, labels, GEOIDs and pct for a fresh Lab 5 start. It has no class assignments. The Lab 4 export takes priority if present.
+
+See the course [preparation script](https://github.com/dillonma/ges486_advgis/blob/main/data_prep/housing.R) and [ACS extraction](https://github.com/dillonma/ges486_advgis/blob/main/data_prep/tenure.R). Do not edit data files. Keep your generated outputs in output/.

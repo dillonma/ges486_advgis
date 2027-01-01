@@ -1,0 +1,68 @@
+---
+title: "How uncertain is the comparison?"
+subtitle: "Lab 3 · Sampling uncertainty in Baltimore’s rental housing estimates"
+---
+
+**Due {{< var labthree >}} at 11:59 p.m. Eastern** · 3 lab points · Self-paced, no regular meetings.
+
+[Download Housing.zip](../../downloads/Housing.zip){.primary-action} [Self-paced slides (.pptx)](../../slides/03-how-uncertain.pptx){.next-action}
+
+A tenant union can hold one evening of outreach. Tract 1303 has an estimated 549 renter-occupied homes. Tract 1509 has 550. Before reading the margins, choose where you would start if you wanted to reach more homes. Write the reason in one sentence. Keep it, even if you change your mind.
+
+## Encounter: recover the evidence · 10 minutes
+
+1. Extract **Housing** once for Labs 3, 4 and 5. Copy the complete `output/tracts.csv` from [Lab 2](../lab02/index.qmd) to `Housing/input/tracts.csv`. Keep your original. No Lab 2 file? Leave the input folder alone. The notebook reads the supplied `data/lab02.csv` instead.
+2. Open `Housing.Rproj` in RStudio Desktop, then `lab03.qmd` in **Source** mode. Replace the author. Use R 4.1 or later, knitr, rmarkdown, dplyr and ggplot2. Read `data/README.md`. Run the setup chunk with its green arrow.
+3. Record the printed path. Check `nrow(d)`, `anyDuplicated(d$GEOID)` and `names(d)` in the Console. The notebook expects 199 different text keys, not a two-row extract. If it stops, correct the export or rename your input to `my-attempt.csv` and rerun setup. Explain which path you used.
+
+![The Housing project in RStudio Desktop. Run setup in Source, then check which file the Console used.](../../assets/h-start3.png){fig-alt="The notebook is open in Source. The Console reports the recovery CSV and the two estimates, 549 and 550."}
+
+## Demonstrate: draw the interval · 20 minutes
+
+Use [ACS table B25003](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003) and its [field definitions](https://api.census.gov/data/2024/acs/acs5/groups/B25003.html). The 2020–2024 survey estimates occupied housing units, not people. `renter_moe` is a 90% margin in **housing units**. A margin of 111 units is not a margin of 111 percentage points on `pct`. A share has a related numerator and denominator and needs its own uncertainty calculation.
+
+In `limits`, compute the endpoints for **every row** before selecting your pair. Use the same expression for the sum as for the difference, changing the operator.
+
+```r
+intervals <- d |> mutate(lo = renter - renter_moe,
+                         hi = renter + renter_moe)
+stopifnot(all(intervals$hi - intervals$lo == 2 * intervals$renter_moe))
+pair <- intervals |> filter(tract %in% c("1303", "1509"))
+pair |> select(tract, renter, renter_moe, lo, hi)
+```
+
+**Pause and check.** For 1303 the line should run from 438 to 660. Find any arithmetic lower limits below zero in the full table. A negative endpoint is a warning about the approximation near zero, not a negative home. Keep the calculated values and explain how you would label a public figure.
+
+Build `chart` with `ggplot(pair, aes(x = renter, y = tract))`. Add `geom_segment(aes(x = lo, xend = hi, yend = tract))`, then `geom_point()`. Use `labs()` to give the unit, period, confidence level and source. Print `chart` and use `ggsave("output/intervals.png", chart, width = 8, height = 3.6, dpi = 220)`. Which line is longer? Which point is farther right?
+
+## Test the claim · 20 minutes
+
+The two lines describe individual estimates. Our question concerns a **difference**. Use the [Census Bureau’s comparison guidance](https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2024_Instructions_for_Stat_Testing_ACS.pdf). For this exercise, treat sampling covariance between distinct tracts in the same period as negligible. Do not assume that for a city and one of its tracts, a ratio or overlapping years.
+
+```r
+v <- intervals[match(c("1509", "1303"), intervals$tract), ]
+stopifnot(!anyNA(v$GEOID))
+delta <- v$renter[1] - v$renter[2]
+se <- sqrt(sum((v$renter_moe / 1.645)^2))
+delta + c(-1, 1) * 1.645 * se
+```
+
+1. Explain the order of subtraction. Each 90% margin is approximately 1.645 standard errors. We add the squared standard errors, then take the square root. What does it mean if zero is inside the resulting interval? Why is this different from proving equality?
+2. Repeat with 1303 minus 806. Print the individual intervals alongside the interval for the difference. Can two intervals overlap even when zero falls outside the interval for the difference? Treat this as a teaching example, not a hunt for significant differences across the city.
+3. In `export`, uncomment the write and read-back check. Keep all 199 rows, the original fields and both endpoints. Do not replace your Lab 2 input.
+
+## Critique: rewrite the recommendation · 15 minutes
+
+Write a **150-word data biography**. Identify the producer, period, geography, universe, margin and one omission. Explain how your estimate differs from a list of tenants. Would a precision cutoff direct outreach away from people whose housing is already hard to document? Propose a way to ask about organizing priorities without collecting home addresses. Mark one sentence for your poster’s data panel.
+
+**Blackboard discussion:** post the revised recommendation and one question a tenant organizer could answer better than the survey. Do not post personal information. This replaces the regular meeting, not the notebook submission.
+
+**Reading response, scored separately:** use [Spielman, Folch and Nagle](https://europepmc.org/articles/PMC4232960) to explain why the geography of uncertainty matters. Identify one labeling or selection decision you changed.
+
+## Submit and keep · 10 minutes
+
+Restart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, full `output/intervals.csv`, biography, response and credits. Keep your editable project for [Lab 4](../lab04/index.qmd). Install `sf` in the Console before the next meeting.
+
+- **Workflow (1):** the notebook renders from the documented path and exports a complete, readable table and chart.
+- **Check (1):** both comparisons use count margins, state the assumption and distinguish overlap from the difference test.
+- **Interpretation (1):** the biography revises the outreach claim and identifies a specific omission and poster sentence.

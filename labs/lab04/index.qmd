@@ -1,0 +1,80 @@
+---
+title: "What does a projection decide?"
+subtitle: "Lab 4 · A missing tract, two ways to join and a first map"
+---
+
+**Due {{< var labfour >}} at 11:59 p.m. Eastern** · 3 lab points · Submit the [poster proposal](../../project/index.qmd#assessment) separately.
+
+[Housing project if needed](../../downloads/Housing.zip){.primary-action} [Lecture slides (.pptx)](../../slides/04-what-does-a-projection-decide.pptx){.next-action}
+
+The tenant union receives a Baltimore map with 199 polygons and two blank renter shares. One blank belongs there. One is our mistake. Can you tell which is which before recommending where to canvass?
+
+## Encounter: break a join · 10 minutes
+
+Keep using `Housing.Rproj` from [Lab 3](../lab03/index.qmd). Open `lab04.qmd` in RStudio Desktop, **Source** mode. If needed run `install.packages("sf")` once in the Console. Work from `output/intervals.csv`, your `input/tracts.csv` or the bundled Lab 2 table, in that order. Record the path in your notebook.
+
+Run setup. It changes a single ID in a copy called `broken`. The [2024 TIGER/Line boundaries](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip) are unchanged. Compare `nrow(trial)`, `sum(is.na(trial$tract))` and `sum(is.na(trial$pct))`. Why can a left join preserve the expected row count and still lose a relationship?
+
+## Demonstrate: audit before repair · 15 minutes
+
+The geometry records carry `tr_name`. The table carries `tract`. These are display labels. Use the full 11-character `GEOID` as a relationship key. The setup strips geometry from `ids` for the key audit only.
+
+```r
+sum(duplicated(ids$GEOID))
+anti_join(ids, broken, by = "GEOID")
+anti_join(broken, ids, by = "GEOID") |> select(GEOID, tract)
+```
+
+1. Count duplicates and absent IDs on both sides. Record both unmatched IDs, not just the number of failures. Make a before-and-after audit table by repeating the checks with `tab`. Save it in your notebook. Why could a duplicate multiply a count?
+2. Confirm `all(st_is_valid(tracts))` and `!any(st_is_empty(tracts))`. Use `joined <- left_join(tracts, tab, by = "GEOID")`. Do not edit a tract label or fill a percentage to repair the join.
+3. Verify 199 unique keys, no unmatched rows and agreement between `tr_name` and `tract`. Drop geometry for a moment and inspect `occupied` and `renter` wherever `pct` remains missing. Write a legend label for that condition.
+
+## Measure the same two polygons · 15 minutes
+
+Inspect `st_crs(joined)$epsg`, `st_is_longlat(joined)` and `st_bbox(joined)`. The source uses NAD83 longitude and latitude. Use [st_transform](https://r-spatial.github.io/sf/reference/st_transform.html) to change the coordinates. Assigning a different CRS label to the same numbers is not a transformation.
+
+```r
+city <- st_transform(joined, 26985)
+st_crs(city)$units_gdal
+st_bbox(city)
+focus <- filter(city, tract %in% c("1303", "1509"))
+as.numeric(st_area(focus)) / 1e6
+```
+
+Repeat the planar measurement after transforming `focus` to EPSG:3857. Report both tract areas in square kilometers and the percentage change relative to [NAD83 / Maryland](https://epsg.io/26985). Why do two systems with meter units disagree? State Plane is a local choice, not an equal-area guarantee. These are entire polygons, including any water. Geographic coordinates can support [geodesic measurements](https://r-spatial.github.io/sf/reference/geos_measures.html); degrees are not meters.
+
+**Pause and check.** Confirm that both `GEOID` and `pct` are identical before and after transformation. If the coordinates still look like longitude and latitude, inspect the object you measured.
+
+## Change the relationship · 10 minutes
+
+Run the `locate` chunk to read three instructor-selected points. Longitude comes first. These coordinates start in WGS84, not the tract file’s source CRS. Transform them to the same local CRS.
+
+```r
+hits <- st_within(centres, city)
+lengths(hits)
+stopifnot(all(lengths(hits) == 1L))
+located <- st_join(centres, city["GEOID"], join = st_within)
+st_drop_geometry(located)
+```
+
+Explain what [the predicate](https://r-spatial.github.io/sf/reference/st_join.html) means. Inspect a zero or multiple match before changing the rule. What if a center lies precisely on a shared boundary? These points locate [Lab 6](../vertical-city/index.qmd) samples. They do not establish neighborhood boundaries.
+
+## Map and reopen · 15 minutes
+
+Build `locator` with `ggplot()`. Add `geom_sf(data = city)` as context, `geom_sf(data = focus)` in a distinct fill and `geom_sf(data = centres)` in a contrasting point symbol. Label both comparison tracts, using leader lines or a key where needed. Include the place, unit, source, date and a statement of what the points represent. Save `output/locator.png` with `ggsave()`.
+
+![Inspect the map in Plots and use Zoom before judging labels. The highlighted tracts and sample centers answer different questions.](../../assets/h-result4.png){fig-alt="RStudio with a Baltimore locator map. Two tracts are teal and three sample centers are rust-colored points."}
+
+Close any QGIS layers using your files. Uncomment `export` and render. Reopen `output/housing.gpkg`, layer `housing`, with `use_map()`. Check the key order, CRS, validity and the missing share. A fresh [Lab 5](../lab05/index.qmd) can use `data/restart.gpkg`, but that is not a substitute for your own Lab 4 export.
+
+## Critique and submit · 10 minutes
+
+Explain which outreach decision could change if a lost key looked like zero renters. Distinguish a statistical tract from a place where tenants organize. Carry one measurement choice and one limit to your **separate proposal**, also due {{< var proposal >}}.
+
+**Reading response, scored separately:** use O’Sullivan chapter 3 or [Walker chapter 5](https://walker-data.com/census-r/census-geographic-data-and-applications-in-r.html) to challenge your key, unit or map. Describe your revision.
+
+Submit one compressed Housing folder on Blackboard with source, inputs, HTML, audit, area comparison, three point matches, locator, GeoPackage and response. Keep the project for next week.
+
+- **Workflow (1):** reproducible locator and reopened projected layer with the original keys and attributes.
+- **Check (1):** two-sided audit, area comparison with units and explicit point-match counts.
+- **Interpretation (1):** a specific consequence of the failed join, a projection limit and a proposal decision.

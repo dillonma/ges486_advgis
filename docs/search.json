@@ -11,7 +11,7 @@
     "href": "project/index.html#choose-a-relationship",
     "title": "Individual research poster",
     "section": "Choose a relationship",
-    "text": "Choose a relationship\n“Vacancy in Baltimore” identifies a topic. “Do city vacancy notices concentrate among parcels held by repeat owners, and how might inspection practices shape that pattern?” identifies a relationship and a rival explanation. You would need a parcel inventory to construct an ownership denominator, not just a list of notices. Do not publish identifiable household records.\nAfter Lab 2, add a working sentence to your poster notes: “I count ___ among . That choice leaves out .” If a rate does not suit your project, name the records eligible to enter your comparison instead. Revisit that choice in the proposal."
+    "text": "Choose a relationship\n“Vacancy in Baltimore” identifies a topic. “Do city vacancy notices concentrate among parcels held by repeat owners, and how might inspection practices shape that pattern?” identifies a relationship and a rival explanation. You would need a parcel inventory to construct an ownership denominator, not just a list of notices. Do not publish identifiable household records.\nAfter Lab 2, add a working sentence to your poster notes: “I count ___ among . That choice leaves out .” If a rate does not suit your project, name the records eligible to enter your comparison instead. Revisit that choice in the proposal.\nUse Lab 3 to write your own data biography. In Lab 4, identify what your proposed spatial relationship leaves unmatched. After Lab 5, save two versions of one figure and note who or what changes category. For Lab 6, decide whether a second perspective clarifies your claim or hides the missing observations. These are working notes for the existing milestones, not extra assignments."
   },
   {
     "objectID": "project/index.html#assessment",
@@ -39,21 +39,21 @@
     "href": "labs/lab07/index.html#encounter-find-the-coldest-cell",
     "title": "How hot is Baltimore?",
     "section": "Encounter: find the coldest cell",
-    "text": "Encounter: find the coldest cell\nExtract Heat once for both weeks. Open Heat.Rproj and lab07.qmd in RStudio Desktop, Source mode. Run install.packages(c(\"terra\", \"jsonlite\", \"dplyr\")) in the Console if needed. You also need knitr and rmarkdown from Lab 1. Run the setup chunk. Write down your minimum and two possible explanations. Which could you check without a thermometer?\n\n\n\nThe Heat project in RStudio. Read the minimum in the Console before you look at the map."
+    "text": "Encounter: find the coldest cell\nIn Lab 6 a flat footprint did not mean a building was absent. Today the missing observation may be stored as a number. What would a map of the raw minimum tell the worker center?\nExtract Heat once for both weeks. Open Heat.Rproj and lab07.qmd in RStudio Desktop, Source mode. Run install.packages(c(\"terra\", \"jsonlite\", \"dplyr\")) in the Console if needed. You also need knitr and rmarkdown from Lab 1. Run the setup chunk. Write down your minimum and two possible explanations. Which could you check without a thermometer?\n\n\n\nThe Heat project in RStudio. Read the minimum in the Console before you look at the map."
   },
   {
     "objectID": "labs/lab07/index.html#demonstrate-acquire-and-inspect-the-scene",
     "href": "labs/lab07/index.html#demonstrate-acquire-and-inspect-the-scene",
     "title": "How hot is Baltimore?",
     "section": "Demonstrate: acquire and inspect the scene",
-    "text": "Demonstrate: acquire and inspect the scene\nIn the Console, run the command once, not on every render:\nsource(\"R/get-scene.R\")\nThe script searches the Planetary Computer catalog for summer 2024 Landsat 8 and 9 scenes, checks coverage and required bands, and ranks eligible scenes by cloud cover. It downloads four bands of the July 16 Landsat 9 item over Baltimore into a new folder under output/acquired/. It checks the metadata, grid and values. It never overwrites data/.\nNo connection? Use the supplied scene and candidate list. Record the path the Console prints. No account or key is required. To compare a successful download with the archived file, run all.equal(values(scene), values(open_scene())). Report any difference rather than mixing inputs. Render from the archived scene so everyone analyzes the same pixels.\nRead data/README.md and inspect scene.json. Record acquisition time, scene ID, sensor, full-scene cloud percentage and the next candidate. Why might the ranking differ if you measured clouds only over the city?\n\nCrop, mask and screen\nPrint dim(scene), names(scene), ext(scene), origin(scene), res(scene) and crs(scene, describe = TRUE). Compare the city and grid before combining them.\nstopifnot(same.crs(scene, city))\nraw &lt;- crop(scene, city, snap = \"out\")\nx &lt;- mask(raw, city, touches = FALSE)\nbad &lt;- flag(x$qa_pixel, 0:5)\nwater &lt;- flag(x$qa_pixel, 7)\nglobal(c(bad, water, x$thermal_dn == 0), \"sum\", na.rm = TRUE)\nWhat is still inside the rectangle after cropping? The mask uses cell centers. Bits 0–5 flag fill, dilated cloud, cirrus, cloud, cloud shadow or snow. Water is a separate analytical exclusion for a land comparison. Flags can overlap. Do not add their counts to estimate total loss. See the USGS quality guide.\nUse ifel(condition, value, NA) to keep clear land with a thermal digital number from 293 to 65535. Apply the USGS conversion once: thermal_dn * 0.00341802 + 149 - 273.15. Call the layer temp. Compare its minimum, maximum, mean and valid count with the unscreened calculation inside the same boundary. Show what happens to a fill value of zero.\n\n\nCompare temperature and greenness\n\nConvert red and near infrared separately with DN * 0.0000275 - 0.2. Retain reflectance between 0 and 1 on clear land. Require a positive sum.\nCompute NDVI as (nir - red) / (nir + red). Check that finite values fall in [−1, 1]. Explain why using unscaled integers changes the result.\nCount common cells with global(!is.na(temp) & !is.na(ndvi), \"sum\"). Map both layers with the same extent, separate keys and an exclusion note. Compare the mean temperature for NDVI below 0.2 and at least 0.6. These are teaching cutoffs, not definitions of shade.\n\nbins &lt;- ifel(ndvi &lt; 0.2, 1, ifel(ndvi &gt;= 0.6, 3, 2))\nzonal(temp, bins, \"mean\", na.rm = TRUE)\nzonal(ifel(!is.na(temp), 1, NA), bins, \"sum\", na.rm = TRUE)\ncoarse &lt;- aggregate(temp, fact = 3, fun = \"mean\", na.rm = TRUE)\nCompare the original maximum with the maximum of the block means. Record both cell sizes and explain how missing values enter a block. The thermal instrument samples at 100 m before resampling to a 30 m grid. Can you assign a separate reading to each rowhouse?\n\n\nWednesday studio: prepare the handoff\nFinish the export chunk. Write output/surface.tif with two bands named temp_c and ndvi, in that order. Reopen it and compare geometry, names and valid counts. In QGIS add the GeoTIFF twice. Under Layer Properties → Symbology, choose Singleband pseudocolor and select a different band on each copy. Record the legend endpoints and the treatment of NoData. Close both layers before rerendering."
+    "text": "Demonstrate: acquire and inspect the scene\nIn the Console, run the command once, not on every render:\nsource(\"R/get-scene.R\")\nThe script searches the Planetary Computer catalog for summer 2024 Landsat 8 and 9 scenes, checks coverage and required bands, and ranks eligible scenes by cloud cover. It downloads four bands of the July 16 Landsat 9 item over Baltimore into a new folder under output/acquired/. It checks the metadata, grid and values. It never overwrites data/.\nWhich file did you use? Print scene_file. A path beginning with output/acquired/ means the download passed its checks. A path of data/scene.tif means you are using the archive. Record the path and any message. No account or key is required. Compare all.equal(values(scene), values(open_scene())). A match alone cannot prove the download succeeded: you may be comparing the archive with itself.\nNo connection or a changed scene? Continue with the supplied scene and candidate list, for the same credit. If a request stalls, press Escape and run scene &lt;- open_scene(). Keep acquisition out of the notebook. Render from the archive so everyone analyzes the same pixels.\nRead data/README.md and inspect scene.json. Record acquisition time, scene ID, sensor, full-scene cloud percentage and the next candidate. Why might the ranking differ if you measured clouds only over the city?\n\nCrop, mask and screen\nPrint dim(scene), names(scene), ext(scene), origin(scene), res(scene) and crs(scene, describe = TRUE). Compare the city and grid before combining them.\nstopifnot(same.crs(scene, city))\nraw &lt;- crop(scene, city, snap = \"out\")\nx &lt;- mask(raw, city, touches = FALSE)\nbad &lt;- flag(x$qa_pixel, 0:5)\nwater &lt;- flag(x$qa_pixel, 7)\nglobal(c(bad, water, x$thermal_dn == 0), \"sum\", na.rm = TRUE)\nWhat is still inside the rectangle after cropping? The mask uses cell centers. Bits 0–5 flag fill, dilated cloud, cirrus, cloud, cloud shadow or snow. Water is a separate analytical exclusion for a land comparison. Flags can overlap. Do not add their counts to estimate total loss. See the USGS quality guide.\nUse ifel(condition, value, NA) to keep clear land with a thermal digital number from 293 to 65535. Apply the USGS conversion once: thermal_dn * 0.00341802 + 149 - 273.15. Call the layer temp. Compare its minimum, maximum, mean and valid count with the unscreened calculation inside the same boundary. Show what happens to a fill value of zero.\n\n\nCompare temperature and greenness\n\nConvert red and near infrared separately with DN * 0.0000275 - 0.2. Retain reflectance between 0 and 1 on clear land. Require a positive sum.\nCompute NDVI as (nir - red) / (nir + red). Check that finite values fall in [−1, 1]. Explain why using unscaled integers changes the result.\nCount common cells with global(!is.na(temp) & !is.na(ndvi), \"sum\"). Map both layers with the same extent, separate keys and an exclusion note. Compare the mean temperature for NDVI below 0.2 and at least 0.6. These are teaching cutoffs, not definitions of shade.\n\nbins &lt;- ifel(ndvi &lt; 0.2, 1, ifel(ndvi &gt;= 0.6, 3, 2))\nzonal(temp, bins, \"mean\", na.rm = TRUE)\nzonal(ifel(!is.na(temp), 1, NA), bins, \"sum\", na.rm = TRUE)\ncoarse &lt;- aggregate(temp, fact = 3, fun = \"mean\", na.rm = TRUE)\nCompare the original maximum with the maximum of the block means. Record both cell sizes and explain how missing values enter a block. The thermal instrument samples at 100 m before resampling to a 30 m grid. Can you assign a separate reading to each rowhouse?\n\n\nWednesday studio: prepare the handoff\nFinish the export chunk. Write output/surface.tif with two bands named temp_c and ndvi, in that order. Reopen it and compare geometry, names and valid counts. In QGIS add the GeoTIFF twice. Under Layer Properties → Symbology, choose Singleband pseudocolor and select a different band on each copy. Record the legend endpoints and the treatment of NoData. Close both layers before rerendering."
   },
   {
     "objectID": "labs/lab07/index.html#critique-revise-the-request",
     "href": "labs/lab07/index.html#critique-revise-the-request",
     "title": "How hot is Baltimore?",
     "section": "Critique: revise the request",
-    "text": "Critique: revise the request\nWrite a 100–150 word recommendation to the worker center. Give one comparison with units, date and time. Explain why surface temperature does not measure indoor air, the length of a shift or access to paid breaks. Propose a safe follow-up that workers would help design. For your own poster, replace one claim about people with a more precise statement about what your source observes.\nReading response: use Geocomputation with R `6.2 or USGS on gaps in temperature retrievals to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause."
+    "text": "Critique: revise the request\nWrite a 100–150 word recommendation to the worker center. Give one comparison with units, date and time. Explain why surface temperature does not measure indoor air, the length of a shift or access to paid breaks. Propose a safe follow-up that workers would help design. For your own poster, replace one claim about people with a more precise statement about what your source observes.\nReading response: use Geocomputation with R §6.2 or USGS on gaps in temperature retrievals to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause."
   },
   {
     "objectID": "labs/lab07/index.html#submit-and-keep",
@@ -63,193 +63,95 @@
     "text": "Submit and keep\nSubmit the Heat folder with project, scripts, data, edited notebook, rendered HTML, paired maps, recommendation and GeoTIFF. Omit the duplicate output/acquired/ downloads. Keep your working copy for Lab 8.\n\nWorkflow (1): a fresh render from the documented scene and a readable two-band GeoTIFF.\nCheck (1): before and after values, common cells, NDVI comparison and the scale test.\nInterpretation (1): a defensible recommendation and a concrete change to your poster. The reading response is graded separately."
   },
   {
-    "objectID": "labs/lab02/index.html",
-    "href": "labs/lab02/index.html",
-    "title": "Who gets counted?",
+    "objectID": "labs/lab05/index.html",
+    "href": "labs/lab05/index.html",
+    "title": "Which classification changes the story?",
     "section": "",
-    "text": "Due Friday, February 5 at 11:59 p.m. Eastern · 3 lab points · Submit through Blackboard.\nDownload Tenure.zip Lecture slides (.pptx)\nA Baltimore tenant union has enough volunteers to start in one tract this evening. One organizer wants to reach the largest possible number of renter households. Another wants to start where renting is most common. Would you send them to the same place?"
+    "text": "Due Friday, February 26 at 11:59 p.m. Eastern · 3 lab points · Submit through Blackboard.\nHousing project if needed Lecture slides (.pptx)\nA field team will send extra canvassers only to tracts in the darkest class. Tract 203 has a renter share just under 80%. Predict what happens if the lower edge of the darkest class shifts to 75%. What changed for residents?"
   },
   {
-    "objectID": "labs/lab02/index.html#encounter-choose-a-tract",
-    "href": "labs/lab02/index.html#encounter-choose-a-tract",
-    "title": "Who gets counted?",
-    "section": "Encounter: choose a tract",
-    "text": "Encounter: choose a tract\n\n\n\nCentral Baltimore City, north up. Teal marks the two options, not how many people rent. Boundaries: U.S. Census Bureau, 2024 TIGER/Line.\n\n\n\n\n\nCensus tract\nRenter-occupied units\nAll occupied units\n\n\n\n\n2201\n1,835\n2,805\n\n\n402\n517\n531\n\n\n\nSource: U.S. Census Bureau, 2020–2024 American Community Survey (ACS), table B25003. These are estimates for one five-year period.\n\nPick a tract using only the renter count. Write down what you think that number tells the organizers.\nIn the RStudio Console, calculate 100 * renter / occupied with the numbers from each row. Do not type the thousands separators.\nCompare your choices. Name one condition that could prevent volunteers from reaching households in either tract. Keep your prediction for the notebook."
+    "objectID": "labs/lab05/index.html#encounter-inspect-your-layer-10-minutes",
+    "href": "labs/lab05/index.html#encounter-inspect-your-layer-10-minutes",
+    "title": "Which classification changes the story?",
+    "section": "Encounter: inspect your layer · 10 minutes",
+    "text": "Encounter: inspect your layer · 10 minutes\nOpen Housing.Rproj and lab05.qmd in RStudio Desktop, Source mode. Run setup. It reads Lab 4’s output/housing.gpkg first, then data/restart.gpkg if the export is absent. If a damaged export stops the check, keep a copy under another name and explain the restart. Record the path.\nRead summary(p). Confirm 199 polygons, 198 defined percentages and one undefined share. The universe is occupied housing units, not households contacted. Do not discard a polygon, round the percentages or replace missingness with zero."
   },
   {
-    "objectID": "labs/lab02/index.html#demonstrate-rebuild-the-comparison",
-    "href": "labs/lab02/index.html#demonstrate-rebuild-the-comparison",
-    "title": "Who gets counted?",
-    "section": "Demonstrate: rebuild the comparison",
-    "text": "Demonstrate: rebuild the comparison\nExtract Tenure and open Tenure.Rproj, then lab02.qmd in RStudio Desktop, Source mode. Use R 4.1 or later. If needed, run install.packages(c(\"dplyr\", \"ggplot2\")) once in the Console. You also need knitr and rmarkdown from Lab 1. The data are included. You can finish the entire assignment without an API key.\n\nCheck the records\nRead data/README.md alongside the Census field definitions. Identify the universe, the set of units eligible for this table, and distinguish it from the geography of a row. The estimates refer to housing units, not people. Run the setup and import chunks, then add checks such as:\nnrow(housing)\nn_distinct(housing$GEOID)\nall(grepl(\"^24510[0-9]{6}$\", housing$GEOID))\nall(housing$owner + housing$renter == housing$occupied)\nExpect 199 distinct 11-character tract keys, one for each row. The prefix 24510 selects Baltimore City, not Baltimore County. Keep both the short label and full ID as text. The short label alone is not a national key.\n\n\n\nRStudio Desktop after import. Check the project name, the notebook in Source and the object in Environment.\n\n\n\n\nFind a fraction that fails\nType this in the audit chunk. The pipe |&gt; passes a result to the next function. The single | inside the test means “or.”\nhousing |&gt;\n  filter(is.na(occupied) | occupied &lt;= 0) |&gt;\n  select(GEOID, tract, occupied, renter)\nCompare 0 / 0 with 0 / 100 in the Console. Explain why mapping both values as 0% would be misleading. If a negative code appears, consult the data dictionary before proceeding.\nUse mutate() to add a percentage called pct to a new object called city. Inside the calculation, na_if(occupied, 0) turns a zero divisor into a missing value without changing the original count. Keep the entire row. Report the number of missing shares and check that every defined share lies between 0 and 100. Round only for display.\n\n\nMake two charts\nUse the two full IDs supplied in the notebook. Create a smaller object with pair &lt;- city |&gt; filter(GEOID %in% ids). Check that it contains exactly two rows. Print tract, renter, occupied and pct together.\nggplot(pair, aes(tract, renter)) +\n  geom_col(fill = \"#006860\", width = 0.6) +\n  labs(x = \"Census tract\", y = \"Renter-occupied units\") +\n  theme_minimal(base_size = 15)\n\nMake a second chart for pct. Keep tract order fixed, label the new axis and use a 0 to 100 scale. Do not put two units on one axis.\nCompare your charts with ggplot(pair, aes(tract)) + geom_bar(). Why do two bars of height one appear? See the ggplot2 distinction between counting and plotting values.\nWrite a caption naming the source, period, table, geography, denominator and one unsupported inference. Describe the estimates without claiming a statistically significant difference."
+    "objectID": "labs/lab05/index.html#demonstrate-write-three-rules-15-minutes",
+    "href": "labs/lab05/index.html#demonstrate-write-three-rules-15-minutes",
+    "title": "Which classification changes the story?",
+    "section": "Demonstrate: write three rules · 15 minutes",
+    "text": "Demonstrate: write three rules · 15 minutes\nEach map has five ordered classes. Give each rule six strictly increasing endpoints. Keep the unrounded break table in your notebook.\nequal &lt;- seq(0, 100, by = 20)\nquintile &lt;- c(0, unname(quantile(p, (1:4)/5, na.rm = TRUE, type = 7)), 100)\nparity &lt;- c(0, 25, 45, 55, 75, 100)\n\nEqual width: divide the possible range, not the observed range. What is comparable across cities?\nQuintiles: use type 7 sample quantiles for four interior breaks. Does about a fifth of tracts mean a fifth of tenants?\nNear parity: a hypothetical joint tenant and owner-occupier meeting uses 45% to below 55% as its middle band. The outer breaks mark one-quarter and three-quarters. Explain who chose that tolerance. It is neither a legal threshold nor an uncertainty interval.\n\nUncomment cuts in the notebook and print do.call(rbind, cuts). If you prefer another invitation rule, test it after the common three."
   },
   {
-    "objectID": "labs/lab02/index.html#critique-revise-your-claim",
-    "href": "labs/lab02/index.html#critique-revise-your-claim",
-    "title": "Who gets counted?",
-    "section": "Critique: revise your claim",
-    "text": "Critique: revise your claim\nConsider an apartment occupied without rent, with its owner living elsewhere. Where does the ACS tenure definition put it? What happens to a vacant apartment or a bed in group quarters? Revise the sentence “97.4% of people in tract 402 pay rent and face eviction.” Identify each claim the table cannot support.\nA single landlord could own many units. A tenant might lose a day’s wages waiting for a repair. Pick one of those relationships. Name evidence you would need beyond B25003 and explain how you would protect the people involved.\n\nWednesday studio\nChoose two other tracts with positive occupied totals. Predict the ordering, then report their counts and shares. The order need not reverse. Decide which measure, if either, you would recommend to the union. Explain the limits of judging a whole city from selected pairs.\nFor your poster, finish: “I count ___ among . That choice leaves out . To understand , I would also need .” Use your own topic, even if it has nothing to do with housing.\nReading response, scored separately. Read D’Ignazio and Klein, chapter 4 and Walker, chapters 2 and 3. Name a specific argument, identify the decision it challenges and show how it changed a category, label or claim in your work."
+    "objectID": "labs/lab05/index.html#test-the-edges-15-minutes",
+    "href": "labs/lab05/index.html#test-the-edges-15-minutes",
+    "title": "Which classification changes the story?",
+    "section": "Test the edges · 15 minutes",
+    "text": "Test the edges · 15 minutes\nUse cut to write band(x, b). Check six finite, strictly increasing boundaries from 0 to 100. Reject out-of-range nonmissing values. Inside the function use:\ncut(x, breaks = b, labels = FALSE, right = FALSE, include.lowest = TRUE)\nRun the supplied probe through the equal and parity rules. Exactly 45 enters the middle parity band, 55 enters the next, 100 belongs to class 5 and an undefined share stays missing. Test two identical values on a break and one deliberately repeated boundary in the Console. Do not leave a failing command in the render. If empirical breaks coincide, reconsider the class count instead of splitting ties arbitrarily.\nUse lapply(cuts, function(b) band(p, b)) to build classes. For each method count table(factor(v, levels = 1:5), useNA = \"always\"), where v is one vector of assignments. Each column should sum to 199, including the undefined category."
   },
   {
-    "objectID": "labs/lab02/index.html#submit-and-keep-a-copy",
-    "href": "labs/lab02/index.html#submit-and-keep-a-copy",
-    "title": "Who gets counted?",
-    "section": "Submit and keep a copy",
-    "text": "Submit and keep a copy\nExport the full city table to output/tracts.csv using write.csv() with row.names = FALSE. Read the file back with the same colClasses. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.\nSubmit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for Lab 3. A count’s margin of error is in housing units. It does not become a margin in percentage points.\n\n\n\n\n\n\n\nPoint\nWhat to show\n\n\n\n\nWorkflow · 1\nA portable render, two labeled charts and a complete table that can be read back.\n\n\nCheck · 1\nUnique text keys, a defensible zero rule and a second tract comparison.\n\n\nInterpretation · 1\nA caption, outreach decision, missing relationship and revised sentence for your poster."
+    "objectID": "labs/lab05/index.html#hold-the-map-still-15-minutes",
+    "href": "labs/lab05/index.html#hold-the-map-still-15-minutes",
+    "title": "Which classification changes the story?",
+    "section": "Hold the map still · 15 minutes",
+    "text": "Hold the map still · 15 minutes\nUncomment the maps chunk. Open R/panels.R to see how the helper keeps extent, order, palette and boundaries fixed. It draws your assignments, not a new classification. Check the saved PNG, not just a small Plots pane. Which tracts draw attention under one rule but not another?\n\n\n\nThe common comparison. Read the four interior breaks above each map. All three use the same boundaries and range.\n\n\nIn compare keep GEOID, tract and pct. Add fixed, rank5 and near from the three class vectors. Define changed as fixed != rank5 | fixed != near. Count pairwise changes and the number of distinct tracts that ever switch. Do not add the pairwise counts. Use all defined tracts as the comparison denominator, then report the excluded case.\nTrace 203, 1303, 1509, 1003 and one tract of your choice through the three legends. Contrast a switch with a stable class. What does the map leave out about the sampling margins from Lab 3?"
   },
   {
-    "objectID": "labs/lab02/index.html#optional-trace-the-download",
-    "href": "labs/lab02/index.html#optional-trace-the-download",
-    "title": "Who gets counted?",
-    "section": "Optional: trace the download",
-    "text": "Optional: trace the download\nThe course extraction script reads the Census summary file without a key. If you already have a Census key configured privately, use Walker’s get_acs() guide to compare the same fields. Run this separately, not during projection or in your submitted notebook. The live query is not graded.\napi_check &lt;- tidycensus::get_acs(\n  geography = \"tract\", state = \"24\", county = \"510\",\n  variables = c(occupied = \"B25003_001\", owner = \"B25003_002\",\n                renter = \"B25003_003\"),\n  year = 2024, survey = \"acs5\", output = \"wide\",\n  geometry = FALSE\n)\nsetequal(api_check$GEOID, housing$GEOID)\nUse the supplied CSV for submission. Never paste a key into code, screenshots or files you share."
+    "objectID": "labs/lab05/index.html#check-the-handoff-10-minutes",
+    "href": "labs/lab05/index.html#check-the-handoff-10-minutes",
+    "title": "Which classification changes the story?",
+    "section": "Check the handoff · 10 minutes",
+    "text": "Check the handoff · 10 minutes\nComplete export. Save breaks.csv, classes.csv and classes.gpkg under output/. Reopen the layer with st_read() and check 199 keys and the same missing category. Install QGIS by next week.\nOptional QGIS preview: add the classes layer and choose Properties → Symbology → Categorized. Use the expression coalesce(\"fixed\", 0). Classify, set code 0 to brown and label it “Undefined share.” Use sequential colors for 1–5, relabel them with your break ranges and check tract 203 with Identify. The zero is a display code only. Do not recalculate the percentages. Close the layer before another render.\n\n\n\nQGIS reads classes created in R. Change visibility one layer at a time if comparing styles."
   },
   {
-    "objectID": "labs/index.html",
-    "href": "labs/index.html",
-    "title": "Labs and slides",
+    "objectID": "labs/lab05/index.html#critique-and-submit-10-minutes",
+    "href": "labs/lab05/index.html#critique-and-submit-10-minutes",
+    "title": "Which classification changes the story?",
+    "section": "Critique and submit · 10 minutes",
+    "text": "Critique and submit · 10 minutes\nWrite about 100 words to the field team. Choose a rule, explain a consequence for one tract and say what else organizers would need before using it. A tract’s renter share cannot tell us whether a landlord controls several buildings or who has time to attend. Name a sensitivity check for your own poster.\nReading response, scored separately: use Schuurman or O’Sullivan chapter 5 to revise one category or legend. GES 687: also use Carter. If you map racial categories, identify who defined them, where they overlap and what your grouping suppresses.\nSubmit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break and class tables, GeoPackage, recommendation, response and credits. Keep the classification comparison for the first poster draft. In Lab 6, ask what it means when an entire building disappears from a skyline.\n\nWorkflow (1): portable render, comparable maps, exact breaks and a readable classified layer.\nCheck (1): boundary and tie tests, correct denominators, a changed tract and a stable one.\nInterpretation (1): audience-specific choice, social consequence and a concrete poster test."
+  },
+  {
+    "objectID": "labs/lab03/index.html",
+    "href": "labs/lab03/index.html",
+    "title": "How uncertain is the comparison?",
     "section": "",
-    "text": "Use each lab to make a decision about your own project. The syllabus sets the dates and readings. Submit a brief reading response with each lab: name a specific argument, explain which technical choice it challenges and describe what you did about it."
+    "text": "Due Friday, February 12 at 11:59 p.m. Eastern · 3 lab points · Self-paced, no regular meetings.\nDownload Housing.zip Self-paced slides (.pptx)\nA tenant union can hold one evening of outreach. Tract 1303 has an estimated 549 renter-occupied homes. Tract 1509 has 550. Before reading the margins, choose where you would start if you wanted to reach more homes. Write the reason in one sentence. Keep it, even if you change your mind."
   },
   {
-    "objectID": "labs/index.html#lab-1-who-appears-in-a-skyline",
-    "href": "labs/index.html#lab-1-who-appears-in-a-skyline",
-    "title": "Labs and slides",
-    "section": "Lab 1 · Who appears in a skyline?",
-    "text": "Lab 1 · Who appears in a skyline?\nOpen Lab 1 · RStudio starter · PowerPoint\nRender a Quarto notebook and a landscape poster. Use three equal-sized samples to ask what a count can conceal. Carry your question, audience and first doubt into the poster."
+    "objectID": "labs/lab03/index.html#encounter-recover-the-evidence-10-minutes",
+    "href": "labs/lab03/index.html#encounter-recover-the-evidence-10-minutes",
+    "title": "How uncertain is the comparison?",
+    "section": "Encounter: recover the evidence · 10 minutes",
+    "text": "Encounter: recover the evidence · 10 minutes\n\nExtract Housing once for Labs 3, 4 and 5. Copy the complete output/tracts.csv from Lab 2 to Housing/input/tracts.csv. Keep your original. No Lab 2 file? Leave the input folder alone. The notebook reads the supplied data/lab02.csv instead.\nOpen Housing.Rproj in RStudio Desktop, then lab03.qmd in Source mode. Replace the author. Use R 4.1 or later, knitr, rmarkdown, dplyr and ggplot2. Read data/README.md. Run the setup chunk with its green arrow.\nRecord the printed path. Check nrow(d), anyDuplicated(d$GEOID) and names(d) in the Console. The notebook expects 199 different text keys, not a two-row extract. If it stops, correct the export or rename your input to my-attempt.csv and rerun setup. Explain which path you used.\n\n\n\n\nThe Housing project in RStudio Desktop. Run setup in Source, then check which file the Console used."
   },
   {
-    "objectID": "labs/index.html#lab2",
-    "href": "labs/index.html#lab2",
-    "title": "Labs and slides",
-    "section": "Lab 2 · Who gets counted?",
-    "text": "Lab 2 · Who gets counted?\nOpen Lab 2 · RStudio starter and Census data · PowerPoint\nWhere should a tenant union start? Compare two Baltimore City tracts by renter-occupied units and renter share. Test a zero denominator, make two charts and decide which question each can answer. Keep the complete table for Lab 3."
+    "objectID": "labs/lab03/index.html#demonstrate-draw-the-interval-20-minutes",
+    "href": "labs/lab03/index.html#demonstrate-draw-the-interval-20-minutes",
+    "title": "How uncertain is the comparison?",
+    "section": "Demonstrate: draw the interval · 20 minutes",
+    "text": "Demonstrate: draw the interval · 20 minutes\nUse ACS table B25003 and its field definitions. The 2020–2024 survey estimates occupied housing units, not people. renter_moe is a 90% margin in housing units. A margin of 111 units is not a margin of 111 percentage points on pct. A share has a related numerator and denominator and needs its own uncertainty calculation.\nIn limits, compute the endpoints for every row before selecting your pair. Use the same expression for the sum as for the difference, changing the operator.\nintervals &lt;- d |&gt; mutate(lo = renter - renter_moe,\n                         hi = renter + renter_moe)\nstopifnot(all(intervals$hi - intervals$lo == 2 * intervals$renter_moe))\npair &lt;- intervals |&gt; filter(tract %in% c(\"1303\", \"1509\"))\npair |&gt; select(tract, renter, renter_moe, lo, hi)\nPause and check. For 1303 the line should run from 438 to 660. Find any arithmetic lower limits below zero in the full table. A negative endpoint is a warning about the approximation near zero, not a negative home. Keep the calculated values and explain how you would label a public figure.\nBuild chart with ggplot(pair, aes(x = renter, y = tract)). Add geom_segment(aes(x = lo, xend = hi, yend = tract)), then geom_point(). Use labs() to give the unit, period, confidence level and source. Print chart and use ggsave(\"output/intervals.png\", chart, width = 8, height = 3.6, dpi = 220). Which line is longer? Which point is farther right?"
   },
   {
-    "objectID": "labs/index.html#lab3",
-    "href": "labs/index.html#lab3",
-    "title": "Labs and slides",
-    "section": "Lab 3 · How uncertain is the comparison?",
-    "text": "Lab 3 · How uncertain is the comparison?\nUse the saved tract table. For one directly published estimate, graph its 90% margin of error on either side of the estimate. Compare two tracts with similar point estimates. Do not reuse a count’s margin of error as the uncertainty for a ratio. Explain why overlapping intervals alone do not settle a significance test.\nSubmit: an interval plot and a 150-word data biography naming the survey, geography, time period, population, uncertainty and one omission. Choose a sentence to carry into the poster’s data panel."
+    "objectID": "labs/lab03/index.html#test-the-claim-20-minutes",
+    "href": "labs/lab03/index.html#test-the-claim-20-minutes",
+    "title": "How uncertain is the comparison?",
+    "section": "Test the claim · 20 minutes",
+    "text": "Test the claim · 20 minutes\nThe two lines describe individual estimates. Our question concerns a difference. Use the Census Bureau’s comparison guidance. For this exercise, treat sampling covariance between distinct tracts in the same period as negligible. Do not assume that for a city and one of its tracts, a ratio or overlapping years.\nv &lt;- intervals[match(c(\"1509\", \"1303\"), intervals$tract), ]\nstopifnot(!anyNA(v$GEOID))\ndelta &lt;- v$renter[1] - v$renter[2]\nse &lt;- sqrt(sum((v$renter_moe / 1.645)^2))\ndelta + c(-1, 1) * 1.645 * se\n\nExplain the order of subtraction. Each 90% margin is approximately 1.645 standard errors. We add the squared standard errors, then take the square root. What does it mean if zero is inside the resulting interval? Why is this different from proving equality?\nRepeat with 1303 minus 806. Print the individual intervals alongside the interval for the difference. Can two intervals overlap even when zero falls outside the interval for the difference? Treat this as a teaching example, not a hunt for significant differences across the city.\nIn export, uncomment the write and read-back check. Keep all 199 rows, the original fields and both endpoints. Do not replace your Lab 2 input."
   },
   {
-    "objectID": "labs/index.html#lab4",
-    "href": "labs/index.html#lab4",
-    "title": "Labs and slides",
-    "section": "Lab 4 · What does a projection decide?",
-    "text": "Lab 4 · What does a projection decide?\nJoin a matching-vintage tract geometry to your table. Count duplicate IDs and unmatched rows on each side. Compare the units of longitude and latitude with a local projected CRS. For Maryland use EPSG:26985 for the planar exercise. Transform coordinates rather than relabel them.\nSubmit: your first map and a join audit. Explain the consequences of one missing or mismatched unit. Submit the proposal separately."
+    "objectID": "labs/lab03/index.html#critique-rewrite-the-recommendation-15-minutes",
+    "href": "labs/lab03/index.html#critique-rewrite-the-recommendation-15-minutes",
+    "title": "How uncertain is the comparison?",
+    "section": "Critique: rewrite the recommendation · 15 minutes",
+    "text": "Critique: rewrite the recommendation · 15 minutes\nWrite a 150-word data biography. Identify the producer, period, geography, universe, margin and one omission. Explain how your estimate differs from a list of tenants. Would a precision cutoff direct outreach away from people whose housing is already hard to document? Propose a way to ask about organizing priorities without collecting home addresses. Mark one sentence for your poster’s data panel.\nBlackboard discussion: post the revised recommendation and one question a tenant organizer could answer better than the survey. Do not post personal information. This replaces the regular meeting, not the notebook submission.\nReading response, scored separately: use Spielman, Folch and Nagle to explain why the geography of uncertainty matters. Identify one labeling or selection decision you changed."
   },
   {
-    "objectID": "labs/index.html#lab5",
-    "href": "labs/index.html#lab5",
-    "title": "Labs and slides",
-    "section": "Lab 5 · Which classification changes the story?",
-    "text": "Lab 5 · Which classification changes the story?\nUse one rate, extent, palette and set of polygons. Compare equal intervals, quantiles and breaks justified by a substantive threshold. Make missing values visible in all three. Identify one place that changes category. If you use race categories, describe who specified them, where categories overlap and why you kept or combined them.\nSubmit: three small multiples, the break values and a 100-word choice of map for your audience. Explain the social consequence of one classification decision."
-  },
-  {
-    "objectID": "labs/index.html#lab-6-the-vertical-city",
-    "href": "labs/index.html#lab-6-the-vertical-city",
-    "title": "Labs and slides",
-    "section": "Lab 6 · The vertical city",
-    "text": "Lab 6 · The vertical city\nOpen Lab 6 · Building data and starter · PowerPoint\nReturn to the three samples. Audit the provenance of their heights, join the spatial features in R and use QGIS to compare a plan with an oblique view. Decide what your own poster needs."
-  },
-  {
-    "objectID": "labs/index.html#lab7",
-    "href": "labs/index.html#lab7",
-    "title": "Labs and slides",
-    "section": "Lab 7 · How hot is Baltimore?",
-    "text": "Lab 7 · How hot is Baltimore?\nOpen Lab 7 · Heat project for both weeks · PowerPoint\nDiagnose an impossible temperature. Search for a Landsat scene, mask suspect pixels, calculate land surface temperature and NDVI, then test what disappears at a coarser resolution. Save your GeoTIFF for Lab 8."
-  },
-  {
-    "objectID": "labs/index.html#lab8",
-    "href": "labs/index.html#lab8",
-    "title": "Labs and slides",
-    "section": "Lab 8 · Who bears the heat?",
-    "text": "Lab 8 · Who bears the heat?\nOpen Lab 8 · Same Heat project · PowerPoint\nAlign impervious cover to your grid. Compare block groups with tracts, then change the weights from valid area to estimated residents. Identify whose conditions remain invisible in a residential average."
-  },
-  {
-    "objectID": "labs/index.html#lab9",
-    "href": "labs/index.html#lab9",
-    "title": "Labs and slides",
-    "section": "Lab 9 · Is a cluster an explanation?",
-    "text": "Lab 9 · Is a cluster an explanation?\nUse a tract variable from Lab 8. Construct a neighbors list and weights. Check missing values and islands before computing global Moran’s I. Compare contiguity with another defensible neighborhood definition. For a local permutation analysis, record your seed, permutations, multiple-testing decision and treatment of islands. Compare to the null expectation, not a rule that −1 means randomness.\nSubmit: a weights diagram or diagnostic table, a local cluster map and a caveat distinguishing spatial association from a causal process. Explain whose idea of proximity your weights encode. Bring a method and diagnostic for the poster studio."
-  },
-  {
-    "objectID": "labs/index.html#lab10",
-    "href": "labs/index.html#lab10",
-    "title": "Labs and slides",
-    "section": "Lab 10 · What should the reader see first?",
-    "text": "Lab 10 · What should the reader see first?\nBring the analytical result into QGIS. Design a hierarchy of marks, labels and context. Test the map at the physical size it will occupy on the poster. Have a partner find the unit, comparison and missing-data key without your help. Revise the first thing they misread.\nSubmit: your QGIS project, a print-quality export, a before-and-after detail and the reason for one edit. Place the export in the full poster."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Advanced GIS",
-    "section": "",
-    "text": "Spring 2027 · UMBC\n\n\nWho appears in a skyline? In this course you’ll investigate how people produce spatial data, whose work disappears from the map and what a geographic argument can establish.\nStart Lab 1 View the syllabus\n\n\n\n\nDowntown Baltimore. Of 177 footprints in this sample, only 45 have a height in the Overture record. The other 132 remain flat."
-  },
-  {
-    "objectID": "index.html#one-poster-built-over-the-semester",
-    "href": "index.html#one-poster-built-over-the-semester",
-    "title": "Advanced GIS",
-    "section": "One poster, built over the semester",
-    "text": "One poster, built over the semester\n\n\nStart in RStudio\nOpen a project, compare three Baltimore samples and render your first Quarto document. Put your own research question on the poster in the first week.\nLab 1 and slides\n\n\nFinish a map in QGIS\nCarry the same records from R into QGIS. Build a plan and a three-dimensional view, then decide which tells the more defensible story.\nThe vertical city\n\n\nDefend your argument\nDevelop the evidence, test another explanation and use peer critique to revise. A screen presentation is enough. No paid printing required.\nMilestones and rubric"
-  },
-  {
-    "objectID": "syllabus/index.html",
-    "href": "syllabus/index.html",
-    "title": "Syllabus",
-    "section": "",
-    "text": "GES 486 and GES 687 · Spring 2027 · 3 credits · Monday and Wednesday, 1:00–2:15 p.m. · Sondheim 007\nInstructor: Dillon Mahmoudi (he/him) · dillonm@umbc.edu\nOffice hours: By appointment. Email to arrange a time.\nPreparation: GES 486 requires a C or better in GES 386. Bring your desktop GIS skills. We’ll start R together."
-  },
-  {
-    "objectID": "syllabus/index.html#what-you-will-learn",
-    "href": "syllabus/index.html#what-you-will-learn",
-    "title": "Syllabus",
-    "section": "What you will learn",
-    "text": "What you will learn\nA concentration of vacant building notices can tell us something about the city’s enforcement practices. It cannot, by itself, explain why capital left a block, who keeps homes habitable or how tenants experience the threat of displacement. Those distinctions shape which records we join, how we define a neighborhood and whether we publish a map at all.\nBy the showcase you will be able to:\n\nBuild a portable RStudio project that renders a Quarto analysis from documented inputs.\nAcquire and screen a satellite image, align grids and test how resolution, boundaries and weighting affect a claim about heat.\nChoose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.\nInterpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.\nFinish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.\nPresent an individual research poster that makes a geographic argument, names the labor behind its data and addresses foreseeable harms."
-  },
-  {
-    "objectID": "syllabus/index.html#how-we-work",
-    "href": "syllabus/index.html#how-we-work",
-    "title": "Syllabus",
-    "section": "How we work",
-    "text": "How we work\nWe start with a geographic problem you can try on your own computer. You might compare two Baltimore blocks, diagnose a missing file or decide whether a gray footprint means a vacant home. Save your first attempt, even if the code fails. We will work through it live and compare the claims our different choices support.\nMondays combine discussion with live coding. Wednesdays move from a short exercise into project studio. Bring your working folder and a question. During the self-paced week, use the assigned notebook and Blackboard discussion instead of attending a regular meeting.\nStart with R, RStudio Desktop and Quarto. We use RStudio Desktop in Source mode for all live coding and screenshots. Install QGIS by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.\nUse Blackboard for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.\nLabs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure."
-  },
-  {
-    "objectID": "syllabus/index.html#readings",
-    "href": "syllabus/index.html#readings",
-    "title": "Syllabus",
-    "section": "Readings",
-    "text": "Readings\nUse David O’Sullivan’s Computing Geographically as our core text. Walker refers to Analyzing US Census Data. Online references include R for Data Science and Geocomputation with R. Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code."
-  },
-  {
-    "objectID": "syllabus/index.html#calendar",
-    "href": "syllabus/index.html#calendar",
-    "title": "Syllabus",
-    "section": "Schedule",
-    "text": "Schedule\n\n\n\nWeek of\nQuestion and reading\nStudio and submission\n\n\n\n\nJan 25\nWho is the map for? O’Sullivan 1 and Mahmoudi & Shelton.\nLab 1: RStudio, Quarto and a poster question. For next week, install dplyr and ggplot2. The Census key is optional.\n\n\nFeb 1\nWho gets counted? Data Feminism 4 and Walker 2–3.\nLab 2: compare renter counts and shares in two Baltimore tracts, test a denominator and bring a revised caption to studio. Due Friday, February 5.\n\n\nFeb 8\nHow sure are we? Spielman, Folch & Nagle.\nSelf-paced, no regular meetings. Lab 3: margins of error and a data biography.\n\n\nFeb 15\nWhat does a projection decide? O’Sullivan 3 and Walker 5.\nLab 4: spatial joins and first map. Proposal: Friday, February 19.\n\n\nFeb 22\nWho draws the classes? O’Sullivan 5 and Schuurman.\nLab 5: one variable, three classifications. Graduate students add Carter.\n\n\nMar 1\nWhose skyline? Kwan.\nLab 6: GeoPackage, QGIS, a plan and an oblique view.\n\n\nMar 8\nWhat is your argument? Bring a draft, not a new reading.\nDraft 1: Wednesday, March 10. Studio critique. Before the break install terra and jsonlite and open the Heat project.\n\n\nMar 15\nSpring break, March 14–21.\nNo meetings or submission.\n\n\nMar 22\nHow hot is Baltimore? Geocomputation with R §6.2 and USGS on missing temperatures.\nLab 7: Landsat acquisition, masks, NDVI and resolution. Due Friday, March 26.\n\n\nMar 29\nWho bears the heat? Geocomputation with R §6.3 and Grove et al..\nLab 8: raster alignment, zonal summaries, scale and weighting. Due Friday, April 2.\n\n\nApr 5\nIs a cluster an explanation? O’Sullivan 6. Graduate students add Wyly.\nLab 9: neighbors, global and local Moran’s I. Wednesday: poster method check, using O’Sullivan 8 or Smith as appropriate.\n\n\nApr 12\nWhat does polish hide? Pavlovskaya.\nLab 10: QGIS labels, layout and figure export. Full draft: Friday, April 16.\n\n\nApr 19\nWho can challenge your evidence? O’Sullivan 9.\nTwo written critiques: Wednesday, April 21. Revise one analytical and one design decision.\n\n\nApr 26\nWho should see this? Data Feminism 7.\nRevise your poster. Optional URCAD participation or a one-page Quarto site. No public posting required.\n\n\nMay 3\nWhat did you learn?\nShowcase: Wednesday, May 5. Bring a screen-ready PDF and a short presentation.\n\n\n\nFinal files: At the start of the scheduled final exam period for this section. Check Blackboard for the confirmed slot.\nThe UMBC calendar lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2."
-  },
-  {
-    "objectID": "syllabus/index.html#grading",
-    "href": "syllabus/index.html#grading",
-    "title": "Syllabus",
-    "section": "Grading",
-    "text": "Grading\n\n\n\nWork\nCourse weight\nEvidence\n\n\n\n\nTen labs\n30%\n3 points each: a working workflow, an analytical check and an interpretation for the poster.\n\n\nReading responses\n10%\nTen short responses, one per lab. Use a reading to challenge a choice in that lab.\n\n\nStudio participation\n10%\nAttend prepared, share a specific problem and help a peer test a solution. Contact me if you need another way to participate.\n\n\nIndividual poster\n50%\nProposal 10, first draft 10, full draft 10, written peer critique 5, final poster and reproducible files 15. See the rubric.\n\n\n\nThe written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.\nGES 486 letter-grade thresholds: A 90%, B 80%, C 70%, D 60%, F below 60%.\nGES 687 thresholds (draft): A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation."
-  },
-  {
-    "objectID": "syllabus/index.html#expectations-and-support",
-    "href": "syllabus/index.html#expectations-and-support",
-    "title": "Syllabus",
-    "section": "Expectations and support",
-    "text": "Expectations and support\nDeadlines. Work through the labs in order. Lab submissions are due Friday of the assigned week at 11:59 p.m. Eastern unless the schedule specifies a class critique. Bring critique materials to the start of class. Late work loses 5% for each 24-hour period after the deadline. Request an extension before the deadline when possible. Contact me promptly if unexpected circumstances intervene.\nAcademic integrity. Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Fabrication, plagiarism, cheating and helping someone misrepresent work violate UMBC’s academic conduct policy.\nCare in mapping. Do not publish a tenant’s address, a shelter location, a sensitive interview transcript or an API key. Choose an appropriate level of aggregation and discuss risks before collecting personal information. You do not have to disclose a personal experience to complete a project."
-  },
-  {
-    "objectID": "syllabus/index.html#university-notices-and-resources",
-    "href": "syllabus/index.html#university-notices-and-resources",
-    "title": "Syllabus",
-    "section": "University notices and resources",
-    "text": "University notices and resources\nThe following language comes from the UMBC Office of Equity and Civil Rights, 2026–27.\n\nAccessibility and Disability Accommodations, Guidance and Resources (required)\nAccommodations for students with disabilities are provided for all students with a qualified disability under the Americans with Disabilities Act (ADA & ADAAA) and Section 504 of the Rehabilitation Act who request and are eligible for accommodations. The Office of Disability Access and Resources (DAAR) is the UMBC department designated to coordinate accommodations that creates equal access for students when barriers to participation exist in University courses, programs, or activities.\nIf you have a documented disability and need to request academic accommodations in your courses, please refer to the Office of Disability Access and Resources (DAAR) website at accessibility.umbc.edu for registration information and office procedures.\nOffice of Disability Access and Resources (DAAR)\nEmail: disability@umbc.edu\nPhone: 410-455-2459\nIf you will be using the Office of Disability Access and Resources (DAAR) approved accommodations in this class, please contact the instructor to discuss implementation of the accommodations. During remote instruction requirements due to COVID, communication and flexibility will be essential for success.\n\n\nSexual Assault, Sexual Harassment, and Gender Based Violence and Discrimination (required)\nUMBC Policy in addition to federal and state law (to include Title IX) prohibits discrimination and harassment on the basis of sex, sexual orientation, and gender identity in University programs and activities. Any student who is impacted by sexual harassment, sexual assault, domestic violence, dating violence, stalking, sexual exploitation, gender discrimination, pregnancy discrimination, gender-based harassment, or related retaliation should contact the University’s Title IX Coordinator to make a report and/or access support and resources. The Title IX Coordinator can be reached at ecr@umbc.edu or 410-455-1717.\nYou can access support and resources even if you do not want to take any further action. You will not be forced to file a formal complaint or police report. Please be aware that the University may take action on its own if essential to protect the safety of the community.\nIf you are interested in making a report, please use the Online Reporting/Referral Form.  Please note that, if you report anonymously, the University’s ability to respond will be limited.\nNotice that Faculty and Teaching Assistants are Mandated Reporters with Mandatory Reporting Obligations\nAll faculty members and teaching assistants are considered Mandated Reporters, per UMBC’s Interim Policy on Sex Discrimination, Sex-Based Harassment, and Sexual Misconduct. Faculty and teaching assistants therefore required to report all known information regarding alleged conduct that may be a violation of the Policy to the Title IX Coordinator, even if a student discloses an experience that occurred before attending UMBC and/or an incident that only involves people not affiliated with UMBC.  Reports are required regardless of the amount of detail provided and even in instances where support has already been offered or received.\nWhile faculty members want to encourage you to share information related to your life experiences through discussion and written work, students should understand that faculty are required to report past and present sexual harassment, sexual assault, domestic and dating violence, stalking, and gender discrimination that is shared with them to the Title IX Coordinator so that the University can inform students of their rights, resources, and support.  While you are encouraged to do so, you are not obligated to respond to outreach conducted as a result of a report to the Title IX Coordinator.\nIf you need to speak with someone in confidence, who does not have an obligation to report to the Title IX Coordinator, UMBC has a number of Confidential Resources available to support you: \nRetriever Integrated Health (Main Campus): 410-455-2472; Monday – Friday 8:30 a.m. – 5 p.m.; For After-Hours Support, Call 988.\nCenter for Counseling and Well-Being (Shady Grove Campus): 301-738-6273; Monday-Thursday 10:00a.m. – 7:00 p.m. and Friday 10:00 a.m. – 2:00 p.m. (virtual) Online Appointment Request Form\nPastoral Counseling via The Gathering Space for Spiritual Well-Being: 410-455-6795; i3b@umbc.edu; Monday – Friday 8:00 a.m. – 10:00 p.m.\nWomen’s, Gender, and Equity Center (open to students of all genders): 410-455-2714; womenscenter@umbc.edu; Monday – Thursday 9:30 a.m. – 5:00 p.m. and Friday 10:00 a.m. – 4 p.m.\nOther Resources\nShady Grove Student Resources, Maryland Resources, National Resources.\nChild Abuse and Neglect\nPlease note that Maryland law and UMBC policy require that faculty report all disclosures or suspicions of child abuse or neglect to the Department of Social Services and/or the police even if the person who experienced the abuse or neglect is now over 18.\n\n\nPregnant and Parenting Students (required)\nUMBC’s Interim Policy on Sex Discrimination, Sex-Based Harassment, and Sexual Misconduct expressly prohibits all forms of discrimination and harassment on the basis of sex, including pregnancy. Resources for pregnant, parenting and breastfeeding students are available through the University’s Office of Equity and Civil Rights.  Pregnant and parenting students are encouraged to contact the Title IX Coordinator to discuss plans and ensure ongoing access to their academic program with respect to a leave of absence – returning following leave, or any other accommodation that may be needed related to pregnancy, childbirth, adoption, breastfeeding, and/or the early months of parenting.\nIn addition, students who are pregnant and have an impairment related to their pregnancy that qualifies as disability under the ADA may be entitled to accommodations through the Office of Disability Access and Resources (DAR).\n\n\nReligious Observances & Accommodations\nUMBC Policy provides that students should not be penalized because of observances of their religious beliefs, and that students shall be given an opportunity, whenever feasible, to make up within a reasonable time any academic assignment that is missed due to individual participation in religious observances. It is the responsibility of the student to inform the instructor of any intended absences or requested modifications for religious observances in advance, and as early as possible. For questions or guidance regarding religious observances and accommodations, please contact the Office of Equity and Civil Rights at ecr@umbc.edu.\n\n\nHate, Bias, Discrimination and Harassment\nUMBC values safety, cultural and ethnic diversity, social responsibility, lifelong learning, equity, and civic engagement.\nConsistent with these principles, UMBC Policy prohibits discrimination and harassment in its educational programs and activities or with respect to employment terms and conditions based on race, creed, color, religion, sex, gender, pregnancy, ancestry, age, gender identity or expression, national origin, veterans status, marital status, sexual orientation, physical or mental disability, or genetic information."
+    "objectID": "labs/lab03/index.html#submit-and-keep-10-minutes",
+    "href": "labs/lab03/index.html#submit-and-keep-10-minutes",
+    "title": "How uncertain is the comparison?",
+    "section": "Submit and keep · 10 minutes",
+    "text": "Submit and keep · 10 minutes\nRestart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, full output/intervals.csv, biography, response and credits. Keep your editable project for Lab 4. Install sf in the Console before the next meeting.\n\nWorkflow (1): the notebook renders from the documented path and exports a complete, readable table and chart.\nCheck (1): both comparisons use count margins, state the assumption and distinguish overlap from the difference test.\nInterpretation (1): the biography revises the outreach claim and identifies a specific omission and poster sentence."
   },
   {
     "objectID": "labs/lab01/index.html",
@@ -301,25 +203,263 @@
     "text": "Submit · 5 minutes\nZip the project folder with both source files, data, extension, rendered HTML and poster PDF. Include your short response to this week’s reading in the notebook. Keep your editable copy for the next milestone.\n\n1 point: the notebook renders in a fresh session using a relative path.\n1 point: your two-window comparison uses correct denominators and distinguishes missing data from absence.\n1 point: your poster renders and identifies a question, audience and data limitation.\n\nData: Overture Maps Foundation, release 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints under ODbL 1.0."
   },
   {
+    "objectID": "syllabus/index.html",
+    "href": "syllabus/index.html",
+    "title": "Syllabus",
+    "section": "",
+    "text": "GES 486 and GES 687 · Spring 2027 · 3 credits · Monday and Wednesday, 1:00–2:15 p.m. · Sondheim 007\nInstructor: Dillon Mahmoudi (he/him) · dillonm@umbc.edu\nOffice hours: By appointment. Email to arrange a time.\nPreparation: GES 486 requires a C or better in GES 386. Bring your desktop GIS skills. We’ll start R together."
+  },
+  {
+    "objectID": "syllabus/index.html#what-you-will-learn",
+    "href": "syllabus/index.html#what-you-will-learn",
+    "title": "Syllabus",
+    "section": "What you will learn",
+    "text": "What you will learn\nA concentration of vacant building notices can tell us something about the city’s enforcement practices. It cannot, by itself, explain why capital left a block, who keeps homes habitable or how tenants experience the threat of displacement. Those distinctions shape which records we join, how we define a neighborhood and whether we publish a map at all.\nBy the showcase you will be able to:\n\nBuild a portable RStudio project that renders a Quarto analysis from documented inputs.\nAcquire and screen a satellite image, align grids and test how resolution, boundaries and weighting affect a claim about heat.\nChoose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.\nInterpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.\nFinish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.\nPresent an individual research poster that makes a geographic argument, names the labor behind its data and addresses foreseeable harms."
+  },
+  {
+    "objectID": "syllabus/index.html#how-we-work",
+    "href": "syllabus/index.html#how-we-work",
+    "title": "Syllabus",
+    "section": "How we work",
+    "text": "How we work\nWe start with a geographic problem you can try on your own computer. You might compare two Baltimore blocks, diagnose a missing file or decide whether a gray footprint means a vacant home. Save your first attempt, even if the code fails. We will work through it live and compare the claims our different choices support.\nMondays combine discussion with live coding. Wednesdays move from a short exercise into project studio. Bring your working folder and a question. During the self-paced week, use the assigned notebook and Blackboard discussion instead of attending a regular meeting.\nStart with R, RStudio Desktop and Quarto. We use RStudio Desktop in Source mode for all live coding and screenshots. Install QGIS by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.\nUse Blackboard for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.\nLabs 3–5 share one Housing project. Keep the unrounded Lab 2 export. During the week of February 8, complete Lab 3 independently and post your revised claim and one question to Blackboard. Install sf before Lab 4. Your own poster proposal is a separate assignment due with Lab 4. Install QGIS before Lab 6. Each shared project includes recovery data so that one unfinished week need not block the next.\nLabs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure."
+  },
+  {
+    "objectID": "syllabus/index.html#readings",
+    "href": "syllabus/index.html#readings",
+    "title": "Syllabus",
+    "section": "Readings",
+    "text": "Readings\nUse David O’Sullivan’s Computing Geographically as our core text. Walker refers to Analyzing US Census Data. Online references include R for Data Science and Geocomputation with R. Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code."
+  },
+  {
+    "objectID": "syllabus/index.html#calendar",
+    "href": "syllabus/index.html#calendar",
+    "title": "Syllabus",
+    "section": "Schedule",
+    "text": "Schedule\n\n\n\nWeek of\nQuestion and reading\nStudio and submission\n\n\n\n\nJan 25\nWho is the map for? O’Sullivan 1 and Mahmoudi & Shelton.\nLab 1: RStudio, Quarto and a poster question. For next week, install dplyr and ggplot2. The Census key is optional.\n\n\nFeb 1\nWho gets counted? Data Feminism 4 and Walker 2–3.\nLab 2: compare renter counts and shares in two Baltimore tracts, test a denominator and bring a revised caption to studio. Due Friday, February 5.\n\n\nFeb 8\nHow sure are we? Spielman, Folch & Nagle.\nSelf-paced, no regular meetings. Lab 3: count intervals, a data biography and Blackboard discussion. Install sf for next week. Due Friday, February 12.\n\n\nFeb 15\nWhat does a projection decide? O’Sullivan 3 and Walker 5.\nLab 4: key audit, projections, spatial join and first map. Lab: Friday, February 19. Separate proposal: Friday, February 19.\n\n\nFeb 22\nWho draws the classes? O’Sullivan 5 and Schuurman.\nLab 5: one variable, three classifications. Due Friday, February 26. Install QGIS for next week. Graduate students add Carter.\n\n\nMar 1\nWhose skyline? Kwan.\nLab 6: GeoPackage, QGIS, a plan and an oblique view. Due Friday, March 5.\n\n\nMar 8\nWhat is your argument? Bring a draft, not a new reading.\nDraft 1: Wednesday, March 10. Studio critique. Before the break install terra and jsonlite and open the Heat project.\n\n\nMar 15\nSpring break, March 14–21.\nNo meetings or submission.\n\n\nMar 22\nHow hot is Baltimore? Geocomputation with R §6.2 and USGS on missing temperatures.\nLab 7: Landsat acquisition, masks, NDVI and resolution. Due Friday, March 26.\n\n\nMar 29\nWho bears the heat? Geocomputation with R §6.3 and Grove et al..\nLab 8: raster alignment, zonal summaries, scale and weighting. Due Friday, April 2.\n\n\nApr 5\nIs a cluster an explanation? O’Sullivan 6. Graduate students add Wyly.\nLab 9: neighbors, global and local Moran’s I. Wednesday: poster method check, using O’Sullivan 8 or Smith as appropriate.\n\n\nApr 12\nWhat does polish hide? Pavlovskaya.\nLab 10: QGIS labels, layout and figure export. Full draft: Friday, April 16.\n\n\nApr 19\nWho can challenge your evidence? O’Sullivan 9.\nTwo written critiques: Wednesday, April 21. Revise one analytical and one design decision.\n\n\nApr 26\nWho should see this? Data Feminism 7.\nRevise your poster. Optional URCAD participation or a one-page Quarto site. No public posting required.\n\n\nMay 3\nWhat did you learn?\nShowcase: Wednesday, May 5. Bring a screen-ready PDF and a short presentation.\n\n\n\nFinal files: At the start of the scheduled final exam period for this section. Check Blackboard for the confirmed slot.\nThe UMBC calendar lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2."
+  },
+  {
+    "objectID": "syllabus/index.html#grading",
+    "href": "syllabus/index.html#grading",
+    "title": "Syllabus",
+    "section": "Grading",
+    "text": "Grading\n\n\n\nWork\nCourse weight\nEvidence\n\n\n\n\nTen labs\n30%\n3 points each: a working workflow, an analytical check and an interpretation for the poster.\n\n\nReading responses\n10%\nTen short responses, one per lab. Use a reading to challenge a choice in that lab.\n\n\nStudio participation\n10%\nAttend prepared, share a specific problem and help a peer test a solution. Contact me if you need another way to participate.\n\n\nIndividual poster\n50%\nProposal 10, first draft 10, full draft 10, written peer critique 5, final poster and reproducible files 15. See the rubric.\n\n\n\nThe written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.\nGES 486 letter-grade thresholds: A 90%, B 80%, C 70%, D 60%, F below 60%.\nGES 687 thresholds (draft): A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation."
+  },
+  {
+    "objectID": "syllabus/index.html#expectations-and-support",
+    "href": "syllabus/index.html#expectations-and-support",
+    "title": "Syllabus",
+    "section": "Expectations and support",
+    "text": "Expectations and support\nDeadlines. Work through the labs in order. Lab submissions are due Friday of the assigned week at 11:59 p.m. Eastern unless the schedule specifies a class critique. Bring critique materials to the start of class. Late work loses 5% for each 24-hour period after the deadline. Request an extension before the deadline when possible. Contact me promptly if unexpected circumstances intervene.\nAcademic integrity. Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Fabrication, plagiarism, cheating and helping someone misrepresent work violate UMBC’s academic conduct policy.\nCare in mapping. Do not publish a tenant’s address, a shelter location, a sensitive interview transcript or an API key. Choose an appropriate level of aggregation and discuss risks before collecting personal information. You do not have to disclose a personal experience to complete a project."
+  },
+  {
+    "objectID": "syllabus/index.html#university-notices-and-resources",
+    "href": "syllabus/index.html#university-notices-and-resources",
+    "title": "Syllabus",
+    "section": "University notices and resources",
+    "text": "University notices and resources\nThe following language comes from the UMBC Office of Equity and Civil Rights, 2026–27.\n\nAccessibility and Disability Accommodations, Guidance and Resources (required)\nAccommodations for students with disabilities are provided for all students with a qualified disability under the Americans with Disabilities Act (ADA & ADAAA) and Section 504 of the Rehabilitation Act who request and are eligible for accommodations. The Office of Disability Access and Resources (DAAR) is the UMBC department designated to coordinate accommodations that creates equal access for students when barriers to participation exist in University courses, programs, or activities.\nIf you have a documented disability and need to request academic accommodations in your courses, please refer to the Office of Disability Access and Resources (DAAR) website at accessibility.umbc.edu for registration information and office procedures.\nOffice of Disability Access and Resources (DAAR)\nEmail: disability@umbc.edu\nPhone: 410-455-2459\nIf you will be using the Office of Disability Access and Resources (DAAR) approved accommodations in this class, please contact the instructor to discuss implementation of the accommodations. During remote instruction requirements due to COVID, communication and flexibility will be essential for success.\n\n\nSexual Assault, Sexual Harassment, and Gender Based Violence and Discrimination (required)\nUMBC Policy in addition to federal and state law (to include Title IX) prohibits discrimination and harassment on the basis of sex, sexual orientation, and gender identity in University programs and activities. Any student who is impacted by sexual harassment, sexual assault, domestic violence, dating violence, stalking, sexual exploitation, gender discrimination, pregnancy discrimination, gender-based harassment, or related retaliation should contact the University’s Title IX Coordinator to make a report and/or access support and resources. The Title IX Coordinator can be reached at ecr@umbc.edu or 410-455-1717.\nYou can access support and resources even if you do not want to take any further action. You will not be forced to file a formal complaint or police report. Please be aware that the University may take action on its own if essential to protect the safety of the community.\nIf you are interested in making a report, please use the Online Reporting/Referral Form.  Please note that, if you report anonymously, the University’s ability to respond will be limited.\nNotice that Faculty and Teaching Assistants are Mandated Reporters with Mandatory Reporting Obligations\nAll faculty members and teaching assistants are considered Mandated Reporters, per UMBC’s Interim Policy on Sex Discrimination, Sex-Based Harassment, and Sexual Misconduct. Faculty and teaching assistants therefore required to report all known information regarding alleged conduct that may be a violation of the Policy to the Title IX Coordinator, even if a student discloses an experience that occurred before attending UMBC and/or an incident that only involves people not affiliated with UMBC.  Reports are required regardless of the amount of detail provided and even in instances where support has already been offered or received.\nWhile faculty members want to encourage you to share information related to your life experiences through discussion and written work, students should understand that faculty are required to report past and present sexual harassment, sexual assault, domestic and dating violence, stalking, and gender discrimination that is shared with them to the Title IX Coordinator so that the University can inform students of their rights, resources, and support.  While you are encouraged to do so, you are not obligated to respond to outreach conducted as a result of a report to the Title IX Coordinator.\nIf you need to speak with someone in confidence, who does not have an obligation to report to the Title IX Coordinator, UMBC has a number of Confidential Resources available to support you: \nRetriever Integrated Health (Main Campus): 410-455-2472; Monday – Friday 8:30 a.m. – 5 p.m.; For After-Hours Support, Call 988.\nCenter for Counseling and Well-Being (Shady Grove Campus): 301-738-6273; Monday-Thursday 10:00a.m. – 7:00 p.m. and Friday 10:00 a.m. – 2:00 p.m. (virtual) Online Appointment Request Form\nPastoral Counseling via The Gathering Space for Spiritual Well-Being: 410-455-6795; i3b@umbc.edu; Monday – Friday 8:00 a.m. – 10:00 p.m.\nWomen’s, Gender, and Equity Center (open to students of all genders): 410-455-2714; womenscenter@umbc.edu; Monday – Thursday 9:30 a.m. – 5:00 p.m. and Friday 10:00 a.m. – 4 p.m.\nOther Resources\nShady Grove Student Resources, Maryland Resources, National Resources.\nChild Abuse and Neglect\nPlease note that Maryland law and UMBC policy require that faculty report all disclosures or suspicions of child abuse or neglect to the Department of Social Services and/or the police even if the person who experienced the abuse or neglect is now over 18.\n\n\nPregnant and Parenting Students (required)\nUMBC’s Interim Policy on Sex Discrimination, Sex-Based Harassment, and Sexual Misconduct expressly prohibits all forms of discrimination and harassment on the basis of sex, including pregnancy. Resources for pregnant, parenting and breastfeeding students are available through the University’s Office of Equity and Civil Rights.  Pregnant and parenting students are encouraged to contact the Title IX Coordinator to discuss plans and ensure ongoing access to their academic program with respect to a leave of absence – returning following leave, or any other accommodation that may be needed related to pregnancy, childbirth, adoption, breastfeeding, and/or the early months of parenting.\nIn addition, students who are pregnant and have an impairment related to their pregnancy that qualifies as disability under the ADA may be entitled to accommodations through the Office of Disability Access and Resources (DAR).\n\n\nReligious Observances & Accommodations\nUMBC Policy provides that students should not be penalized because of observances of their religious beliefs, and that students shall be given an opportunity, whenever feasible, to make up within a reasonable time any academic assignment that is missed due to individual participation in religious observances. It is the responsibility of the student to inform the instructor of any intended absences or requested modifications for religious observances in advance, and as early as possible. For questions or guidance regarding religious observances and accommodations, please contact the Office of Equity and Civil Rights at ecr@umbc.edu.\n\n\nHate, Bias, Discrimination and Harassment\nUMBC values safety, cultural and ethnic diversity, social responsibility, lifelong learning, equity, and civic engagement.\nConsistent with these principles, UMBC Policy prohibits discrimination and harassment in its educational programs and activities or with respect to employment terms and conditions based on race, creed, color, religion, sex, gender, pregnancy, ancestry, age, gender identity or expression, national origin, veterans status, marital status, sexual orientation, physical or mental disability, or genetic information."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Advanced GIS",
+    "section": "",
+    "text": "Spring 2027 · UMBC\n\n\nWho appears in a skyline? In this course you’ll investigate how people produce spatial data, whose work disappears from the map and what a geographic argument can establish.\nStart Lab 1 View the syllabus\n\n\n\n\nDowntown Baltimore. Of 177 footprints in this sample, only 45 have a height in the Overture record. The other 132 remain flat."
+  },
+  {
+    "objectID": "index.html#one-poster-built-over-the-semester",
+    "href": "index.html#one-poster-built-over-the-semester",
+    "title": "Advanced GIS",
+    "section": "One poster, built over the semester",
+    "text": "One poster, built over the semester\n\n\nStart in RStudio\nOpen a project, compare three Baltimore samples and render your first Quarto document. Put your own research question on the poster in the first week.\nLab 1 and slides\n\n\nFinish a map in QGIS\nCarry the same records from R into QGIS. Build a plan and a three-dimensional view, then decide which tells the more defensible story.\nThe vertical city\n\n\nDefend your argument\nDevelop the evidence, test another explanation and use peer critique to revise. A screen presentation is enough. No paid printing required.\nMilestones and rubric"
+  },
+  {
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs and slides",
+    "section": "",
+    "text": "Use each lab to make a decision about your own project. The syllabus sets the dates and readings. Submit a brief reading response with each lab: name a specific argument, explain which technical choice it challenges and describe what you did about it."
+  },
+  {
+    "objectID": "labs/index.html#lab-1-who-appears-in-a-skyline",
+    "href": "labs/index.html#lab-1-who-appears-in-a-skyline",
+    "title": "Labs and slides",
+    "section": "Lab 1 · Who appears in a skyline?",
+    "text": "Lab 1 · Who appears in a skyline?\nOpen Lab 1 · RStudio starter · PowerPoint\nRender a Quarto notebook and a landscape poster. Use three equal-sized samples to ask what a count can conceal. Carry your question, audience and first doubt into the poster."
+  },
+  {
+    "objectID": "labs/index.html#lab2",
+    "href": "labs/index.html#lab2",
+    "title": "Labs and slides",
+    "section": "Lab 2 · Who gets counted?",
+    "text": "Lab 2 · Who gets counted?\nOpen Lab 2 · RStudio starter and Census data · PowerPoint\nWhere should a tenant union start? Compare two Baltimore City tracts by renter-occupied units and renter share. Test a zero denominator, make two charts and decide which question each can answer. Keep the complete table for Lab 3."
+  },
+  {
+    "objectID": "labs/index.html#lab3",
+    "href": "labs/index.html#lab3",
+    "title": "Labs and slides",
+    "section": "Lab 3 · How uncertain is the comparison?",
+    "text": "Lab 3 · How uncertain is the comparison?\nOpen Lab 3 · Housing project for Labs 3–5 · Self-paced slides\nStart with two estimates one unit apart. Plot their margins, test the difference and write a short data biography. Use Blackboard instead of attending a regular meeting this week."
+  },
+  {
+    "objectID": "labs/index.html#lab4",
+    "href": "labs/index.html#lab4",
+    "title": "Labs and slides",
+    "section": "Lab 4 · What does a projection decide?",
+    "text": "Lab 4 · What does a projection decide?\nOpen Lab 4 · Same Housing project · PowerPoint\nDiagnose a map with the right number of polygons and a missing relationship. Measure the same tracts in two projections and locate the three building samples. Submit the proposal separately."
+  },
+  {
+    "objectID": "labs/index.html#lab5",
+    "href": "labs/index.html#lab5",
+    "title": "Labs and slides",
+    "section": "Lab 5 · Which classification changes the story?",
+    "text": "Lab 5 · Which classification changes the story?\nOpen Lab 5 · Same Housing project · PowerPoint\nCompare three rules for assigning the darkest fill. Test ties and missing values, follow one tract through three maps and defend your choice to an organizing team."
+  },
+  {
+    "objectID": "labs/index.html#lab-6-the-vertical-city",
+    "href": "labs/index.html#lab-6-the-vertical-city",
+    "title": "Labs and slides",
+    "section": "Lab 6 · The vertical city",
+    "text": "Lab 6 · The vertical city\nOpen Lab 6 · Building data and starter · PowerPoint\nReturn to the three samples. Audit the provenance of their heights, join the spatial features in R and use QGIS to compare a plan with an oblique view. Decide what your own poster needs."
+  },
+  {
+    "objectID": "labs/index.html#lab7",
+    "href": "labs/index.html#lab7",
+    "title": "Labs and slides",
+    "section": "Lab 7 · How hot is Baltimore?",
+    "text": "Lab 7 · How hot is Baltimore?\nOpen Lab 7 · Heat project for both weeks · PowerPoint\nDiagnose an impossible temperature. Search for a Landsat scene, mask suspect pixels, calculate land surface temperature and NDVI, then test what disappears at a coarser resolution. Save your GeoTIFF for Lab 8."
+  },
+  {
+    "objectID": "labs/index.html#lab8",
+    "href": "labs/index.html#lab8",
+    "title": "Labs and slides",
+    "section": "Lab 8 · Who bears the heat?",
+    "text": "Lab 8 · Who bears the heat?\nOpen Lab 8 · Same Heat project · PowerPoint\nAlign impervious cover to your grid. Compare block groups with tracts, then change the weights from valid area to estimated residents. Identify whose conditions remain invisible in a residential average."
+  },
+  {
+    "objectID": "labs/index.html#lab9",
+    "href": "labs/index.html#lab9",
+    "title": "Labs and slides",
+    "section": "Lab 9 · Is a cluster an explanation?",
+    "text": "Lab 9 · Is a cluster an explanation?\nUse a tract variable from Lab 8. Construct a neighbors list and weights. Check missing values and islands before computing global Moran’s I. Compare contiguity with another defensible neighborhood definition. For a local permutation analysis, record your seed, permutations, multiple-testing decision and treatment of islands. Compare to the null expectation, not a rule that −1 means randomness.\nSubmit: a weights diagram or diagnostic table, a local cluster map and a caveat distinguishing spatial association from a causal process. Explain whose idea of proximity your weights encode. Bring a method and diagnostic for the poster studio."
+  },
+  {
+    "objectID": "labs/index.html#lab10",
+    "href": "labs/index.html#lab10",
+    "title": "Labs and slides",
+    "section": "Lab 10 · What should the reader see first?",
+    "text": "Lab 10 · What should the reader see first?\nBring the analytical result into QGIS. Design a hierarchy of marks, labels and context. Test the map at the physical size it will occupy on the poster. Have a partner find the unit, comparison and missing-data key without your help. Revise the first thing they misread.\nSubmit: your QGIS project, a print-quality export, a before-and-after detail and the reason for one edit. Place the export in the full poster."
+  },
+  {
+    "objectID": "labs/lab02/index.html",
+    "href": "labs/lab02/index.html",
+    "title": "Who gets counted?",
+    "section": "",
+    "text": "Due Friday, February 5 at 11:59 p.m. Eastern · 3 lab points · Submit through Blackboard.\nDownload Tenure.zip Lecture slides (.pptx)\nA Baltimore tenant union has enough volunteers to start in one tract this evening. One organizer wants to reach the largest possible number of renter households. Another wants to start where renting is most common. Would you send them to the same place?"
+  },
+  {
+    "objectID": "labs/lab02/index.html#encounter-choose-a-tract",
+    "href": "labs/lab02/index.html#encounter-choose-a-tract",
+    "title": "Who gets counted?",
+    "section": "Encounter: choose a tract",
+    "text": "Encounter: choose a tract\n\n\n\nCentral Baltimore City, north up. Teal marks the two options, not how many people rent. Boundaries: U.S. Census Bureau, 2024 TIGER/Line.\n\n\n\n\n\nCensus tract\nRenter-occupied units\nAll occupied units\n\n\n\n\n2201\n1,835\n2,805\n\n\n402\n517\n531\n\n\n\nSource: U.S. Census Bureau, 2020–2024 American Community Survey (ACS), table B25003. These are estimates for one five-year period.\n\nPick a tract using only the renter count. Write down what you think that number tells the organizers.\nIn the RStudio Console, calculate 100 * renter / occupied with the numbers from each row. Do not type the thousands separators.\nCompare your choices. Name one condition that could prevent volunteers from reaching households in either tract. Keep your prediction for the notebook."
+  },
+  {
+    "objectID": "labs/lab02/index.html#demonstrate-rebuild-the-comparison",
+    "href": "labs/lab02/index.html#demonstrate-rebuild-the-comparison",
+    "title": "Who gets counted?",
+    "section": "Demonstrate: rebuild the comparison",
+    "text": "Demonstrate: rebuild the comparison\nExtract Tenure and open Tenure.Rproj, then lab02.qmd in RStudio Desktop, Source mode. Use R 4.1 or later. If needed, run install.packages(c(\"dplyr\", \"ggplot2\")) once in the Console. You also need knitr and rmarkdown from Lab 1. The data are included. You can finish the entire assignment without an API key.\n\nCheck the records\nRead data/README.md alongside the Census field definitions. Identify the universe, the set of units eligible for this table, and distinguish it from the geography of a row. The estimates refer to housing units, not people. Run the setup and import chunks, then add checks such as:\nnrow(housing)\nn_distinct(housing$GEOID)\nall(grepl(\"^24510[0-9]{6}$\", housing$GEOID))\nall(housing$owner + housing$renter == housing$occupied)\nExpect 199 distinct 11-character tract keys, one for each row. The prefix 24510 selects Baltimore City, not Baltimore County. Keep both the short label and full ID as text. The short label alone is not a national key.\n\n\n\nRStudio Desktop after import. Check the project name, the notebook in Source and the object in Environment.\n\n\n\n\nFind a fraction that fails\nType this in the audit chunk. The pipe |&gt; passes a result to the next function. The single | inside the test means “or.”\nhousing |&gt;\n  filter(is.na(occupied) | occupied &lt;= 0) |&gt;\n  select(GEOID, tract, occupied, renter)\nCompare 0 / 0 with 0 / 100 in the Console. Explain why mapping both values as 0% would be misleading. If a negative code appears, consult the data dictionary before proceeding.\nUse mutate() to add a percentage called pct to a new object called city. Inside the calculation, na_if(occupied, 0) turns a zero divisor into a missing value without changing the original count. Keep the entire row. Report the number of missing shares and check that every defined share lies between 0 and 100. Round only for display.\n\n\nMake two charts\nUse the two full IDs supplied in the notebook. Create a smaller object with pair &lt;- city |&gt; filter(GEOID %in% ids). Check that it contains exactly two rows. Print tract, renter, occupied and pct together.\nggplot(pair, aes(tract, renter)) +\n  geom_col(fill = \"#006860\", width = 0.6) +\n  labs(x = \"Census tract\", y = \"Renter-occupied units\") +\n  theme_minimal(base_size = 15)\n\nMake a second chart for pct. Keep tract order fixed, label the new axis and use a 0 to 100 scale. Do not put two units on one axis.\nCompare your charts with ggplot(pair, aes(tract)) + geom_bar(). Why do two bars of height one appear? See the ggplot2 distinction between counting and plotting values.\nWrite a caption naming the source, period, table, geography, denominator and one unsupported inference. Describe the estimates without claiming a statistically significant difference."
+  },
+  {
+    "objectID": "labs/lab02/index.html#critique-revise-your-claim",
+    "href": "labs/lab02/index.html#critique-revise-your-claim",
+    "title": "Who gets counted?",
+    "section": "Critique: revise your claim",
+    "text": "Critique: revise your claim\nConsider an apartment occupied without rent, with its owner living elsewhere. Where does the ACS tenure definition put it? What happens to a vacant apartment or a bed in group quarters? Revise the sentence “97.4% of people in tract 402 pay rent and face eviction.” Identify each claim the table cannot support.\nA single landlord could own many units. A tenant might lose a day’s wages waiting for a repair. Pick one of those relationships. Name evidence you would need beyond B25003 and explain how you would protect the people involved.\n\nWednesday studio\nChoose two other tracts with positive occupied totals. Predict the ordering, then report their counts and shares. The order need not reverse. Decide which measure, if either, you would recommend to the union. Explain the limits of judging a whole city from selected pairs.\nFor your poster, finish: “I count ___ among . That choice leaves out . To understand , I would also need .” Use your own topic, even if it has nothing to do with housing.\nReading response, scored separately. Read D’Ignazio and Klein, chapter 4 and Walker, chapters 2 and 3. Name a specific argument, identify the decision it challenges and show how it changed a category, label or claim in your work."
+  },
+  {
+    "objectID": "labs/lab02/index.html#submit-and-keep-a-copy",
+    "href": "labs/lab02/index.html#submit-and-keep-a-copy",
+    "title": "Who gets counted?",
+    "section": "Submit and keep a copy",
+    "text": "Submit and keep a copy\nExport the full city table to output/tracts.csv using write.csv() with row.names = FALSE. Read the file back with the same colClasses. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.\nSubmit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for Lab 3. A count’s margin of error is in housing units. It does not become a margin in percentage points.\n\n\n\n\n\n\n\nPoint\nWhat to show\n\n\n\n\nWorkflow · 1\nA portable render, two labeled charts and a complete table that can be read back.\n\n\nCheck · 1\nUnique text keys, a defensible zero rule and a second tract comparison.\n\n\nInterpretation · 1\nA caption, outreach decision, missing relationship and revised sentence for your poster."
+  },
+  {
+    "objectID": "labs/lab02/index.html#optional-trace-the-download",
+    "href": "labs/lab02/index.html#optional-trace-the-download",
+    "title": "Who gets counted?",
+    "section": "Optional: trace the download",
+    "text": "Optional: trace the download\nThe course extraction script reads the Census summary file without a key. If you already have a Census key configured privately, use Walker’s get_acs() guide to compare the same fields. Run this separately, not during projection or in your submitted notebook. The live query is not graded.\napi_check &lt;- tidycensus::get_acs(\n  geography = \"tract\", state = \"24\", county = \"510\",\n  variables = c(occupied = \"B25003_001\", owner = \"B25003_002\",\n                renter = \"B25003_003\"),\n  year = 2024, survey = \"acs5\", output = \"wide\",\n  geometry = FALSE\n)\nsetequal(api_check$GEOID, housing$GEOID)\nUse the supplied CSV for submission. Never paste a key into code, screenshots or files you share."
+  },
+  {
+    "objectID": "labs/lab04/index.html",
+    "href": "labs/lab04/index.html",
+    "title": "What does a projection decide?",
+    "section": "",
+    "text": "Due Friday, February 19 at 11:59 p.m. Eastern · 3 lab points · Submit the poster proposal separately.\nHousing project if needed Lecture slides (.pptx)\nThe tenant union receives a Baltimore map with 199 polygons and two blank renter shares. One blank belongs there. One is our mistake. Can you tell which is which before recommending where to canvass?"
+  },
+  {
+    "objectID": "labs/lab04/index.html#encounter-break-a-join-10-minutes",
+    "href": "labs/lab04/index.html#encounter-break-a-join-10-minutes",
+    "title": "What does a projection decide?",
+    "section": "Encounter: break a join · 10 minutes",
+    "text": "Encounter: break a join · 10 minutes\nKeep using Housing.Rproj from Lab 3. Open lab04.qmd in RStudio Desktop, Source mode. If needed run install.packages(\"sf\") once in the Console. Work from output/intervals.csv, your input/tracts.csv or the bundled Lab 2 table, in that order. Record the path in your notebook.\nRun setup. It changes a single ID in a copy called broken. The 2024 TIGER/Line boundaries are unchanged. Compare nrow(trial), sum(is.na(trial$tract)) and sum(is.na(trial$pct)). Why can a left join preserve the expected row count and still lose a relationship?"
+  },
+  {
+    "objectID": "labs/lab04/index.html#demonstrate-audit-before-repair-15-minutes",
+    "href": "labs/lab04/index.html#demonstrate-audit-before-repair-15-minutes",
+    "title": "What does a projection decide?",
+    "section": "Demonstrate: audit before repair · 15 minutes",
+    "text": "Demonstrate: audit before repair · 15 minutes\nThe geometry records carry tr_name. The table carries tract. These are display labels. Use the full 11-character GEOID as a relationship key. The setup strips geometry from ids for the key audit only.\nsum(duplicated(ids$GEOID))\nanti_join(ids, broken, by = \"GEOID\")\nanti_join(broken, ids, by = \"GEOID\") |&gt; select(GEOID, tract)\n\nCount duplicates and absent IDs on both sides. Record both unmatched IDs, not just the number of failures. Make a before-and-after audit table by repeating the checks with tab. Save it in your notebook. Why could a duplicate multiply a count?\nConfirm all(st_is_valid(tracts)) and !any(st_is_empty(tracts)). Use joined &lt;- left_join(tracts, tab, by = \"GEOID\"). Do not edit a tract label or fill a percentage to repair the join.\nVerify 199 unique keys, no unmatched rows and agreement between tr_name and tract. Drop geometry for a moment and inspect occupied and renter wherever pct remains missing. Write a legend label for that condition."
+  },
+  {
+    "objectID": "labs/lab04/index.html#measure-the-same-two-polygons-15-minutes",
+    "href": "labs/lab04/index.html#measure-the-same-two-polygons-15-minutes",
+    "title": "What does a projection decide?",
+    "section": "Measure the same two polygons · 15 minutes",
+    "text": "Measure the same two polygons · 15 minutes\nInspect st_crs(joined)$epsg, st_is_longlat(joined) and st_bbox(joined). The source uses NAD83 longitude and latitude. Use st_transform to change the coordinates. Assigning a different CRS label to the same numbers is not a transformation.\ncity &lt;- st_transform(joined, 26985)\nst_crs(city)$units_gdal\nst_bbox(city)\nfocus &lt;- filter(city, tract %in% c(\"1303\", \"1509\"))\nas.numeric(st_area(focus)) / 1e6\nRepeat the planar measurement after transforming focus to EPSG:3857. Report both tract areas in square kilometers and the percentage change relative to NAD83 / Maryland. Why do two systems with meter units disagree? State Plane is a local choice, not an equal-area guarantee. These are entire polygons, including any water. Geographic coordinates can support geodesic measurements; degrees are not meters.\nPause and check. Confirm that both GEOID and pct are identical before and after transformation. If the coordinates still look like longitude and latitude, inspect the object you measured."
+  },
+  {
+    "objectID": "labs/lab04/index.html#change-the-relationship-10-minutes",
+    "href": "labs/lab04/index.html#change-the-relationship-10-minutes",
+    "title": "What does a projection decide?",
+    "section": "Change the relationship · 10 minutes",
+    "text": "Change the relationship · 10 minutes\nRun the locate chunk to read three instructor-selected points. Longitude comes first. These coordinates start in WGS84, not the tract file’s source CRS. Transform them to the same local CRS.\nhits &lt;- st_within(centres, city)\nlengths(hits)\nstopifnot(all(lengths(hits) == 1L))\nlocated &lt;- st_join(centres, city[\"GEOID\"], join = st_within)\nst_drop_geometry(located)\nExplain what the predicate means. Inspect a zero or multiple match before changing the rule. What if a center lies precisely on a shared boundary? These points locate Lab 6 samples. They do not establish neighborhood boundaries."
+  },
+  {
+    "objectID": "labs/lab04/index.html#map-and-reopen-15-minutes",
+    "href": "labs/lab04/index.html#map-and-reopen-15-minutes",
+    "title": "What does a projection decide?",
+    "section": "Map and reopen · 15 minutes",
+    "text": "Map and reopen · 15 minutes\nBuild locator with ggplot(). Add geom_sf(data = city) as context, geom_sf(data = focus) in a distinct fill and geom_sf(data = centres) in a contrasting point symbol. Label both comparison tracts, using leader lines or a key where needed. Include the place, unit, source, date and a statement of what the points represent. Save output/locator.png with ggsave().\n\n\n\nInspect the map in Plots and use Zoom before judging labels. The highlighted tracts and sample centers answer different questions.\n\n\nClose any QGIS layers using your files. Uncomment export and render. Reopen output/housing.gpkg, layer housing, with use_map(). Check the key order, CRS, validity and the missing share. A fresh Lab 5 can use data/restart.gpkg, but that is not a substitute for your own Lab 4 export."
+  },
+  {
+    "objectID": "labs/lab04/index.html#critique-and-submit-10-minutes",
+    "href": "labs/lab04/index.html#critique-and-submit-10-minutes",
+    "title": "What does a projection decide?",
+    "section": "Critique and submit · 10 minutes",
+    "text": "Critique and submit · 10 minutes\nExplain which outreach decision could change if a lost key looked like zero renters. Distinguish a statistical tract from a place where tenants organize. Carry one measurement choice and one limit to your separate proposal, also due Friday, February 19.\nReading response, scored separately: use O’Sullivan chapter 3 or Walker chapter 5 to challenge your key, unit or map. Describe your revision.\nSubmit one compressed Housing folder on Blackboard with source, inputs, HTML, audit, area comparison, three point matches, locator, GeoPackage and response. Keep the project for next week.\n\nWorkflow (1): reproducible locator and reopened projected layer with the original keys and attributes.\nCheck (1): two-sided audit, area comparison with units and explicit point-match counts.\nInterpretation (1): a specific consequence of the failed join, a projection limit and a proposal decision."
+  },
+  {
     "objectID": "labs/vertical-city/index.html",
     "href": "labs/vertical-city/index.html",
     "title": "The vertical city",
     "section": "",
-    "text": "Due Friday, March 5 · 3 lab points · Submit through Blackboard.\nDownload VerticalCity.zip Lecture slides (.pptx)\nDowntown and Upper Fells Point have 45 and 43 supplied heights in our samples. One square contains more than ten times as many footprints as the other. What might a skyline suggest about the geography of investment if it left the rest out?"
+    "text": "Due Friday, March 5 at 11:59 p.m. Eastern · 3 lab points · Submit through Blackboard.\nDownload VerticalCity.zip Lecture slides (.pptx)\nDowntown and Upper Fells Point have 45 and 43 supplied heights in our samples. One square contains more than ten times as many footprints as the other. What might a skyline suggest about the geography of investment if it left the rest out?"
   },
   {
     "objectID": "labs/vertical-city/index.html#prepare-and-inspect-15-minutes",
     "href": "labs/vertical-city/index.html#prepare-and-inspect-15-minutes",
     "title": "The vertical city",
     "section": "Prepare and inspect · 15 minutes",
-    "text": "Prepare and inspect · 15 minutes\nExtract the ZIP and open VerticalCity.Rproj. Install sf, dplyr, knitr and rmarkdown once if needed. Open vertical-city.qmd. Read data/README.md, record your prediction and run the first two chunks.\n\nInspect the Overture schema. A building is not necessarily a home or a parcel. Heights can come from a different provider than the footprint.\nRead R/windows.R. The workflow transforms WGS84 coordinates to NAD83 / Maryland (EPSG:26985) and assigns one interior point per footprint to an equal-size square. Explain why counting every polygon intersection could double-count a building.\nVerify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from Lab 1. Which heights might be modelled?"
+    "text": "Prepare and inspect · 15 minutes\nExtract the project and open VerticalCity.Rproj in RStudio Desktop, Source mode. Install sf, dplyr, knitr and rmarkdown once if needed. Open vertical-city.qmd. Read data/README.md, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:\nnrow(b)\nsum(b$height_m &gt; 0, na.rm = TRUE)\nRun the coverage chunk. In Lab 4 you assigned the centers of these squares to tracts. Now assign a point inside each building to a square. What changed about the unit? In Lab 5 an undefined share had its own symbol. What will stand for unknown height here?\n\nInspect the Overture schema. A building is not necessarily a home or a parcel. Heights can come from a different provider than the footprint.\nRead R/windows.R. The workflow transforms WGS84 coordinates to NAD83 / Maryland (EPSG:26985) and assigns one interior point per footprint to an equal-size square. Explain why counting every polygon intersection could double-count a building.\nVerify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from Lab 1. Which heights might be modelled?"
   },
   {
     "objectID": "labs/vertical-city/index.html#test-the-assumption-15-minutes",
     "href": "labs/vertical-city/index.html#test-the-assumption-15-minutes",
     "title": "The vertical city",
     "section": "Test the assumption · 15 minutes",
-    "text": "Test the assumption · 15 minutes\nRun the scenario chunk using 3 m per floor, then change the multiplier and explain the alternative. Only records with floors but no usable height may enter the scenario. Preserve height_m. Compare the sum of footprint area times height for each window under the original and alternative assumptions.\n# Calculate areas in the projected layer before dropping geometry.\nb$area_m2 &lt;- as.numeric(sf::st_area(b))\n# In each window, sum area_m2 * height_m for supplied records.\n# Compare with area_m2 * scenario_m for records with a scenario.\n# Report how many records each sum includes.\nThe result is a simplified envelope volume, not floor area or rental value. Missing records make it a partial sum. Keep the two estimates and denominators in your notebook.\n\n\n\nDowntown under the 3 m per floor scenario. Ochre adds 17 prisms to the 45 teal ones. Gray remains unknown."
+    "text": "Test the assumption · 15 minutes\nRun the scenario chunk using 3 m per floor, then change the multiplier and explain the alternative. Only records with floors but no usable height may enter the scenario. Preserve height_m. Compare the sum of footprint area times height for each window under the original and alternative assumptions.\n# Calculate areas in the projected layer before dropping geometry.\nb$area_m2 &lt;- as.numeric(sf::st_area(b))\n# In each window, sum area_m2 * height_m for supplied records.\n# Compare with area_m2 * scenario_m for records with a scenario.\n# Report how many records each sum includes.\nKeep a three-column comparison for each square: supplied heights alone, the 3 m scenario and your alternative. Record the number of contributing buildings for each sum. Confirm that every supplied value stays fixed, the same IDs enter both scenarios and unknowns stay missing. Describe why the first comparison changes membership while the second changes a parameter. Restore 3 m for the common map.\nThe result is a partial envelope volume in cubic meters, not floor area, housing supply or rental value. We use the entire footprint when its interior point qualifies, even if a wall crosses the edge of a square.\n\n\n\nDowntown under the 3 m per floor scenario. Ochre adds 17 prisms to the 45 teal ones. Gray remains unknown."
   },
   {
     "objectID": "labs/vertical-city/index.html#make-the-plan-in-qgis-15-minutes",
@@ -340,7 +480,7 @@
     "href": "labs/vertical-city/index.html#make-a-poster-decision-10-minutes",
     "title": "The vertical city",
     "section": "Make a poster decision · 10 minutes",
-    "text": "Make a poster decision · 10 minutes\nClose the GeoPackage in QGIS before rerendering, especially on Windows. Uncomment both figures and replace the captions. Write 120–180 words on what your comparison supports, what it cannot establish and what you would need to study property relations or care work. Bring one layout decision to your own poster. Do not force a skyline into an unrelated project.\nSubmit: the project ZIP, including the notebook and HTML, GeoPackage, QGIS project, two exports, comparison and reading response.\n\n1 point: valid spatial assignment, complete denominator and reproducible GeoPackage.\n1 point: two labelled views, clear treatment of unknowns and a documented sensitivity test.\n1 point: a defensible claim, a limitation and a specific decision for your poster."
+    "text": "Make a poster decision · 10 minutes\nClose the GeoPackage in QGIS before rerendering, especially on Windows. Uncomment both figures and replace the captions. Write 120–180 words on what your comparison supports, what it cannot establish and what you would need to study property relations or care work. Bring one layout decision to your own poster. Do not force a skyline into an unrelated project.\nReading response, scored separately: use Kwan on feminist visualization to change a viewpoint, symbol or layer. Explain whose experience the change still cannot show.\nSubmit: one compressed project folder with the notebook and HTML, coverage table, volume comparison, GeoPackage, QGIS project, two exports, interpretation and reading response. Reopen a copy from another directory before uploading. Keep one figure or a reason to omit it for your first poster draft.\nFor Lab 7: write one sentence distinguishing a missing height from a zero. What would be the analogous mistake in a temperature raster?\n\n1 point: valid spatial assignment, complete denominator and reproducible GeoPackage.\n1 point: two labelled views, clear treatment of unknowns and a documented sensitivity test.\n1 point: a defensible claim, a limitation and a specific decision for your poster."
   },
   {
     "objectID": "labs/vertical-city/index.html#optional-bring-in-another-city",
@@ -375,7 +515,7 @@
     "href": "labs/lab08/index.html#critique-make-a-claim-the-evidence-supports",
     "title": "Who bears the heat?",
     "section": "Critique: make a claim the evidence supports",
-    "text": "Critique: make a claim the evidence supports\nWrite 100–150 words for the organization. Give the tract, both estimates and the difference in degrees. Discuss one process worth investigating, such as unequal public investment or landlords’ control over repairs. Why can’t these data identify the conditions of renters, shift workers or unpaid caregivers? Propose a way to check the claim without releasing addresses. Transfer one test of scale or weighting to your own poster.\nReading response: connect a passage from Grove et al. on Baltimore’s histories of segregation or Geocomputation with R `6.3 to one technical decision. Explain what you changed."
+    "text": "Critique: make a claim the evidence supports\nWrite 100–150 words for the organization. Give the tract, both estimates and the difference in degrees. Discuss one process worth investigating, such as unequal public investment or landlords’ control over repairs. Why can’t these data identify the conditions of renters, shift workers or unpaid caregivers? Propose a way to check the claim without releasing addresses. Transfer one test of scale or weighting to your own poster.\nReading response: connect a passage from Grove et al. on Baltimore’s histories of segregation or Geocomputation with R §6.3 to one technical decision. Explain what you changed."
   },
   {
     "objectID": "labs/lab08/index.html#submit-and-keep",

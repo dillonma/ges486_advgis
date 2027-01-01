@@ -4,7 +4,10 @@ source("R/acquire.R")
 scene_file <- tryCatch({
   items <- find_scenes()
   print(scene_table(items))
-  refresh_scene(items)
+  candidate <- refresh_scene(items)
+  if (!identical(terra::values(open_scene(candidate)), terra::values(open_scene())))
+    stop("Downloaded pixels differ from the teaching archive. Retaining the candidate for review.")
+  candidate
 }, error = function(e) {
   message("Live acquisition did not complete: ", conditionMessage(e))
   message("Using the bundled July 16 scene. No new data were substituted.")

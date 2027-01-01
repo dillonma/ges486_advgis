@@ -1,0 +1,74 @@
+---
+title: "Which classification changes the story?"
+subtitle: "Lab 5 · Three maps of the same Baltimore housing estimates"
+---
+
+**Due {{< var labfive >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
+
+[Housing project if needed](../../downloads/Housing.zip){.primary-action} [Lecture slides (.pptx)](../../slides/05-which-classification.pptx){.next-action}
+
+A field team will send extra canvassers only to tracts in the darkest class. Tract 203 has a renter share just under 80%. Predict what happens if the lower edge of the darkest class shifts to 75%. What changed for residents?
+
+## Encounter: inspect your layer · 10 minutes
+
+Open `Housing.Rproj` and `lab05.qmd` in RStudio Desktop, **Source** mode. Run setup. It reads [Lab 4’s](../lab04/index.qmd) `output/housing.gpkg` first, then `data/restart.gpkg` if the export is absent. If a damaged export stops the check, keep a copy under another name and explain the restart. Record the path.
+
+Read `summary(p)`. Confirm 199 polygons, 198 defined percentages and one undefined share. The universe is occupied housing units, not households contacted. Do not discard a polygon, round the percentages or replace missingness with zero.
+
+## Demonstrate: write three rules · 15 minutes
+
+Each map has five ordered classes. Give each rule six strictly increasing endpoints. Keep the unrounded break table in your notebook.
+
+```r
+equal <- seq(0, 100, by = 20)
+quintile <- c(0, unname(quantile(p, (1:4)/5, na.rm = TRUE, type = 7)), 100)
+parity <- c(0, 25, 45, 55, 75, 100)
+```
+
+- **Equal width:** divide the possible range, not the observed range. What is comparable across cities?
+- **Quintiles:** use [type 7 sample quantiles](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html) for four interior breaks. Does about a fifth of tracts mean a fifth of tenants?
+- **Near parity:** a hypothetical joint tenant and owner-occupier meeting uses 45% to below 55% as its middle band. The outer breaks mark one-quarter and three-quarters. Explain who chose that tolerance. It is neither a legal threshold nor an uncertainty interval.
+
+Uncomment `cuts` in the notebook and print `do.call(rbind, cuts)`. If you prefer another invitation rule, test it **after** the common three.
+
+## Test the edges · 15 minutes
+
+Use [cut](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html) to write `band(x, b)`. Check six finite, strictly increasing boundaries from 0 to 100. Reject out-of-range nonmissing values. Inside the function use:
+
+```r
+cut(x, breaks = b, labels = FALSE, right = FALSE, include.lowest = TRUE)
+```
+
+Run the supplied `probe` through the equal and parity rules. Exactly 45 enters the middle parity band, 55 enters the next, 100 belongs to class 5 and an undefined share stays missing. Test two identical values on a break and one deliberately repeated boundary in the Console. Do not leave a failing command in the render. If empirical breaks coincide, reconsider the class count instead of splitting ties arbitrarily.
+
+Use `lapply(cuts, function(b) band(p, b))` to build `classes`. For each method count `table(factor(v, levels = 1:5), useNA = "always")`, where `v` is one vector of assignments. Each column should sum to 199, including the undefined category.
+
+## Hold the map still · 15 minutes
+
+Uncomment the `maps` chunk. Open `R/panels.R` to see how the helper keeps extent, order, palette and boundaries fixed. It draws your assignments, not a new classification. Check the saved PNG, not just a small Plots pane. Which tracts draw attention under one rule but not another?
+
+![The common comparison. Read the four interior breaks above each map. All three use the same boundaries and range.](../../assets/h-three-maps.png){fig-alt="Three Baltimore maps labeled Equal width, Quintiles and Near parity. More tracts have the darkest fill in the center map. Brown marks the undefined share."}
+
+In `compare` keep `GEOID`, `tract` and `pct`. Add `fixed`, `rank5` and `near` from the three class vectors. Define `changed` as `fixed != rank5 | fixed != near`. Count pairwise changes and the number of **distinct** tracts that ever switch. Do not add the pairwise counts. Use all defined tracts as the comparison denominator, then report the excluded case.
+
+Trace 203, 1303, 1509, 1003 and one tract of your choice through the three legends. Contrast a switch with a stable class. What does the map leave out about the sampling margins from [Lab 3](../lab03/index.qmd)?
+
+## Check the handoff · 10 minutes
+
+Complete `export`. Save `breaks.csv`, `classes.csv` and `classes.gpkg` under `output/`. Reopen the layer with `st_read()` and check 199 keys and the same missing category. Install [QGIS](https://qgis.org/download/) by next week.
+
+**Optional QGIS preview:** add the `classes` layer and choose **Properties → Symbology → Categorized**. Use the expression `coalesce("fixed", 0)`. Classify, set code 0 to brown and label it “Undefined share.” Use sequential colors for 1–5, relabel them with your break ranges and check tract 203 with Identify. The zero is a display code only. Do not recalculate the percentages. Close the layer before another render.
+
+![QGIS reads classes created in R. Change visibility one layer at a time if comparing styles.](../../assets/h-qgis.png){fig-alt="QGIS Layers panel with an equal-width key from zero through 100 percent, a separate undefined symbol and two other comparison layers switched off."}
+
+## Critique and submit · 10 minutes
+
+Write **about 100 words** to the field team. Choose a rule, explain a consequence for one tract and say what else organizers would need before using it. A tract’s renter share cannot tell us whether a landlord controls several buildings or who has time to attend. Name a sensitivity check for your own poster.
+
+**Reading response, scored separately:** use [Schuurman](https://doi.org/10.1111/j.1467-8306.2006.00513.x) or O’Sullivan chapter 5 to revise one category or legend. GES 687: also use [Carter](https://doi.org/10.1080/00330120903143466). If you map racial categories, identify who defined them, where they overlap and what your grouping suppresses.
+
+Submit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break and class tables, GeoPackage, recommendation, response and credits. Keep the classification comparison for the [first poster draft](../../project/index.qmd#assessment). In [Lab 6](../vertical-city/index.qmd), ask what it means when an entire building disappears from a skyline.
+
+- **Workflow (1):** portable render, comparable maps, exact breaks and a readable classified layer.
+- **Check (1):** boundary and tie tests, correct denominators, a changed tract and a stable one.
+- **Interpretation (1):** audience-specific choice, social consequence and a concrete poster test.

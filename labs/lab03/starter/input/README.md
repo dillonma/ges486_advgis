@@ -1,0 +1,1 @@
+Copy the full, unrounded `output/tracts.csv` from your Lab 2 Tenure project into this directory. Do not copy only the two-row comparison. Without that file, the notebook uses `data/lab02.csv`. Report which path printed in the notebook. Never overwrite your only copy.

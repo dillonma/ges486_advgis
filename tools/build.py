@@ -61,10 +61,13 @@ def check_public_slides(folder):
 
 
 check_public_slides(Path("slides"))
-packets = {"Portfolio":"lab01", "Tenure":"lab02", "VerticalCity":"vertical-city", "Heat":"lab07"}
+packets = {"Portfolio":"lab01", "Tenure":"lab02", "Housing":"lab03", "VerticalCity":"vertical-city", "Heat":"lab07"}
 Path("downloads").mkdir(exist_ok=True)
 for name, lab in packets.items():
     source = Path("labs", lab, "starter")
+    if name == "Housing":
+        assert not list((source / "input").glob("*.csv")), "Do not package student inputs"
+        assert all((source / f"lab0{k}.qmd").is_file() for k in (3,4,5))
     with ZipFile(f"downloads/{name}.zip","w") as z:
         for f in sorted(source.rglob("*")):
             rel = f.relative_to(source)
@@ -92,6 +95,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check_links(site)
     for p in ["index.html","syllabus/index.html","labs/index.html","project/index.html",
               "labs/lab01/index.html","labs/lab02/index.html",
+              "labs/lab03/index.html","labs/lab04/index.html","labs/lab05/index.html",
               "labs/vertical-city/index.html","labs/lab07/index.html","labs/lab08/index.html","search.json"]:
         assert (site/p).is_file(), p
     for prefix in ["slides","downloads"]:

@@ -1,0 +1,79 @@
+---
+title: "How uncertain is the comparison?"
+subtitle: "Lab 3 | Baltimore housing"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+  fig-width: 8
+  fig-height: 5
+---
+
+## Encounter: 549 or 550?
+
+A tenant union can start in one tract. Before checking the margins, write your initial recommendation here. Use the [Lab 3 guide](https://dillonma.github.io/ges486_advgis/labs/lab03/) for the self-paced checkpoints.
+
+```{r}
+#| label: setup
+library(dplyr)
+library(ggplot2)
+source("R/input.R")
+dir.create("output", showWarnings = FALSE)
+d <- use_table()
+pair <- filter(d, tract %in% c("1303", "1509"))
+pair |> select(tract, renter)
+```
+
+Record your input path. Inspect the codebook. Which field gives uncertainty in the same units as your estimate?
+
+## Build a count interval
+
+```{r}
+#| label: limits
+# Display the two count margins. Use the whole table to create intervals.
+# intervals <- d |> mutate(lo = ..., hi = ...)
+# Check interval widths. Find any arithmetic lower endpoints below zero.
+# Recreate pair from intervals so the endpoints travel with the estimates.
+```
+
+What does a negative endpoint mean? Why is renter_moe not the margin for pct?
+
+```{r}
+#| label: plot
+#| fig-height: 3.6
+# Map renter to x and tract to y. Draw segments from lo to hi.
+# Add point estimates, a unit, a source and a confidence level.
+# Save the plot object as chart, print it and export output/intervals.png.
+```
+
+## Test a difference
+
+```{r}
+#| label: contrast
+# Keep the order explicit: first minus second. These are distinct tracts.
+# v <- intervals[match(c("1509", "1303"), intervals$tract), ]
+# delta <- ...
+# se <- sqrt(sum((v$renter_moe / 1.645)^2))
+# Report the two endpoints for the difference. Does it include zero?
+# Repeat for 1303 minus 806. Compare the separate intervals too.
+```
+
+Replace a claim about which tract has more with a sentence you can defend. What assumption did you make about the estimates?
+
+## Carry all rows forward
+
+```{r}
+#| label: export
+# Uncomment after computing intervals on all 199 rows.
+# write.csv(intervals, "output/intervals.csv", row.names = FALSE)
+# back <- read.csv("output/intervals.csv", colClasses = keys)
+# stopifnot(nrow(back) == 199, identical(back$GEOID, d$GEOID))
+```
+
+## Data biography and discussion
+
+Write about 150 words. Include producer, period, place, universe, uncertainty, one omission and your revised recommendation. Mark one sentence for your poster. Add a separate reading response and credits. Post your revised sentence and one question to Blackboard; do not include household information.

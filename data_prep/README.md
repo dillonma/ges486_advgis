@@ -14,6 +14,10 @@ Run `Rscript data_prep/tenure.R` from the repository root to reproduce the CSV f
 
 Run `Rscript data_prep/tract-map.R` with sf and ggplot2 for the locator. This uses [2024 Maryland TIGER/Line tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip), checks all 199 keys and labels against the table, projects to NAD83 / Maryland (EPSG:26985) and shows a north-up detail of two adjacent tracts. Their color denotes selection only. Neither script runs during a student render.
 
+## Housing, Labs 3–5
+
+Run `Rscript data_prep/housing.R` from the repository root with sf installed. An optional argument is the path to the original [Maryland 2024 tract ZIP](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip). The script stages fresh files in a new Housing directory. Compare the unrounded Lab 2 export, all 199 keys, tract labels and geometry, the one undefined share and the three Lab 6 teaching centers before updating the [student inputs](../labs/lab03/starter/data/README.md). The recovery layer omits interval and class results. A build needs no network access.
+
 ## Building footprints, Labs 1 and 6
 
 This is a deliberately small, stable extract. No API key, external database or cloud access is needed for the assigned work. See the [data dictionary and license](../labs/vertical-city/starter/data/README.md).

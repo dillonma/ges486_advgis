@@ -1,0 +1,90 @@
+---
+title: "What does a projection decide?"
+subtitle: "Lab 4 | Baltimore housing"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+  fig-width: 8
+  fig-height: 5
+---
+
+## Encounter: the row count looks right
+
+Run the setup. Can a map with 199 rows still lose a place? Name two reasons a percentage could be blank. Follow the [Lab 4 guide](https://dillonma.github.io/ges486_advgis/labs/lab04/).
+
+```{r}
+#| label: setup
+library(sf)
+library(dplyr)
+library(ggplot2)
+source("R/input.R")
+dir.create("output", showWarnings = FALSE)
+path <- if (file.exists("output/intervals.csv")) "output/intervals.csv" else "input/tracts.csv"
+tab <- use_table(path)
+tracts <- st_read("data/tracts.gpkg", layer = "tracts", quiet = TRUE)
+ids <- st_drop_geometry(tracts) |> select(GEOID, tr_name)
+broken <- tab
+broken$GEOID[broken$tract == "1509"] <- "24510999999"
+trial <- left_join(tracts, broken, by = "GEOID")
+nrow(trial)
+sum(is.na(trial$pct))
+```
+
+## Audit both directions
+
+```{r}
+#| label: audit
+# Compare duplicates and unmatched keys on both sides, first with broken,
+# then with tab. Save the counts and the two unmatched IDs.
+# Check for absent keys, invalid geometry and empty shapes before joining.
+# joined <- left_join(tracts, tab, by = "GEOID")
+# Check tr_name against tract, then explain every remaining undefined rate.
+```
+
+How could the failed join change outreach? Why is filling every blank with zero not a repair?
+
+## Transform and measure
+
+```{r}
+#| label: transform
+# Inspect the input CRS, units and bounding box. Transform to EPSG:26985.
+# Name the projected object city. Filter it to 1303 and 1509 as focus.
+# Measure both projected areas in square kilometers. Repeat in EPSG:3857.
+# Prove that the IDs and percentages did not change.
+```
+
+## Locate the three teaching centers
+
+```{r}
+#| label: locate
+centres <- read.csv("data/centres.csv") |>
+  st_as_sf(coords = c("lon","lat"), crs = 4326) |>
+  st_transform(26985)
+# Count matches with lengths(st_within(centres, city)).
+# Join to the containing tract by location, not by neighborhood name.
+```
+
+## Map and export
+
+```{r}
+#| label: map
+# Draw the full city, then the selected pair and the teaching centers.
+# Add a key or caption, labels and credits. Save output/locator.png.
+```
+
+```{r}
+#| label: export
+# Close layers in QGIS before replacing your own output.
+# st_write(city, "output/housing.gpkg", layer = "housing", append = FALSE, quiet = TRUE)
+# saved <- use_map()
+# stopifnot(identical(saved$GEOID, city$GEOID))
+```
+
+## Critique and proposal
+
+Explain one missing relationship and one projection effect. Why does a point inside a tract not define a neighborhood? Identify the unit, measurement and risk for your proposal. Add your reading response and sources. Submit the proposal separately.

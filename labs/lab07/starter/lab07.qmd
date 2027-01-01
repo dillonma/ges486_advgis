@@ -82,6 +82,9 @@ Why did the minimum change? Give two reasons a blank cell may not be a cool plac
 # again <- rast("output/surface.tif")
 # stopifnot(compareGeom(surface, again), identical(names(surface), names(again)))
 # stopifnot(compareGeom(again[[1]], rast("data/restart.tif")[[1]]))
+# stopifnot(identical(is.na(values(again)), is.na(values(surface))))
+# global(again, "notNA")
+# Output must be the original 30 m pair, never the 90 m block means.
 ```
 
 ## Critique and poster transfer
