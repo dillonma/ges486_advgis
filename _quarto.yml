@@ -13,7 +13,10 @@ project:
     - labs/vertical-city/index.qmd
     - labs/lab07/index.qmd
     - labs/lab08/index.qmd
+    - labs/lab09/index.qmd
+    - labs/lab10/index.qmd
     - project/index.qmd
+    - project/studio.qmd
   resources:
     - "downloads/*.zip"
     - "slides/*.pptx"

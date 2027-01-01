@@ -1,0 +1,1 @@
+Copy the complete, unrounded heat-tracts.csv from Heat/output into this directory. The notebook prints its input. If your file is absent, it uses data/restart.csv. A broken file stops the run instead of silently changing sources.

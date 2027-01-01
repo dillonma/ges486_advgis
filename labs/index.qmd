@@ -55,12 +55,12 @@ Align impervious cover to your grid. Compare block groups with tracts, then chan
 
 ## Lab 9 · Is a cluster an explanation? {#lab9}
 
-Use a tract variable from Lab 8. Construct a neighbors list and weights. Check missing values and islands before computing global Moran’s I. Compare contiguity with another defensible neighborhood definition. For a local permutation analysis, record your seed, permutations, multiple-testing decision and treatment of islands. Compare to the null expectation, not a rule that −1 means randomness.
+[Open Lab 9](lab09/index.qmd) · [Patterns project for both weeks](../downloads/Patterns.zip) · [PowerPoint](../slides/09-is-a-cluster-an-explanation.pptx)
 
-**Submit:** a weights diagram or diagnostic table, a local cluster map and a caveat distinguishing spatial association from a causal process. Explain whose idea of proximity your weights encode. Bring a method and diagnostic for the [poster studio](../project/index.qmd#method).
+Start with tract 1304. Change the neighbor rule, test global association and compare two local screens. Ask what a satellite cannot tell a cooling coalition. Bring a diagnostic to [method studio](../project/studio.qmd#test).
 
 ## Lab 10 · What should the reader see first? {#lab10}
 
-Bring the analytical result into QGIS. Design a hierarchy of marks, labels and context. Test the map at the physical size it will occupy on the poster. Have a partner find the unit, comparison and missing-data key without your help. Revise the first thing they misread.
+[Open Lab 10](lab10/index.qmd) · [Same Patterns project](../downloads/Patterns.zip) · [PowerPoint](../slides/10-what-should-the-reader-see-first.pptx)
 
-**Submit:** your QGIS project, a print-quality export, a before-and-after detail and the reason for one edit. Place the export in [the full poster](../project/index.qmd).
+Find the first misreading of a map, revise the key and labels in QGIS and test the exported layout. Use the same workflow on your own poster. Continue to [critique, revision and showcase](../project/studio.qmd).

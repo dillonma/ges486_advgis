@@ -4,7 +4,7 @@ Students start an individual research poster in RStudio and Quarto in the first 
 
 ## Spring 2027
 
-This is the reusable course base. [Labs 1–8](labs/index.qmd) have full instructions, portable projects, data, slides and grading criteria. Labs 9 and 10 remain briefs. See the [syllabus](syllabus/index.qmd) and [poster milestones](project/index.qmd).
+This is the reusable course base. [All ten labs](labs/index.qmd) have full instructions, portable projects, data, slides and grading criteria. See the [syllabus](syllabus/index.qmd) and [poster milestones](project/index.qmd).
 
 - **Course site:** [GitHub Pages](https://dillonma.github.io/ges486_advgis/) serves `docs/` from `main`.
 - **Classroom:** Use RStudio Desktop in Source mode for the live demonstrations. Each lecture starts with a short problem students try on their own computer before the walkthrough.
@@ -12,6 +12,9 @@ This is the reusable course base. [Labs 1–8](labs/index.qmd) have full instruc
 - **Instructor material:** keep solutions, keys and student work out of this public repository, including branches and commit history. Use only the student edition of each PowerPoint. The build checks for the teaching scripts’ standard cues, but read through all notes and comments before committing. None of the class projects require credentials.
 - **Housing sequence:** extract [Housing](labs/lab03/starter/) once. Render lab03.qmd (self-paced), lab04.qmd and lab05.qmd in order. Test the full Lab 2 export in `input/tracts.csv` and independent restarts. R packages: dplyr, ggplot2 and, from Lab 4, sf.
 - **Raster sequence:** open the same [Heat project](labs/lab07/starter/) both weeks. Use `source("R/get-scene.R")` once in the Console for the automated Landsat search and download. Both notebooks render offline. If you missed the first week, Lab 8 has a recovery raster.
+
+- **Spatial analysis and print sequence:** open [Patterns](labs/lab09/starter/) once. Install sf and spdep (1.3-5 or later). Lab 9 reads Heat/output/heat-tracts.csv after you copy it to input/. Lab 10 reads output/patterns.gpkg. Both have independent offline entry points. Keep the public PowerPoints separate from any teaching script.
+- **Poster studio:** [closing guide](project/studio.qmd), [worksheet](labs/lab01/starter/studio.qmd) and [rubric](project/index.qmd). Check both the draft and final handoffs. Students never need to publish work online.
 
 ## Build and check
 
@@ -32,7 +35,7 @@ When adding a lab, register its page in `_quarto.yml`, add its starter to `packe
 
 ## Branches and release
 
-1. Develop reusable labs on `main`. Before teaching, finish the remaining briefs, confirm the final exam slot and graduate grade thresholds, and check a lab computer.
+1. Develop reusable labs on `main`. Before teaching, confirm the final exam slot and graduate grade thresholds, and check a lab computer.
 2. Create a teaching branch from the current base when you need a term-specific copy, for example `git switch -c terms/2028-spring main`. Keep announcements and dates on that branch. Bring general fixes back to `main` as focused changes. Leave past terms at their last taught state.
 3. Pages serves **one** branch and directory at a time. A new branch does not publish itself. Keep `main:/docs` as the publication source unless you intentionally choose a teaching branch. Verify the homepage and downloads after any switch. The course URL need not change.
 

@@ -61,10 +61,13 @@ def check_public_slides(folder):
 
 
 check_public_slides(Path("slides"))
-packets = {"Portfolio":"lab01", "Tenure":"lab02", "Housing":"lab03", "VerticalCity":"vertical-city", "Heat":"lab07"}
+packets = {"Portfolio":"lab01", "Tenure":"lab02", "Housing":"lab03", "VerticalCity":"vertical-city", "Heat":"lab07", "Patterns":"lab09"}
 Path("downloads").mkdir(exist_ok=True)
 for name, lab in packets.items():
     source = Path("labs", lab, "starter")
+    if name == "Patterns":
+        assert not list((source / "input").glob("*.csv")), "Do not package student inputs"
+        assert all((source / f).is_file() for f in ("R/prepare.R","lab09.qmd","lab10.qmd","data/restart.csv","data/tracts.gpkg"))
     if name == "Housing":
         assert not list((source / "input").glob("*.csv")), "Do not package student inputs"
         assert all((source / f"lab0{k}.qmd").is_file() for k in (3,4,5))
@@ -96,7 +99,8 @@ with tempfile.TemporaryDirectory() as tmp:
     for p in ["index.html","syllabus/index.html","labs/index.html","project/index.html",
               "labs/lab01/index.html","labs/lab02/index.html",
               "labs/lab03/index.html","labs/lab04/index.html","labs/lab05/index.html",
-              "labs/vertical-city/index.html","labs/lab07/index.html","labs/lab08/index.html","search.json"]:
+              "labs/vertical-city/index.html","labs/lab07/index.html","labs/lab08/index.html",
+              "labs/lab09/index.html","labs/lab10/index.html","project/studio.html","search.json"]:
         assert (site/p).is_file(), p
     for prefix in ["slides","downloads"]:
         for p in Path(prefix).iterdir():

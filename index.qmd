@@ -38,14 +38,14 @@ Open a project, compare three Baltimore samples and render your first Quarto doc
 
 Carry the same records from R into QGIS. Build a plan and a three-dimensional view, then decide which tells the more defensible story.
 
-[The vertical city](labs/vertical-city/index.qmd)
+[The vertical city](labs/vertical-city/index.qmd) · [Final map studio](labs/lab10/index.qmd)
 :::
 ::: {.route}
 ### Defend your argument
 
 Develop the evidence, test another explanation and use peer critique to revise. A screen presentation is enough. No paid printing required.
 
-[Milestones and rubric](project/index.qmd)
+[Milestones and rubric](project/index.qmd) · [Critique and showcase](project/studio.qmd)
 :::
 ::::
 :::::

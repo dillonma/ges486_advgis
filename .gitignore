@@ -13,6 +13,8 @@
 /Heat-*/
 /Housing-*/
 /labs/lab03/starter/input/*.csv
+/labs/lab09/starter/input/*.csv
+/Patterns-*/
 *.gpkg-wal
 *.gpkg-shm
 *.tif.aux.xml

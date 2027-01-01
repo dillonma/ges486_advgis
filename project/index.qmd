@@ -5,7 +5,7 @@ subtitle: "One question, two critiques and a reproducible argument"
 
 Your poster should change how someone understands a place. You can work on housing, transportation, labor, environmental justice, land use or another geographic problem. The shared Baltimore examples teach methods. Your own project does not have to be about buildings.
 
-[Download the portfolio starter](../downloads/Portfolio.zip){.primary-action}
+[Download the portfolio starter](../downloads/Portfolio.zip){.primary-action} [Critique and showcase guide](studio.qmd){.next-action}
 
 ## Choose a relationship
 
@@ -27,23 +27,23 @@ Submit one page. Name your question and audience (2), the process and a competin
 
 Bring a rendered poster with a specific question (2), a working map (3), an account of how the data were made and who is missing (3), and the comparison you will test next (2). Label unfinished claims as questions. The room should be able to tell you what would make the argument stronger.
 
-### Method check · April 7 studio {#method}
+### Method check · {{< var method >}} {#method}
 
-Use the [Lab 7](../labs/lab07/index.qmd) measurement audit and the [Lab 8](../labs/lab08/index.qmd) comparison of units to revisit your own evidence. What can your instrument or record observe? Whose work or living conditions fall outside that frame? You do not need a raster on your poster.
+Use the [Lab 7](../labs/lab07/index.qmd) measurement audit and the [Lab 8](../labs/lab08/index.qmd) comparison of units to revisit your own evidence. What can your instrument or record observe? Whose work or living conditions fall outside that frame? You do not need a raster on your poster. Use [Lab 9](../labs/lab09/index.qmd) to think through a rival method and [choose one diagnostic](studio.qmd#test).
 
 Bring one figure and explain why you chose this method over another. Test one assumption: vary a bandwidth and consider the population at risk, withhold points and report interpolation error, compare raster alignment and scale, change a neighborhood rule or check regression residuals for spatial dependence. Use the result in the full draft. This is studio preparation, not an eleventh lab or an additional graded milestone.
 
 ### Full draft · {{< var full >}} · 10 points
 
-Show a claim with supporting evidence (3), a main map finished in QGIS (3), a second analytical figure or sensitivity test (2), and readable labels, credits and limits (2). Bring the whole page, not a collection of files.
+Show a claim with supporting evidence (3), a main map finished in QGIS (3), a second analytical figure or sensitivity test (2), and readable labels, credits and limits (2). Bring the whole page, not a collection of files. Use the [Lab 10 export procedure](../labs/lab10/index.qmd) on your own data. The lab and the draft have distinct submissions.
 
 ### Peer critique · {{< var critique >}} · 5 points
 
-Review two posters. For each, restate the argument in your own words, identify a spatial or statistical assumption, and recommend one specific change to the figure or caption (2 points per review). Then explain one revision you will make to your own work (1).
+Review two posters. For each, restate the argument in your own words, identify a spatial or statistical assumption, and recommend one specific change to the figure or caption (2 points per review). Then explain one revision you will make to your own work (1). Use the [two-review protocol](studio.qmd#review).
 
 ### Final poster and files · 15 points
 
-Present at the **{{< var showcase >}}** showcase. Final files: {{< var final >}}
+Use the [handoff test](studio.qmd#handoff) and present at the **{{< var showcase >}}** [showcase](studio.qmd#showcase). Final files: {{< var final >}}
 
 - **Geographic argument (4):** connect a mapped relation to a process and consider a plausible alternative.
 - **Analysis (4):** justify scale, units and method. Show what changes when you vary an assumption.
@@ -51,7 +51,7 @@ Present at the **{{< var showcase >}}** showcase. Final files: {{< var final >}}
 - **Reproducibility (2):** submit the PDF, source, analysis, QGIS project, exported figures, permitted inputs and a short README. A peer should be able to rerun the analysis and follow any manual export steps.
 - **Accountability (2):** credit sources and contributors. Explain uncertainty, omissions and one distribution decision.
 
-**GES 687:** Include a two-page methods and positionality memo drawing on Carter and Wyly. Explain why you retained one method and rejected another, how your position affects interpretation and who could challenge your claim. The memo supplies evidence for the analysis and accountability criteria, not extra points.
+**GES 687:** Include a two-page methods and positionality memo drawing on Carter and Wyly. Explain why you retained one method and rejected another, how your position affects interpretation and who could challenge your claim. Use the [two-page guide](studio.qmd#final). The memo supplies evidence for the analysis and accountability criteria, not extra points.
 
 ## Prepare the page
 

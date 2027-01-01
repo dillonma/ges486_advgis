@@ -1,0 +1,84 @@
+---
+title: "What should the reader see first?"
+subtitle: "Lab 10 · Finish a map in QGIS and place it on your poster"
+---
+
+**Due {{< var labten >}} at 11:59 p.m. Eastern** · 3 lab points · The [full poster draft](../../project/index.qmd#assessment) is a separate 10-point milestone on the same day.
+
+[Same Patterns project](../../downloads/Patterns.zip){.primary-action} [Lecture slides (.pptx)](../../slides/10-what-should-the-reader-see-first.pptx){.next-action}
+
+A reader points to a gray tract: “So the people who live here are safe?” If an accurate calculation invites that interpretation, the map still needs work. Your job is to find the first misreading, revise the figure and check whether the change helped.
+
+## Encounter: cover the caption
+
+Open your [Lab 9](../lab09/index.qmd) map. Hide the caption and show the figure to a partner for 30 seconds. Ask what the colors compare, what the pale areas mean and where the estimate may rest on very little observed ground. Record their first answer without a name. Do not explain the image first.
+
+Continue in **Patterns**. Open `lab10.qmd` in RStudio Desktop and run preflight. It checks the saved GeoPackage and prints the two-way table. Write down the count for every class of `q_flag` and the number below half coverage. If your notebook reports recovery mode, follow the alternative here.
+
+::: {.callout-note}
+## If you missed Lab 9
+
+With no Lab 9 layer, preflight writes `output/coverage.gpkg`. Map **observed** instead: distinguish below half from at least half coverage. Explain why water in the footprint can change the fraction. Use `"coverage" < 0.5` to select labels, not a second symbol repeating the fill. Do not invent clusters. The same design, reader test and poster criteria apply. If a bad layer exists, fix its keys or start with a clean extract rather than quietly changing questions.
+:::
+
+## Demonstrate: from an analytical layer to a composition
+
+### Keep the result intact
+
+1. In QGIS start a new project. Save as `Patterns.qgz` beside `Patterns.Rproj`. In Project → Properties → General, save paths as **relative**. Set the project CRS to **EPSG:26985**. Open the GeoPackage through the Browser and add only **patterns**. Check 199 features in the attribute table. Compare counts for each code with the R table, using Select by Expression, then clear the selection.
+2. Open Layer Styling (F7) or Properties → Symbology. Choose **Categorized**, set Value to `q_flag` and click **Classify**. Keep the resulting codes intact. A graduated ramp for these codes would imply a numeric order. Inspect nulls before removing a catch-all category. Do not edit the values to fix the legend.
+3. Make a first print layout as described next. Export it as `output/before.png`. Save the same extent for your revision. Keep the first file even if the labels are awkward.
+
+![QGIS uses the field produced by the analysis. The words beside the symbols can change without editing the records.](../../assets/p-style.png){fig-alt="QGIS Layer Styling uses Categorized on q_flag. The Baltimore City map uses orange for high among high, blue for low among low and pale gray for no detection."}
+
+### Build a layout at its intended size
+
+- **Page:** Project → New Print Layout. Name it Poster map. Right-click the page → Page Properties. Choose Custom and set width **300 mm**, height **335 mm**, portrait. This is the map panel, not the 40 × 30 inch poster.
+- **Frame:** Add Item → Add Map. Draw a frame across the upper 275 mm. Use Move Item Content to center the whole city with a little space at every edge. Lock the layer list. Leave style locking off until both versions are done. Keep north up and set rotation to zero for this example.
+- **Key:** Add Legend, link it to the map and switch off automatic updating to edit labels, or use matched swatches and Add Label as in the example. Remove file names, include every displayed symbol and verify the key after any style change. Put city, date and orientation on the panel. State the comparison, unit and sources on the panel or in the adjacent poster caption. Include a scale if readers must estimate distance.
+- **Type:** Try 30–32 pt on the near-column-width layout. Check labels after placement. A 30 pt label on a figure reduced to half its original width will appear at 15 pt. Zooming a screen preview does not change the printed size.
+
+### Revise the first misreading
+
+Double-click each symbol to change its appearance, then edit the legend text. Try burnt orange `#b44717` for HH, blue `#195d89` for LL and pale gray `#e3e6e6` for NS, with narrow white outlines. Identify contrast classes separately if present. Do not assign blank or missing records to NS. Check that the distinction survives grayscale or explain it with direct labels and a text alternative.
+
+Under [Labels](https://docs.qgis.org/3.40/en/docs/user_manual/style_library/label_settings.html), choose Single Labels. Select the expression button beside Value. Try this expression, then adapt the named tracts to your evidence:
+
+```sql
+CASE
+  WHEN "coverage" < 0.5 THEN '×'
+  WHEN "tract" IN ('702', '1509') THEN "tract"
+END
+```
+
+Use bold dark text, a thin white buffer and placement over a point inside each polygon. Inspect the layout, not only the canvas. How many crosses are visible? A collision can silently hide a mark. Try a different placement, a leader line or a larger inset. If a tract satisfies both conditions, the first matching line wins. For the recovery map use `CASE WHEN "coverage" < 0.5 THEN "tract" END`.
+
+![The layout uses two selected tract labels, four coverage marks and a key. The full title and data credits belong on the surrounding poster.](../../assets/p-layout.png){fig-alt="QGIS Print Layout showing tracts 702 and 1509, four crosses for below-half coverage, a three-category key and the overpass date."}
+
+### Export, then inspect the file
+
+1. Choose Layout → [Export as Image](https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/create_output.html). Use PNG at 300 dpi, antialiasing on, crop to content off, world file off. The example produces about 3,543 × 3,956 px. Export the revision as `output/after.png`. Open both images outside QGIS. A screenshot of the interface is not your final map.
+2. Save the project. Close QGIS, reopen the saved project from a copy of the folder, then open Project → Layouts → Poster map. Check for missing data, clipped marks and mismatched keys. Count the crosses again. Return to RStudio and render `lab10.qmd` with both images in place.
+3. Compare the same detail before and after at the same scale. Point to one place, not just a palette. Ask your reader again. If working alone, hide the caption, write down what is ambiguous and repeat after a pause. Label this as a solo test, not peer feedback.
+
+## Critique: whose argument survives the export?
+
+For the **individual full draft**, carry the workflow to your own project. Import your own analytical result, choose an appropriate encoding, save the QGIS project and its authorized inputs inside your Portfolio and export only the composition to `figures/main-map.png`. Do not substitute our Baltimore figure for your research.
+
+In `poster.qmd`, replace the prompt and the commented image with one active line like this:
+
+```markdown
+![Your result, place, unit, period and source.](figures/main-map.png){width="98%"}
+```
+
+Render. Confirm **one 40 × 30 inch landscape page**. Inspect the PDF at actual size and at fit-to-page. Can a reader locate your question, evidence and limitation? Give the map a short text description and credit the people who produced the data. Include your alternative analytical figure, not just two color schemes.
+
+**Reading response:** use a passage from [Pavlovskaya](https://doi.org/10.1068/a37326) to reconsider what the map can represent. Identify one relationship your symbols omit, such as paid breaks, unpaid care or control over housing repairs. Change one mark, caption or distribution decision.
+
+## Submit and keep
+
+Use Blackboard for both submissions. For **Lab 10**, submit Patterns with your saved project, source layer, before and after PNGs, edited QMD and rendered HTML. Describe a matching detail, the reader test and the revision. For the **full draft**, submit the complete independent poster PDF separately. Keep its editable files for [critique and final handoff](../../project/studio.qmd).
+
+- **Workflow (1):** portable QGIS project, matching data, working layout and print-quality export.
+- **Check (1):** verified counts and final size, before and after detail and an honest reader test.
+- **Interpretation (1):** explain why the change matters for a named reader and transfer it to your own project. Reading credit is separate.

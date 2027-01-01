@@ -1,0 +1,78 @@
+---
+title: "Is a cluster an explanation?"
+subtitle: "Lab 9 | Baltimore City, 16 July 2024"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+  fig-width: 9
+  fig-height: 5
+---
+
+## Encounter: would you cross this line?
+
+A coalition wants to investigate unequal access to cooling. Mark which tracts you think should count as neighbors of 1304. Would a roof touching a boundary make a workplace accessible?
+
+```{r}
+#| label: setup
+source("R/prepare.R")
+near <- which(st_distance(city[i, ], city) |> as.numeric() < 650)
+plot(st_geometry(city[near, ]), col = ifelse(near == i, "gold", "grey94"),
+     border = "grey45", main = "Around tract 1304 | north up")
+text(xy[near, ], labels = city$tract[near], cex = .72)
+```
+
+Write your prediction here. Use the Lab 9 guide for code. Replace prompts with code and interpretation, then Render from a fresh session.
+
+## Give distance a competitor
+
+Record one rule before running it. Check that the row IDs and the order of x match both graphs.
+
+```{r}
+# Add your code here.
+```
+
+Write what changed and what stayed fixed.
+
+## Test the citywide pattern
+
+Specify the positive alternative in advance. Compare observed I with the random-label expectation, not with −1.
+
+```{r}
+# Add your code here.
+```
+
+Write what changed and what stayed fixed.
+
+## Ask a local question
+
+Hold the focal value fixed. Compare a raw two-sided simulated rank with its BH adjustment. Do not use a normal approximation or a folded probability.
+
+```{r}
+# Add your code here.
+```
+
+Write what changed and what stayed fixed.
+
+## Map the screen and follow one place
+
+Save the two panels and exports. Distinguish a low neighbor mean from no detection. Compare a switch and a stable result.
+
+```{r}
+# Add your code here.
+```
+
+Write what changed and what stayed fixed.
+
+## Coalition note and poster test
+
+Write 100–150 words. Give one changed and one stable tract, a limit, a process and a safe way to investigate it. Transfer a test to your own poster.
+
+## Separate reading response
+
+Name a passage, a decision and a revision.
+
+[Data and preparation](https://github.com/dillonma/ges486_advgis/tree/main/labs/lab09/starter) · [Global test](https://r-spatial.github.io/spdep/reference/moran.mc.html) · [Local test](https://r-spatial.github.io/spdep/reference/localmoran.html) · [R adjustments](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html)

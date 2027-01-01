@@ -1,0 +1,75 @@
+---
+title: "Poster studio record"
+format:
+  html:
+    embed-resources: true
+editor: source
+---
+
+Use this privately. Replace prompts with your own writing. Submit only the relevant sections at each milestone. Never put a peer’s review or poster in a public copy of your work.
+
+## Proposal
+
+- Question, place, audience and decision:
+- Proposed process and competing explanation:
+- Two sources, who made them and why, access and dates:
+- Geographic unit, eligible records and comparison:
+- Possible harm and a concrete response:
+
+## First draft and method check
+
+- What does the main map show? Where does the evidence run out?
+- Who made the underlying observations? Who is absent?
+- Primary method and reason:
+- Alternative and reason:
+- What stayed fixed? What changed? Name one place and two results with units.
+- Sentence I can now defend:
+
+## Full draft
+
+- Map source, exported file, final dimensions:
+- Second figure and the assumption it tests:
+- First reader’s interpretation, without identifying them:
+- What I edited and how I checked:
+
+## Private critique submission
+
+### Review A
+
+- Poster topic and claim in my words:
+- Specific assumption and effect on interpretation:
+- Proposed edit, location and reader check:
+
+### Review B
+
+- Poster topic and claim in my words:
+- Specific assumption and effect on interpretation:
+- Proposed edit, location and reader check:
+
+### My decision
+
+I will revise ___ because ___. I will know the revision helped if ___.
+
+## Revision log
+
+- Analytical change, evidence and effect on my claim:
+- Design change, first reading and second reading:
+- Who should see this version? What did I withhold and why?
+
+## Copy the following into my final README
+
+- Start here: project, software and package versions.
+- Data: producers, dates, licenses, URLs and any permitted substitutes.
+- Run order: analysis, output layer, project CRS, QGIS layout, export path and resolution, poster render.
+- Expected checks: a count, a value with units and the final PDF size.
+- Rehearsal: new path, first failure and fix or confirmed checks.
+- Permissions: who may see the files and who should be credited.
+
+## Showcase rehearsal
+
+Who needs the answer? Point to one place. Describe your key figure in words. Explain a rival interpretation, a limit and a safe next step.
+
+## GES 687 memo outline
+
+- Method retained and rejected, evidence, passages from Carter and Wyly:
+- Position, access, who could dispute the interpretation and release decision:

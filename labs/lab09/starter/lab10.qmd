@@ -1,0 +1,72 @@
+---
+title: "What should the reader see first?"
+subtitle: "Lab 10 | From GeoPackage to a poster figure"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+---
+
+## Encounter
+
+Is a pale polygon evidence of cool land? Write your answer before opening the table. Record the first thing you look for in a map key.
+
+```{r}
+#| label: preflight
+source("R/prepare.R")
+from9 <- file.exists("output/patterns.gpkg")
+if (from9) {
+  map <- st_read("output/patterns.gpkg", layer = "patterns", quiet = TRUE)
+  stopifnot(all(c("GEOID","tract","coverage","area_c","q_flag","k_flag") %in% names(map)),
+            nrow(map) == 199, !anyDuplicated(map$GEOID), setequal(map$GEOID, id),
+            !anyNA(map$q_flag), !anyNA(map$k_flag),
+            all(map$q_flag %in% c("HH","LL","HL","LH","Tie","NS")),
+            all(map$k_flag %in% c("HH","LL","HL","LH","Tie","NS")))
+  map <- map[match(id, map$GEOID), ]
+  stopifnot(isTRUE(all.equal(city$area_c, map$area_c)),
+            isTRUE(all.equal(city$coverage, map$coverage)))
+  print(table(Queen = map$q_flag, Four = map$k_flag))
+  cat("Style q_flag in output/patterns.gpkg\n")
+} else {
+  map <- city
+  map$observed <- ifelse(map$coverage < .5, "Below half", "At least half")
+  st_write(map, "output/coverage.gpkg", layer = "coverage",
+           delete_layer = TRUE, quiet = TRUE)
+  cat("Recovery: style observed in output/coverage.gpkg\n")
+}
+stopifnot(st_crs(map)$epsg == 26985, all(st_is_valid(map)))
+print(table(below_half = map$coverage < .5))
+```
+
+## Design and export
+
+Record the layer, counts, field, labels, layout dimensions and PNG pixel dimensions. Describe the same detail in each image.
+
+```{r}
+#| echo: false
+#| out-width: 48%
+#| fig-show: hold
+files <- c("output/before.png", "output/after.png")
+if (all(file.exists(files))) {
+  knitr::include_graphics(files)
+} else {
+  cat("Use QGIS to export before.png and after.png to output/. Then render again.")
+}
+```
+
+## Reader test
+
+Record a reader’s paraphrase without naming them. What did they first mistake? Explain and verify a revision. Identify any solo test honestly.
+
+## Transfer to my independent poster
+
+Name the figure, intended audience, independent result, final size and source path. Where does the limitation sit on the page?
+
+## Reading response
+
+Which argument about what GIS can represent changed one graphic choice? Cite the passage and make the change.
+
+[QGIS layout output](https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/create_output.html) · [Pavlovskaya](https://doi.org/10.1068/a37326) · [Data](https://github.com/dillonma/ges486_advgis/tree/main/labs/lab09/starter)

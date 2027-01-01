@@ -1,0 +1,68 @@
+---
+title: "From draft to showcase"
+subtitle: "A working guide to critique, revision and reproducibility"
+---
+
+Your reader should be able to find a claim, test it against the evidence and tell you what is missing. A successful revision may narrow the claim, replace a map or keep an unsafe layer out of circulation.
+
+[Open the poster rubric](index.qmd#assessment){.primary-action} [Portfolio starter](../downloads/Portfolio.zip){.next-action}
+
+Use `studio.qmd` in Portfolio as a working record. If you already started, copy just that file from a fresh extract or use the prompts on this page. **Do not replace your project.** The sheet is for your convenience, not another graded assignment. Share feedback privately and keep other students’ work out of your final files.
+
+## Test the method · {{< var method >}} {#test}
+
+Bring one figure and the result of changing one assumption. State the target of your claim first. Compare the same outcome under two defensible choices. Hold other choices still where possible.
+
+| If your figure shows… | Try this | Report this |
+|:--|:--|:--|
+| Concentration | Change the distance or bandwidth. Track the eligible population. | A location that enters or leaves the apparent concentration. |
+| A continuous surface | Withhold a set of sites and predict at them. | Error in the original units and where it is largest. |
+| A rate or share | Vary the eligible denominator. | Who changes rank and why the interpretation changes. |
+| A raster summary | Change alignment, resolution or valid-area rule. | Which observations or places stop contributing. |
+| A fitted relationship | Map residuals and check spatial dependence. | Where the model misses and which independence assumption is at risk. |
+
+Use [Lab 9](../labs/lab09/index.qmd) as a model of an alternative, not a requirement to calculate every statistic. Explain the result to a partner without naming the software. Use the result to decide what to put beside your main map.
+
+## Build a complete page · {{< var full >}} {#draft}
+
+Use [Lab 10](../labs/lab10/index.qmd) to finish your own map. Put your question, answer, main map, second analytical figure, methods, credits and limits on **one page**. If your finding has changed since the first draft, change the headline too. Submit the poster PDF separately from the lab.
+
+## Review two posters · {{< var critique >}} {#review}
+
+Bring a screen-ready PDF. Work in groups of three when possible. Each person reviews the other two posters. In larger groups, rotate one place and then two so everyone gives and receives two reviews. Use an accessible text description if the graphic cannot be read on the available screen. Do not upload someone else’s poster to a public service.
+
+1. **Read silently for 30 seconds.** The author listens. Write the claim you saw first. What place, time and comparison does the figure establish?
+2. **Interrogate a choice.** Point to a single observation, class, mask, boundary or absence. Explain how a different choice might change a reader’s conclusion.
+3. **Request one revision.** Name the exact figure, mark, phrase or caption. Suggest an edit and a way to check whether it helped. Give this feedback to the author.
+4. **Return to your page.** After both reviews, explain one revision you will make and why. You may reject advice if you can defend the decision.
+
+**Submit privately on Blackboard:** two written reviews and your own revision decision. Each review earns 1 point for an accurate restatement and 1 for linking a specific assumption to an actionable change. Your own revision earns 1 point. These are the five existing critique points, not a second participation score.
+
+Instead of “the colors are confusing,” try: “I read the pale tract as cool. Your table says it failed a local test. Rename that swatch and ask the next reader to distinguish it from a missing observation.”
+
+## Revise and move the folder · April 26–28 {#handoff}
+
+Make one analytical and one design revision. For each, note what you changed, why, what stayed fixed and what happened to your claim. Keep an earlier figure privately for comparison. Revisit [Data Feminism](https://direct.mit.edu/books/book/4660/Data-Feminism), chapter 7: who performed the labor necessary to make this evidence usable? Credit it.
+
+1. Create a clean copy of the files needed for your final argument. Include the project file, `poster.qmd`, its `_extensions` folder, poster PDF, analysis code and rendered report, permitted data, QGIS project, styles and figures. Leave out workspace histories, caches, API keys, peer work and restricted originals.
+2. Write a short README. Give the starting file, required software and versions, input URLs and dates, run order, expected check values and manual QGIS export settings. Identify any input withheld and supply a permitted demonstration sample or recovery instructions.
+3. Move the copy to a different path. Open the RStudio project, restart R, rerun the analysis and compare one count and one value to the report. Close QGIS before rewriting any loaded layer. Reopen the saved layout in QGIS. A red warning or a path to your home directory is a failed test.
+4. Regenerate the figure and render the poster. Check that the PDF has one 40 × 30 inch landscape page. Read the legend at actual size. Ask a peer to follow your README using permitted materials, or repeat alone in a clean directory. Record the first failure and the fix, or the checks that passed.
+
+**Distribution decision:** name the audiences for the classroom copy and any public version. A classroom-only poster can earn full credit. Generalize, mask or withhold a figure when disclosure would expose people or sites. A link to a private input is not permission to share it.
+
+## Showcase · {{< var showcase >}} {#showcase}
+
+Bring a PDF that opens offline and a brief description of your map for listeners. Rehearse a two-minute explanation: 20 seconds on who needs the answer, 45 on the map, 35 on a test or alternative and 20 on what remains unresolved. Point to evidence rather than reading blocks of text.
+
+One useful closing question: “What would you want to know before acting on this?” Record one answer that gives you a reason to revise. If you need another presentation arrangement, contact the instructor.
+
+## Final submission {#final}
+
+**{{< var final >}}** Submit one portable project through Blackboard. Put the PDF and README where a reader can find them immediately. Apply the [15-point rubric](index.qmd#assessment). The showcase is a chance for feedback, not a second final deadline.
+
+### GES 687 methods and positionality memo
+
+Include **two pages** with your final files. On the first, use [Carter](https://doi.org/10.1080/00330120903143466) and [Wyly](https://doi.org/10.1080/00330120902931952) to examine a decision in your actual analysis. Cite a passage from each. Defend the retained method against a plausible alternative using one result from your sensitivity check.
+
+On the second, explain how your institutional position, access to records or relation to the place shaped what you could know. Identify who could challenge the interpretation, what evidence would matter and who should decide whether it circulates. Personal disclosure is not required. Use these pages to support the analysis and accountability criteria within the same final 15 points.

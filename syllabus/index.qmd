@@ -36,6 +36,8 @@ Use [Blackboard](https://my3.my.umbc.edu/go/blackboard) for submissions, announc
 
 Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.
 
+[Lab 9](../labs/lab09/index.qmd) and [Lab 10](../labs/lab10/index.qmd) share Patterns. Install sf and spdep before April 5. Compare two definitions of proximity, then take the results to QGIS. Transfer the workflow to your independent full draft. The [closing studios](../project/studio.qmd) cover critique, revision, reproducibility and the showcase.
+
 ## Readings
 
 Use David O’Sullivan’s [Computing Geographically](https://www.routledge.com/Computing-Geographically-Bridging-Giscience-and-Geography/OSullivan/p/book/9781462553938) as our core text. Walker refers to [Analyzing US Census Data](https://walker-data.com/census-r/). Online references include [R for Data Science](https://r4ds.hadley.nz/) and [Geocomputation with R](https://r.geocompx.org/). Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code.
@@ -44,7 +46,7 @@ Use David O’Sullivan’s [Computing Geographically](https://www.routledge.com/
 
 {{< include _calendar.md >}}
 
-The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-calendar/) lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2.
+The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-calendar/) lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2. The final exam window is May 11–17. Use the [Registrar’s section schedule](https://registrar.umbc.edu/calendars/final-exams/) and Blackboard for the exact final submission time.
 
 ## Grading {#grading}
 
@@ -55,7 +57,7 @@ The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-cal
 | Studio participation | 10% | Attend prepared, share a specific problem and help a peer test a solution. Contact me if you need another way to participate. |
 | Individual poster | 50% | Proposal 10, first draft 10, full draft 10, written peer critique 5, final poster and reproducible files 15. See the [rubric](../project/index.qmd#assessment). |
 
-The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.
+Each lab includes one reading response worth 1 course point. Cite a specific argument, connect it to a technical choice and explain a revision or a reason to retain your approach. For studio participation, bring work in progress, test a peer’s suggestion and describe the result. You can use an agreed written alternative. The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.
 
 **GES 486 letter-grade thresholds:** A 90%, B 80%, C 70%, D 60%, F below 60%.  
 **GES 687 thresholds (draft):** A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation.
