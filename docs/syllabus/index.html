@@ -182,9 +182,10 @@ ul.task-list li input[type="checkbox"] {
 <p>By the showcase you will be able to:</p>
 <ul>
 <li>Build a portable RStudio project that renders a Quarto analysis from documented inputs.</li>
-<li>Acquire and screen a satellite image, align grids and test how resolution, boundaries and weighting affect a claim about heat.</li>
+<li>Acquire and screen a three-date satellite series, align grids and test how resolution, boundaries and weighting affect a claim about heat.</li>
 <li>Choose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.</li>
-<li>Interpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.</li>
+<li>Write reusable functions, intersect projected geometries and check how survey uncertainty changes a decision.</li>
+<li>Test spatial dependence in measurements and regression residuals. Compare neighborhood definitions and spatial error models without treating association as causation.</li>
 <li>Finish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.</li>
 <li>Present an individual research poster that makes a geographic argument, names the labor behind its data and addresses foreseeable harms.</li>
 </ul>
@@ -196,9 +197,10 @@ ul.task-list li input[type="checkbox"] {
 <p>In Labs 1 and 2 you will compare individual records with grouped summaries, write and test a reusable ranking function and trace Census requests through tidycensus. You may use the documented archive instead of a live request. In Lab 6 you may <a href="../labs/vertical-city/acquire.html">download Overture buildings</a> or use the prepared extract for the same credit. The individual poster is the cumulative research assignment.</p>
 <p>Start with <a href="https://cran.r-project.org/">R</a>, <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a> and <a href="https://quarto.org/docs/get-started/">Quarto</a>. We use RStudio Desktop in Source mode for all live coding and screenshots. Install <a href="https://qgis.org/download/">QGIS</a> by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.</p>
 <p>Use <a href="https://my3.my.umbc.edu/go/blackboard">Blackboard</a> for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.</p>
+<p>Labs 1–5 include worked examples and partial code. <strong>Starting in Lab 6</strong>, you are responsible for designing the analysis, writing functions, choosing checks and defending your choices. We will still demonstrate a technique and support recovery. In the vertical city exercise, compare whole and clipped footprints and two floor-height assumptions before deciding what to show in QGIS.</p>
 <p><a href="../labs/lab03/index.html">Labs 3–5</a> share one Housing project. Keep the unrounded Lab 2 export. During the week of February 8, complete Lab 3 independently and post your revised claim and one question to Blackboard. Install sf before Lab 4. Your own poster proposal is a separate assignment due with Lab 4. Install QGIS before Lab 6. Each shared project includes recovery data so that one unfinished week need not block the next.</p>
-<p>Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.</p>
-<p><a href="../labs/lab09/index.html">Lab 9</a> and <a href="../labs/lab10/index.html">Lab 10</a> share Patterns. Install sf and spdep before April 5. Compare two definitions of proximity, then take the results to QGIS. Transfer the workflow to your independent full draft. The <a href="../project/studio.html">closing studios</a> cover critique, revision, reproducibility and the showcase.</p>
+<p>Labs 7 and 8 share one RStudio project. We will acquire three Landsat scenes in R, compare the same land across dates and use the verified archive if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.</p>
+<p><a href="../labs/lab09/index.html">Lab 9</a> and <a href="../labs/lab10/index.html">Lab 10</a> share Patterns. Install sf, spdep and spatialreg before April 5. Compare two graphs, diagnose regression residuals, then pair a QGIS map with a diagnostic graphic and test the export. Transfer the workflow to your independent full draft. The <a href="../project/studio.html">closing studios</a> cover critique, revision, reproducibility and the showcase.</p>
 </section>
 <section id="readings" class="level2">
 <h2 data-anchor-id="readings">Readings</h2>
@@ -244,8 +246,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><strong><a href="../labs/network/index.html">Optional network lab</a></strong> (Monday, March 22 through Friday, April 30, 11:59 p.m. Eastern). This additional assignment is equivalent to one full lab: up to <strong>3 extra course points</strong> added to the regular 100. It does not replace any of the ten required labs or add a reading response. Skipping it has no penalty.</p>
 <p>Each required lab includes one reading response worth 1 course point. Cite a specific argument, connect it to a technical choice and explain a revision or a reason to retain your approach. For studio participation, bring work in progress, test a peer’s suggestion and describe the result. You can use an agreed written alternative. The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.</p>
-<p><strong>GES 486 letter-grade thresholds:</strong> A 90%, B 80%, C 70%, D 60%, F below 60%.<br>
-<strong>GES 687 thresholds (draft):</strong> A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation.</p>
+<p><strong>GES 486 letter-grade thresholds:</strong> A 90%, B 80%, C 70%, D 60% to below 70%, F below 60%.</p>
+<p><strong>GES 687 letter-grade thresholds:</strong> A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 60% to below 70%, F below 60%.</p>
 </section>
 <section id="expectations-and-support" class="level2">
 <h2 data-anchor-id="expectations-and-support">Expectations and support</h2>

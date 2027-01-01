@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -174,9 +139,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#encounter-name-the-neighbors" id="toc-encounter-name-the-neighbors" class="nav-link active" data-scroll-target="#encounter-name-the-neighbors">Encounter: name the neighbors</a></li>
-  <li><a href="#demonstrate-make-the-rule-explicit" id="toc-demonstrate-make-the-rule-explicit" class="nav-link" data-scroll-target="#demonstrate-make-the-rule-explicit">Demonstrate: make the rule explicit</a></li>
-  <li><a href="#critique-what-would-you-investigate" id="toc-critique-what-would-you-investigate" class="nav-link" data-scroll-target="#critique-what-would-you-investigate">Critique: what would you investigate?</a></li>
+  <li><a href="#what-counts-as-nearby" id="toc-what-counts-as-nearby" class="nav-link active" data-scroll-target="#what-counts-as-nearby">What counts as nearby?</a></li>
+  <li><a href="#what-remains-after-a-model" id="toc-what-remains-after-a-model" class="nav-link" data-scroll-target="#what-remains-after-a-model">What remains after a model?</a></li>
   <li><a href="#submit-and-keep" id="toc-submit-and-keep" class="nav-link" data-scroll-target="#submit-and-keep">Submit and keep</a></li>
   </ul>
 </nav>
@@ -187,7 +151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Is a cluster an explanation?</h1>
-<p class="subtitle lead">Lab 9 · Spatial weights, permutation tests and neighborhood change</p>
+<p class="subtitle lead">Lab 9 · Neighborhood rules and spatial regression diagnostics</p>
 </div>
 
 
@@ -207,154 +171,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Due Friday, April 9 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
 <p><a href="../../downloads/Patterns.zip" class="primary-action">Patterns project for Labs 9 and 10</a> <a href="../../readings/index.html#lab9" class="next-action">Reading for Lab 9</a></p>
 <p>A cooling coalition can pay for a short series of field visits. It wants to start where hotter surfaces cluster. A city analyst proposes counting every tract that touches another. A worker asks whether a road, a gate or a shift schedule matters more. Which relationship can you actually measure today?</p>
-<section id="encounter-name-the-neighbors" class="level2">
-<h2 data-anchor-id="encounter-name-the-neighbors">Encounter: name the neighbors</h2>
-<ol type="1">
-<li>Extract <strong>Patterns</strong> once and open <code>Patterns.Rproj</code> in RStudio Desktop. In the Console, install missing packages with <code>install.packages(c("sf", "spdep"))</code>. Use spdep 1.3-5 or later. Open <code>lab09.qmd</code> in Source mode.</li>
-<li>Copy your complete, unrounded <a href="../../labs/lab08/index.html">Lab 8</a> <code>heat-tracts.csv</code> to <code>input/</code>. Without it, setup reads <code>data/restart.csv</code>. State which you used. If setup rejects a present file, inspect it rather than deleting rows.</li>
-<li>Run only setup. List three neighbors of the yellow tract by eye. Should a shared corner count? Write down one connection your rule would miss and your prediction about similarity before testing.</li>
-</ol>
+<p>Open <code>Patterns.Rproj</code> and <code>lab09.qmd</code> in RStudio. Install <a href="../../resources/index.html#setup">the analysis packages</a> first. Bring in <code>input/heat-tracts.csv</code> from Lab 8 or identify the archived July restart. Inspect <code>R/prepare.R</code>. Keep all 199 tracts, in the same order, and flag coverage below half. Mark your expected neighbors of 1304 before testing.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/p-start.png" class="img-fluid figure-img" alt="RStudio with a 199-row city table, the lab09 notebook in Source mode, and a plot of tract 1304 surrounded by labeled Baltimore census tracts."></p>
 <figcaption>Run the setup chunk in RStudio. The local view is a prompt for a prediction, not the graph used for inference.</figcaption>
 </figure>
 </div>
+<section id="what-counts-as-nearby" class="level2">
+<h2 data-anchor-id="what-counts-as-nearby">What counts as nearby?</h2>
+<p>Use projected <code>sf</code> geometry. Compare queen contiguity (0.01 m snap) with four nearest interior points, symmetrized by including a link if either endpoint chooses it. Use row-standardized weights. Prove ID alignment, check components, islands and row sums, and inspect the actual neighbors of 1304. What movement might be impossible along one of those links?</p>
+<p>Write a function to run the same analysis under both graphs. Use seed 486, one core and 9,999 permutations for final results. Document package versions. Test positive global <a href="https://r-spatial.github.io/spdep/reference/moran.mc.html">Moran’s I</a> on July <code>area_c</code>. For <a href="https://r-spatial.github.io/spdep/reference/localmoran.html">local screens</a>, use two-sided conditional permutations without within-row repeats. Take the simulated rank probability, not the folded or normal approximation. Apply Benjamini–Hochberg within each graph at 0.05. Compare raw and adjusted counts. Label significant centered value/lag pairs HH, LL, HL, LH or Tie and use NS for non-detection. Map both with a shared key. Follow one changed and one stable tract.</p>
 </section>
-<section id="demonstrate-make-the-rule-explicit" class="level2">
-<h2 data-anchor-id="demonstrate-make-the-rule-explicit">Demonstrate: make the rule explicit</h2>
-<section id="check-the-table-before-the-statistic" class="level3">
-<h3 data-anchor-id="check-the-table-before-the-statistic">Check the table before the statistic</h3>
-<p>Open <code>R/prepare.R</code>. Find the lines that test uniqueness, match GEOIDs, project to Maryland meters and give x its names. In your notebook, print the input, sample size, missing values and range of coverage. Explain why <code>nrow()</code> alone cannot catch a shuffled table. Why does a missing renter percentage not automatically exclude a tract from this analysis?</p>
-<p><code>x</code> contains one <strong>valid-area mean land surface temperature</strong> per tract for <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1">16 July 2024</a>. Give each tract one observation. Do not substitute population, air temperature or personal exposure. Find the four tracts with less than half coverage. Retain them for this comparison, mark them on both maps and discuss one.</p>
-</section>
-<section id="construct-two-graphs" class="level3">
-<h3 data-anchor-id="construct-two-graphs">Construct two graphs</h3>
-<p>Type the code into the matching chunks. Use <a href="https://r-spatial.github.io/spdep/reference/poly2nb.html">queen contiguity</a> as the primary specification. A shared vertex suffices. The 0.01 m tolerance addresses tiny coordinate differences, not a ten-meter search radius. For the alternative, connect <a href="https://r-spatial.github.io/spdep/reference/knearneigh.html">four nearest</a> interior points and keep a link selected in either direction. Verify which rule actually gives 1304 more neighbors.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>queen <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(city, <span class="at">queen =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> id, <span class="at">snap =</span> .<span class="dv">01</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>four <span class="ot">&lt;-</span> <span class="fu">knn2nb</span>(<span class="fu">knearneigh</span>(xy, <span class="at">k =</span> <span class="dv">4</span>), <span class="at">row.names =</span> id, <span class="at">sym =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>graphs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">queen =</span> queen, <span class="at">four =</span> four)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="cf">function</span>(nb) {</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">attr</span>(nb, <span class="st">"region.id"</span>), <span class="fu">names</span>(x)))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">min =</span> <span class="fu">min</span>(<span class="fu">card</span>(nb)), <span class="at">max =</span> <span class="fu">max</span>(<span class="fu">card</span>(nb)), <span class="at">directed_links =</span> <span class="fu">sum</span>(<span class="fu">card</span>(nb)),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">islands =</span> <span class="fu">sum</span>(<span class="fu">card</span>(nb) <span class="sc">==</span> <span class="dv">0</span>), <span class="at">components =</span> <span class="fu">n.comp.nb</span>(nb)<span class="sc">$</span>nc)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(graphs, links)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(graphs, <span class="cf">function</span>(nb) city<span class="sc">$</span>tract[nb[[i]]])</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">sapply</span>(graphs, <span class="cf">function</span>(nb) <span class="fu">min</span>(<span class="fu">card</span>(nb)) <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> <span class="fu">n.comp.nb</span>(nb)<span class="sc">$</span>nc <span class="sc">==</span> <span class="dv">1</span>)))</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">lapply</span>(graphs, nb2listw, <span class="at">style =</span> <span class="st">"W"</span>, <span class="at">zero.policy =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(weights, <span class="cf">function</span>(w) <span class="fu">sum</span>(w<span class="sc">$</span>weights[[i]]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Report links, degree range, islands and components. Reciprocal links count twice in the total. With <a href="https://r-spatial.github.io/spdep/reference/nb2listw.html">W weights</a>, each row sums to one. Compute the weight of one link from 1304 in each graph. A symmetric neighborhood relation need not give symmetric weights. If a row has no neighbors, stop and investigate boundaries and excluded observations. Do not assign a lag of zero by accident.</p>
-</section>
-<section id="test-a-global-pattern" class="level3">
-<h3 data-anchor-id="test-a-global-pattern">Test a global pattern</h3>
-<p><strong>Pause at the graph.</strong> For tract 1304, write one neighbor’s ID, that link’s weight and the units of the weighted average. Only move on once the weights sum to one and the IDs match. The global test asks about one pattern across the city. The local screen asks 199 questions about particular tracts. A citywide result cannot tell you which tract to label.</p>
-<p>Ask whether similar values lie near each other more often than under random reassignment of the same observations to a fixed graph. The random-label expectation is (-1/(n-1)). With 199 tracts this is about −0.005, not −1. Use the upper tail because we specified positive association before looking at the result.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">9999</span>L</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>seed <span class="ot">&lt;-</span> <span class="dv">486</span>L</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>global <span class="ot">&lt;-</span> <span class="cf">function</span>(w) {</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">moran.mc</span>(x, w, <span class="at">nsim =</span> B, <span class="at">alternative =</span> <span class="st">"greater"</span>, <span class="at">zero.policy =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">observed =</span> <span class="fu">unname</span>(m<span class="sc">$</span>statistic), <span class="at">expected =</span> <span class="sc">-</span><span class="dv">1</span><span class="sc">/</span>(<span class="fu">length</span>(x) <span class="sc">-</span> <span class="dv">1</span>), <span class="at">p =</span> m<span class="sc">$</span>p.value)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(weights, global)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(x)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>tract[city<span class="sc">$</span>coverage <span class="sc">&lt;</span> .<span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For each graph, report the observed I, reference expectation, seed, number of permutations and <a href="https://r-spatial.github.io/spdep/reference/moran.mc.html">Monte Carlo p-value</a>. What is the smallest possible upper-tail p-value with this many draws? Explain why smooth sensor measurements or uneven coverage complicate a random-label comparison. A global result cannot tell the coalition where to visit.</p>
-</section>
-<section id="read-a-local-result" class="level3">
-<h3 data-anchor-id="read-a-local-result">Read a local result</h3>
-<p>Center the tract means. Under row standardization, the lag is a weighted neighbor average. In each pair the first letter describes the focal tract and the second its neighbors. H and L mean above and below the unweighted mean of tract means. HH and LL indicate similar values, HL and LH a contrast. A sign pair alone is not evidence against a null.</p>
-<p>In <a href="https://r-spatial.github.io/spdep/reference/localmoran.html">conditional local permutations</a>, keep the focal value fixed and reassign others without repeating a draw within a row. Use the two-sided simulated rank column, not the normal approximation or folded column. Inspect <code>colnames(perm)</code> inside the function if your version differs.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>screen_local <span class="ot">&lt;-</span> <span class="cf">function</span>(w) {</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> x <span class="sc">-</span> <span class="fu">mean</span>(x)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  lag_v <span class="ot">&lt;-</span> <span class="fu">lag.listw</span>(w, v, <span class="at">zero.policy =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  perm <span class="ot">&lt;-</span> <span class="fu">localmoran_perm</span>(x, w, <span class="at">nsim =</span> B, <span class="at">iseed =</span> seed,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                          <span class="at">alternative =</span> <span class="st">"two.sided"</span>, <span class="at">no_repeat_in_row =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  col <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">" Sim$"</span>, <span class="fu">colnames</span>(perm), <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  col <span class="ot">&lt;-</span> col[<span class="sc">!</span><span class="fu">grepl</span>(<span class="st">"folded"</span>, col)]</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(col) <span class="sc">==</span> <span class="dv">1</span>L, <span class="fu">identical</span>(<span class="fu">rownames</span>(perm), id))</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  raw <span class="ot">&lt;-</span> perm[, col]</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(raw)))</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(raw, <span class="at">method =</span> <span class="st">"BH"</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  pair <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(v <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> lag_v <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"Tie"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                 <span class="fu">paste0</span>(<span class="fu">ifelse</span>(v <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"H"</span>, <span class="st">"L"</span>), <span class="fu">ifelse</span>(lag_v <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"H"</span>, <span class="st">"L"</span>)))</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">GEOID =</span> id, <span class="at">lag_c =</span> lag_v <span class="sc">+</span> <span class="fu">mean</span>(x), <span class="at">Ii =</span> perm[, <span class="st">"Ii"</span>],</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>             raw, bh, pair, <span class="at">flag =</span> <span class="fu">ifelse</span>(bh <span class="sc">&lt;=</span> .<span class="dv">05</span>, pair, <span class="st">"NS"</span>))</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">screen_local</span>(weights<span class="sc">$</span>queen)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">screen_local</span>(weights<span class="sc">$</span>four)</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>totals <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">c</span>(<span class="at">raw =</span> <span class="fu">sum</span>(z<span class="sc">$</span>raw <span class="sc">&lt;=</span> .<span class="dv">05</span>), <span class="at">BH =</span> <span class="fu">sum</span>(z<span class="sc">$</span>bh <span class="sc">&lt;=</span> .<span class="dv">05</span>))</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">queen =</span> a, <span class="at">four =</span> b), totals)</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">queen =</span> a<span class="sc">$</span>flag, <span class="at">four =</span> b<span class="sc">$</span>flag)</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(a<span class="sc">$</span>flag <span class="sc">!=</span> b<span class="sc">$</span>flag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Compare raw and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html">Benjamini–Hochberg adjusted</a> counts at 0.05. Treat 199 local tests in the primary graph as one family. Repeat separately for sensitivity, not as a second chance to claim a finding. Shared neighbors create dependence. Use this as an exploratory screen, not a guarantee under arbitrary dependence. Report your versions and one-core setting. Differences near the threshold are worth investigating, not reasons to try seeds until a tract qualifies.</p>
-</section>
-<section id="make-a-comparison-someone-else-can-read" class="level3">
-<h3 data-anchor-id="make-a-comparison-someone-else-can-read">Make a comparison someone else can read</h3>
-<p>Choose at least one changing and one stable tract yourself. Replace or extend the example list. Keep one palette and extent. Add a caption naming <strong>all observed categories</strong>, the meaning of a cross, the scene date, unit and sources. Close the layer in QGIS before rendering.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(a<span class="sc">$</span>GEOID, id), <span class="fu">identical</span>(b<span class="sc">$</span>GEOID, id))</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>q_flag <span class="ot">&lt;-</span> a<span class="sc">$</span>flag</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>k_flag <span class="ot">&lt;-</span> b<span class="sc">$</span>flag</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>q_bh <span class="ot">&lt;-</span> a<span class="sc">$</span>bh</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>k_bh <span class="ot">&lt;-</span> b<span class="sc">$</span>bh</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>changed <span class="ot">&lt;-</span> a<span class="sc">$</span>flag <span class="sc">!=</span> b<span class="sc">$</span>flag</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>thin <span class="ot">&lt;-</span> city<span class="sc">$</span>coverage <span class="sc">&lt;</span> .<span class="dv">5</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>detail <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">tract =</span> city<span class="sc">$</span>tract, <span class="at">area_c =</span> x, <span class="at">coverage =</span> city<span class="sc">$</span>coverage,</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                     a, <span class="at">k_lag =</span> b<span class="sc">$</span>lag_c, <span class="at">k_raw =</span> b<span class="sc">$</span>raw, <span class="at">k_bh =</span> b<span class="sc">$</span>bh, <span class="at">k_flag =</span> b<span class="sc">$</span>flag)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(detail[detail<span class="sc">$</span>tract <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"1304"</span>, <span class="st">"1306"</span>, <span class="st">"1509"</span>, <span class="st">"1003"</span>, <span class="st">"102"</span>), ], <span class="at">digits =</span> <span class="dv">4</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>palette9 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">HH =</span> <span class="st">"#b44717"</span>, <span class="at">LL =</span> <span class="st">"#195d89"</span>, <span class="at">HL =</span> <span class="st">"#a44e9b"</span>, <span class="at">LH =</span> <span class="st">"#47896a"</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">NS =</span> <span class="st">"#e3e6e6"</span>, <span class="at">Tie =</span> <span class="st">"#c6b978"</span>)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>compare_maps <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  old <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(.<span class="dv">2</span>,.<span class="dv">2</span>,<span class="dv">2</span>,.<span class="dv">2</span>))</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">on.exit</span>(<span class="fu">par</span>(old))</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (rule <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"q_flag"</span>,<span class="st">"k_flag"</span>)) {</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    flag <span class="ot">&lt;-</span> city[[rule]]</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="fu">st_geometry</span>(city), <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">lwd =</span> .<span class="dv">45</span>, <span class="at">col =</span> palette9[flag],</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (rule <span class="sc">==</span> <span class="st">"q_flag"</span>) <span class="st">"Queen"</span> <span class="cf">else</span> <span class="st">"Four nearest, reciprocated"</span>)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">points</span>(xy[city<span class="sc">$</span>thin, , <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="at">pch =</span> <span class="dv">4</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">compare_maps</span>()</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="fu">png</span>(<span class="st">"output/screens.png"</span>, <span class="at">width =</span> <span class="dv">2400</span>, <span class="at">height =</span> <span class="dv">1350</span>, <span class="at">res =</span> <span class="dv">235</span>)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="fu">compare_maps</span>()</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(detail, <span class="st">"output/local.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(city, <span class="st">"output/patterns.gpkg"</span>, <span class="at">layer =</span> <span class="st">"patterns"</span>,</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>         <span class="at">delete_layer =</span> <span class="cn">TRUE</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Under this palette orange is HH, blue LL, purple HL, green LH, tan a tie and gray <strong>no detection</strong> (NS). Crosses mark less than half coverage. A missing temperature would require a separate symbol and reconsideration of the graph. Gray is neither missing nor a claim of safety.</p>
-</section>
-<section id="optional-from-a-map-to-a-process" class="level3">
-<h3 data-anchor-id="optional-from-a-map-to-a-process">Optional: from a map to a process</h3>
-<p>Suppose an organizing coalition has a contact in tract 1304. In each round, every reached tract can relay a notice to each neighbor once. Before running the code, predict which graph will reach more tracts by round two. Use the graph objects from this notebook.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>reach <span class="ot">&lt;-</span> <span class="cf">function</span>(nb, start, <span class="at">rounds =</span> <span class="dv">3</span>L) {</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  reached <span class="ot">&lt;-</span> start</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  counts <span class="ot">&lt;-</span> <span class="fu">length</span>(reached)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (step <span class="cf">in</span> <span class="fu">seq_len</span>(rounds)) {</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    reached <span class="ot">&lt;-</span> <span class="fu">union</span>(reached, <span class="fu">unlist</span>(nb[reached], <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    counts <span class="ot">&lt;-</span> <span class="fu">c</span>(counts, <span class="fu">length</span>(reached))</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setNames</span>(counts, <span class="fu">paste0</span>(<span class="st">"round_"</span>, <span class="dv">0</span><span class="sc">:</span>rounds))</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(graphs, reach, <span class="at">start =</span> i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The starting group and relay rule stay fixed. Only the graph changes. This is a model of a hypothetical process, not an observation of organizing. What happens if a shared workplace matters more than a shared edge, or if nobody has paid time to relay the notice? There is no additional submission.</p>
-</section>
-</section>
-<section id="critique-what-would-you-investigate" class="level2">
-<h2 data-anchor-id="critique-what-would-you-investigate">Critique: what would you investigate?</h2>
-<p>Write 100–150 words to the coalition. Trace one change through the tract mean, lag and adjusted value. Contrast it with one stable result. Name a process that could produce the pattern, a plausible rival and a way to distinguish them without publishing household locations. Who controls shade investment, the pace of work or the timing of a rest break? What evidence would workers or caregivers want collected before the map travels?</p>
-<p>For the <a href="../../project/index.html#method">April 7 method studio</a>, bring one figure from your own project, a rival method and one result of changing an assumption. You do not have to put Moran’s I on your poster.</p>
-<p><strong>Reading response:</strong> use O’Sullivan chapter 6 to defend or revise one relationship in your analysis. GES 687: bring <a href="https://doi.org/10.1080/00330120902931952">Wyly</a> into conversation with Carter. Which part of this comparison can support a political argument, and what else would you need?</p>
+<section id="what-remains-after-a-model" class="level2">
+<h2 data-anchor-id="what-remains-after-a-model">What remains after a model?</h2>
+<p>A claim about clustering of temperatures is not a claim about clustering of regression errors. Fit ordinary least squares (OLS) for <code>area_c ~ ndvi + impervious</code>. Inspect predictor correlation, units and residuals against fitted values. Use the same rows for every comparison. Explain why the two predictors could reflect a common history of land investment.</p>
+<ul>
+<li><strong>Diagnose:</strong> run <a href="https://r-spatial.github.io/spdep/reference/lm.morantest.html">regression-specific residual Moran’s I</a> and <a href="https://r-spatial.github.io/spdep/reference/lm.RStests.html">adjusted Rao score tests</a> for error and lag dependence under each graph. State each null and compare the evidence. Do not run an ordinary random-label test on fitted residuals.</li>
+<li><strong>Compare:</strong> fit a <a href="https://cran.rstudio.com/web/packages/spatialreg/refman/spatialreg.html">spatial error model</a> under both graphs as a specified rival, not an automatic winner. Report lambda, both slopes, AIC on the same sample and a descriptive Moran’s I on the fitted innovations. Separate a better fit from a causal claim. What evidence could distinguish uneven public investment from a sensor or boundary effect?</li>
+</ul>
+<p>Write <code>output/diagnostics.csv</code> with one row per graph, <code>output/local.csv</code> with both screens and <code>output/patterns.gpkg</code> (layer <code>patterns</code>, EPSG:26985). Retain <code>GEOID</code> and <code>tract</code> as text, numeric <code>area_c</code> and <code>coverage</code>, and both labels <code>q_flag</code> and <code>k_flag</code>. Verify the exported layer. Keep model results separate from the local labels.</p>
 </section>
 <section id="submit-and-keep" class="level2">
 <h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
-<p>Submit the edited Patterns project, self-contained HTML, diagnostic table, two-panel map and caption, coalition note, reading response, <code>output/local.csv</code> and <code>output/patterns.gpkg</code>. Keep that project for <a href="../../labs/lab10/index.html">Lab 10</a>.</p>
+<p>Submit one project folder through Blackboard. Include source, inputs or documented recovery files, rendered HTML, the outputs named here, credits and a separate <a href="../../readings/index.html#lab9">reading response</a>. Name a passage, explain which decision it challenges and show your revision. Restart R and render before submitting.</p>
 <ul>
-<li><strong>Workflow (1):</strong> reproducible keyed join, two defensible graphs and readable exports.</li>
-<li><strong>Check (1):</strong> graph diagnostics, null, simulation settings, raw versus adjusted evidence and changed labels.</li>
-<li><strong>Interpretation (1):</strong> a bounded conclusion, alternative explanation and independent poster test. Reading credit is separate.</li>
+<li><strong>Workflow (1):</strong> two reusable graph comparisons, aligned models, paired maps and checked exports.</li>
+<li><strong>Check (1):</strong> global versus residual tests, local multiplicity, both adjusted diagnostics and a same-sample model comparison.</li>
+<li><strong>Interpretation (1):</strong> explain a coefficient or label that changes, identify a rival mechanism and propose a non-invasive field check.</li>
 </ul>
+<p>Bring a rival explanation for your own project to <a href="../../project/studio.html#test">method studio</a>. Keep Patterns for <a href="../../labs/lab10/index.html">Lab 10</a>.</p>
 
 
 </section>

@@ -9,6 +9,8 @@ Use each required lab to make a decision about your own project. Check [due date
 
 Each lab earns **3 points**: one for a reproducible workflow, one for a check that could reveal an error and one for interpreting the result in relation to your poster. The reading response earns a separate point. Each guide specifies what counts as evidence. Keep your editable project after submitting it on Blackboard.
 
+Through Lab 5, examples and partial functions help you learn to test a workflow. **Beginning in Lab 6**, the briefs specify a research decision, required evidence and checks. You decide how to write and organize the analysis. Recovery files and software help remain available. The independent poster, not a collection of Baltimore exercises, is your cumulative research assignment.
+
 ## Lab 1 · Who appears in a skyline? {#lab1}
 
 [Open Lab 1](lab01/index.qmd) · [RStudio starter](../downloads/Portfolio.zip)
@@ -25,25 +27,25 @@ Where should a tenant union start? Compare two Baltimore City tracts by renter-o
 
 [Open Lab 3](lab03/index.qmd) · [Housing project for Labs 3–5](../downloads/Housing.zip)
 
-Start with two estimates one unit apart. Plot their margins, test the difference and write a short data biography. Use Blackboard instead of attending a regular meeting this week.
+Write a function for six uncertainty comparisons. Test whether a lower-bound ranking changes a 20-visit outreach plan. This is a self-paced week with a Blackboard discussion.
 
 ## Lab 4 · What does a projection decide? {#lab4}
 
 [Open Lab 4](lab04/index.qmd) · [Same Housing project](../downloads/Housing.zip)
 
-Diagnose a map with the right number of polygons and a missing relationship. Measure the same tracts in two projections and locate the three building samples. Submit the [proposal](../project/index.qmd#assessment) separately.
+Audit the join, compare projections and intersect three squares with tracts at two scales. What can a point match hide? Submit the [proposal](../project/index.qmd#assessment) separately.
 
 ## Lab 5 · Which classification changes the story? {#lab5}
 
 [Open Lab 5](lab05/index.qmd) · [Same Housing project](../downloads/Housing.zip)
 
-Compare three rules for assigning the darkest fill. Test ties and missing values, follow one tract through three maps and defend your choice to an organizing team.
+Trace changes across three legends, build a transition table and test five thresholds against a fixed outreach budget.
 
 ## Lab 6 · The vertical city {#lab6}
 
 [Open Lab 6](vertical-city/index.qmd) · [Building data and starter](../downloads/VerticalCity.zip)
 
-Return to the three samples. Audit the provenance of their heights, join the spatial features in R and use QGIS to compare a plan with an oblique view. Decide what your own poster needs.
+Design a workflow to separate incomplete heights from boundary effects. Compare two floor assumptions and defend or reject a QGIS skyline.
 
 [Lab 6 option: acquire the Overture buildings yourself](vertical-city/acquire.qmd). The archived route carries the same credit.
 
@@ -57,22 +59,22 @@ Opens {{< var networkopen >}}. Compare walking routes and straight lines, change
 
 [Open Lab 7](lab07/index.qmd) · [Heat project for both weeks](../downloads/Heat.zip)
 
-Diagnose an impossible temperature. Search for a Landsat scene, mask suspect pixels, calculate land surface temperature and NDVI, then test what disappears at a coarser resolution. Save your GeoTIFF for Lab 8.
+Process three Landsat dates with one function. Compare NDVI, resolution and observed land before mapping temperature anomalies on the same cells.
 
 ## Lab 8 · Who bears the heat? {#lab8}
 
 [Open Lab 8](lab08/index.qmd) · [Same Heat project](../downloads/Heat.zip)
 
-Align impervious cover to your grid. Compare block groups with tracts, then change the weights from valid area to estimated residents. Identify whose conditions remain invisible in a residential average.
+Compare weighting by area and estimated residents. Use fractional intersections to distinguish persistent relative warmth from a change in temperature.
 
 ## Lab 9 · Is a cluster an explanation? {#lab9}
 
 [Open Lab 9](lab09/index.qmd) · [Patterns project for both weeks](../downloads/Patterns.zip)
 
-Start with tract 1304. Change the neighbor rule, test global association and compare two local screens. Ask what a satellite cannot tell a cooling coalition. Bring a diagnostic to [method studio](../project/studio.qmd#test).
+Change the graph, diagnose residual dependence and compare spatial error models. Take a rival explanation to [method studio](../project/studio.qmd#test).
 
 ## Lab 10 · What should the reader see first? {#lab10}
 
 [Open Lab 10](lab10/index.qmd) · [Same Patterns project](../downloads/Patterns.zip)
 
-Find the first misreading of a map, revise the key and labels in QGIS and test the exported layout. Use the same workflow on your own poster. Continue to [critique, revision and showcase](../project/studio.qmd).
+Pair a QGIS map with a diagnostic graphic. Test the export and reader interpretation, then apply the workflow to your separate [full poster draft](../project/studio.qmd#draft).

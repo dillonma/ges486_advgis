@@ -41,32 +41,18 @@ stopifnot(st_crs(map)$epsg == 26985, all(st_is_valid(map)))
 print(table(below_half = map$coverage < .5))
 ```
 
-## Design and export
+## What could someone misread?
 
-Record the layer, counts, field, labels, layout dimensions and PNG pixel dimensions. Describe the same detail in each image.
+Design a test. Keep both exports. Write your own figure and preflight checks for the selected data route. Record the effective resolution at the intended width and reopen a moved copy.
 
 ```{r}
-#| echo: false
-#| out-width: 48%
-#| fig-show: hold
-files <- c("output/before.png", "output/after.png")
-if (all(file.exists(files))) {
-  knitr::include_graphics(files)
-} else {
-  cat("Use QGIS to export before.png and after.png to output/. Then render again.")
-}
+# Your companion graphic, denominator check and image audit.
 ```
 
-## Reader test
+## Evidence of revision
 
-Record a reader’s paraphrase without naming them. What did they first mistake? Explain and verify a revision. Identify any solo test honestly.
+Embed both exports and the diagnostic figure. Compare the readings before and after your change. Distinguish another person's comments from your own inspection. Explain how your independent draft changes as a result.
 
-## Transfer to my independent poster
+## Reading response and credits
 
-Name the figure, intended audience, independent result, final size and source path. Where does the limitation sit on the page?
-
-## Reading response
-
-Which argument about what GIS can represent changed one graphic choice? Cite the passage and make the change.
-
-[QGIS layout output](https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/create_output.html) · [Pavlovskaya](https://doi.org/10.1068/a37326) · [Data](https://github.com/dillonma/ges486_advgis/tree/main/labs/lab09/starter)
+Name the passage, revision, data and license. See the [Lab 10 brief](https://dillonma.github.io/ges486_advgis/labs/lab10/).

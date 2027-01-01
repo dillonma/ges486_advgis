@@ -16,9 +16,10 @@ A concentration of vacant building notices can tell us something about the city�
 By the showcase you will be able to:
 
 - Build a portable RStudio project that renders a Quarto analysis from documented inputs.
-- Acquire and screen a satellite image, align grids and test how resolution, boundaries and weighting affect a claim about heat.
+- Acquire and screen a three-date satellite series, align grids and test how resolution, boundaries and weighting affect a claim about heat.
 - Choose and defend a projection, geographic unit, denominator and spatial relationship. Test a conclusion against a different choice.
-- Interpret estimates, uncertainty and spatial dependence without treating a pattern as a causal explanation.
+- Write reusable functions, intersect projected geometries and check how survey uncertainty changes a decision.
+- Test spatial dependence in measurements and regression residuals. Compare neighborhood definitions and spatial error models without treating association as causation.
 - Finish a print-quality map in QGIS, compare it with an alternative representation and explain what each obscures.
 - Present an individual research poster that makes a geographic argument, names the labor behind its data and addresses foreseeable harms.
 
@@ -34,11 +35,13 @@ Start with [R](https://cran.r-project.org/), [RStudio Desktop](https://posit.co/
 
 Use [Blackboard](https://my3.my.umbc.edu/go/blackboard) for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.
 
+Labs 1–5 include worked examples and partial code. **Starting in Lab 6**, you are responsible for designing the analysis, writing functions, choosing checks and defending your choices. We will still demonstrate a technique and support recovery. In the vertical city exercise, compare whole and clipped footprints and two floor-height assumptions before deciding what to show in QGIS.
+
 [Labs 3–5](../labs/lab03/index.qmd) share one Housing project. Keep the unrounded Lab 2 export. During the week of February 8, complete Lab 3 independently and post your revised claim and one question to Blackboard. Install sf before Lab 4. Your own poster proposal is a separate assignment due with Lab 4. Install QGIS before Lab 6. Each shared project includes recovery data so that one unfinished week need not block the next.
 
-Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R and use the same archived copy if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.
+Labs 7 and 8 share one RStudio project. We will acquire three Landsat scenes in R, compare the same land across dates and use the verified archive if the service is unavailable. Keep the project intact between weeks. The exercise connects surface temperatures to questions about housing, work and care without treating a satellite image as a measure of anyone’s personal exposure.
 
-[Lab 9](../labs/lab09/index.qmd) and [Lab 10](../labs/lab10/index.qmd) share Patterns. Install sf and spdep before April 5. Compare two definitions of proximity, then take the results to QGIS. Transfer the workflow to your independent full draft. The [closing studios](../project/studio.qmd) cover critique, revision, reproducibility and the showcase.
+[Lab 9](../labs/lab09/index.qmd) and [Lab 10](../labs/lab10/index.qmd) share Patterns. Install sf, spdep and spatialreg before April 5. Compare two graphs, diagnose regression residuals, then pair a QGIS map with a diagnostic graphic and test the export. Transfer the workflow to your independent full draft. The [closing studios](../project/studio.qmd) cover critique, revision, reproducibility and the showcase.
 
 ## Readings
 
@@ -63,8 +66,9 @@ The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-cal
 
 Each required lab includes one reading response worth 1 course point. Cite a specific argument, connect it to a technical choice and explain a revision or a reason to retain your approach. For studio participation, bring work in progress, test a peer’s suggestion and describe the result. You can use an agreed written alternative. The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.
 
-**GES 486 letter-grade thresholds:** A 90%, B 80%, C 70%, D 60%, F below 60%.  
-**GES 687 thresholds (draft):** A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation.
+**GES 486 letter-grade thresholds:** A 90%, B 80%, C 70%, D 60% to below 70%, F below 60%.
+
+**GES 687 letter-grade thresholds:** A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 60% to below 70%, F below 60%.
 
 ## Expectations and support
 

@@ -79,6 +79,19 @@ probe <- c(0, 20, 45, 55, 100, NA)
 # Reopen the layer. Audit its keys and the missing category.
 ```
 
+## Count transitions and test the organizing rule
+
+```{r}
+#| label: sensitivity
+# Factor both class vectors with levels 1:5. Preserve zero frequencies.
+# Change only the fifth boundary in parity. Return one row per cutoff.
+# edges <- seq(65,85,by=5)
+# Compare with 75 using IDs, not row numbers. Reconcile entries and exits.
+# Save output/transitions.csv and output/thresholds.csv and graph the decision.
+```
+
+Choose a changed tract and relate it to a 20-visit budget.
+
 ## Defend an invitation rule, not a neighborhood label
 
 Write about 100 words for an audience. Use a changed tract and a stable one, name the consequence of a cutoff and justify what belongs on your poster. Add the reading response and credits. What would be different if the classes described race rather than tenure?

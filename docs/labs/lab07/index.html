@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -174,9 +139,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#encounter-find-the-coldest-cell" id="toc-encounter-find-the-coldest-cell" class="nav-link active" data-scroll-target="#encounter-find-the-coldest-cell">Encounter: find the coldest cell</a></li>
-  <li><a href="#demonstrate-acquire-and-inspect-the-scene" id="toc-demonstrate-acquire-and-inspect-the-scene" class="nav-link" data-scroll-target="#demonstrate-acquire-and-inspect-the-scene">Demonstrate: acquire and inspect the scene</a></li>
-  <li><a href="#critique-revise-the-request" id="toc-critique-revise-the-request" class="nav-link" data-scroll-target="#critique-revise-the-request">Critique: revise the request</a></li>
+  <li><a href="#establish-a-comparable-record" id="toc-establish-a-comparable-record" class="nav-link active" data-scroll-target="#establish-a-comparable-record">Establish a comparable record</a></li>
+  <li><a href="#write-one-processor-not-three" id="toc-write-one-processor-not-three" class="nav-link" data-scroll-target="#write-one-processor-not-three">Write one processor, not three</a></li>
   <li><a href="#submit-and-keep" id="toc-submit-and-keep" class="nav-link" data-scroll-target="#submit-and-keep">Submit and keep</a></li>
   </ul>
 </nav>
@@ -206,71 +170,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Due Friday, March 26 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
 <p><a href="../../downloads/Heat.zip" class="primary-action">Download Heat.zip</a> <a href="../../readings/index.html#lab7" class="next-action">Reading for Lab 7</a></p>
-<p>A worker center wants to know where to start documenting dangerous summer conditions. You have one daytime satellite image. Before you recommend a place to visit, find out why part of Baltimore looks colder than Antarctica.</p>
-<section id="encounter-find-the-coldest-cell" class="level2">
-<h2 data-anchor-id="encounter-find-the-coldest-cell">Encounter: find the coldest cell</h2>
-<p>In <a href="../../labs/vertical-city/index.html">Lab 6</a> a flat footprint did not mean a building was absent. Today the missing observation may be stored as a number. What would a map of the raw minimum tell the worker center?</p>
-<p>Extract <strong>Heat</strong> once for both weeks. Open <code>Heat.Rproj</code> and <code>lab07.qmd</code> in RStudio Desktop, Source mode. Run <code>install.packages(c("terra", "jsonlite", "dplyr"))</code> in the Console if needed. You also need knitr and rmarkdown from Lab 1. Run the setup chunk. Write down your minimum and two possible explanations. Which could you check without a thermometer?</p>
+<p>A worker center can visit only a few sites. Will the same places look unusually hot on three different mornings? Open <code>Heat.Rproj</code> and <code>lab07.qmd</code> in RStudio. Diagnose the implausible minimum before you commit to a mask. What evidence distinguishes a missing retrieval from a cool surface?</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/heat-first.png" class="img-fluid figure-img" alt="Lab 7 in Source mode. The Console reports a 690 by 560 grid with four bands and a minimum of minus 124.15 degrees Celsius."></p>
 <figcaption>The Heat project in RStudio. Read the minimum in the Console before you look at the map.</figcaption>
 </figure>
 </div>
+<section id="establish-a-comparable-record" class="level2">
+<h2 data-anchor-id="establish-a-comparable-record">Establish a comparable record</h2>
+<p>Use the <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2">Landsat Collection 2 Level 2 catalog</a> for Baltimore on July 16, August 1 and August 25, 2024. The project includes all three raw extracts. In the RStudio Console, run <code>source("R/get-series.R")</code> and <code>paths &lt;- get_series()</code> to search, acquire and verify the pinned items. Print <code>paths</code> to see which files were used. The helper falls back to the whole archive if any item fails or differs. Use <code>get_series(FALSE)</code> inside the notebook for an offline render. The archive earns equal credit.</p>
+<p>Read the three manifests in <code>data/</code>. Report acquisition times, sensors, local quality and file provenance. Test CRS, grid origin, extent, resolution and alignment before stacking. Why can the cloud ranking for an entire scene mislead a Baltimore analyst?</p>
 </section>
-<section id="demonstrate-acquire-and-inspect-the-scene" class="level2">
-<h2 data-anchor-id="demonstrate-acquire-and-inspect-the-scene">Demonstrate: acquire and inspect the scene</h2>
-<p>In the <strong>Console</strong>, run the command once, not on every render:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/get-scene.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The script searches the <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2">Planetary Computer catalog</a> for summer 2024 Landsat 8 and 9 scenes, checks coverage and required bands, and ranks eligible scenes by cloud cover. It downloads four bands of the <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1">July 16 Landsat 9 item</a> over Baltimore into a new folder under <code>output/acquired/</code>. It checks the metadata, grid and values. It never overwrites <code>data/</code>.</p>
-<p><strong>Which file did you use?</strong> Print <code>scene_file</code>. A path beginning with <code>output/acquired/</code> means the download passed its checks. A path of <code>data/scene.tif</code> means you are using the archive. Record the path and any message. No account or key is required. Compare <code>all.equal(values(scene), values(open_scene()))</code>. A match alone cannot prove the download succeeded: you may be comparing the archive with itself.</p>
-<p><strong>No connection or a changed scene?</strong> Continue with the supplied scene and candidate list, for the same credit. If a request stalls, press Escape and run <code>scene &lt;- open_scene()</code>. Keep acquisition out of the notebook. Render from the archive so everyone analyzes the same pixels.</p>
-<p>Read <code>data/README.md</code> and inspect <code>scene.json</code>. Record acquisition time, scene ID, sensor, full-scene cloud percentage and the next candidate. Why might the ranking differ if you measured clouds only over the city?</p>
-<section id="crop-mask-and-screen" class="level3">
-<h3 data-anchor-id="crop-mask-and-screen">Crop, mask and screen</h3>
-<p><strong>Read a single cell first.</strong> A band is a grid of one kind of value. Use <code>names(scene)</code> to identify the bands and <code>scene[1, 1]</code> to inspect the top-left cell across them. A digital number is a stored code, not yet a temperature. The QA band holds several yes/no flags in the same integer. Test the supplied helper on <code>x$qa_pixel</code> after masking, not on the thermal band.</p>
-<p>Print <code>dim(scene)</code>, <code>names(scene)</code>, <code>ext(scene)</code>, <code>origin(scene)</code>, <code>res(scene)</code> and <code>crs(scene, describe = TRUE)</code>. Compare the city and grid before combining them.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">same.crs</span>(scene, city))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">crop</span>(scene, city, <span class="at">snap =</span> <span class="st">"out"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">mask</span>(raw, city, <span class="at">touches =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>bad <span class="ot">&lt;-</span> <span class="fu">flag</span>(x<span class="sc">$</span>qa_pixel, <span class="dv">0</span><span class="sc">:</span><span class="dv">5</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>water <span class="ot">&lt;-</span> <span class="fu">flag</span>(x<span class="sc">$</span>qa_pixel, <span class="dv">7</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">global</span>(<span class="fu">c</span>(bad, water, x<span class="sc">$</span>thermal_dn <span class="sc">==</span> <span class="dv">0</span>), <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>What is still inside the rectangle after cropping? The mask uses cell centers. Bits 0–5 flag fill, dilated cloud, cirrus, cloud, cloud shadow or snow. Water is a separate analytical exclusion for a land comparison. Flags can overlap. Do not add their counts to estimate total loss. See the <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS quality guide</a>.</p>
-<p>Use <code>ifel(condition, value, NA)</code> to keep clear land with a thermal digital number from 293 to 65535. Apply the <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">USGS conversion</a> once: <code>thermal_dn * 0.00341802 + 149 - 273.15</code>. Call the layer <code>temp</code>. Compare its minimum, maximum, mean and valid count with the unscreened calculation inside the same boundary. Show what happens to a fill value of zero.</p>
-</section>
-<section id="compare-temperature-and-greenness" class="level3">
-<h3 data-anchor-id="compare-temperature-and-greenness">Compare temperature and greenness</h3>
-<p>Before combining bands, print the screened minimum and maximum. Inspect one reason for exclusion. If the extreme cold value remains, check for thermal fill before reconsidering Baltimore’s weather. Keep the valid temperature mask separate from the more restrictive set of cells valid for both temperature and greenness.</p>
-<ol type="1">
-<li>Convert red and near infrared <strong>separately</strong> with <code>DN * 0.0000275 - 0.2</code>. Retain reflectance between 0 and 1 on clear land. Require a positive sum.</li>
-<li>Compute <a href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index">NDVI</a> as <code>(nir - red) / (nir + red)</code>. Check that finite values fall in [−1, 1]. Explain why using unscaled integers changes the result.</li>
-<li>Count common cells with <code>global(!is.na(temp) &amp; !is.na(ndvi), "sum")</code>. Map both layers with the same extent, separate keys and an exclusion note. Compare the mean temperature for NDVI below 0.2 and at least 0.6. These are teaching cutoffs, not definitions of shade.</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bins <span class="ot">&lt;-</span> <span class="fu">ifel</span>(ndvi <span class="sc">&lt;</span> <span class="fl">0.2</span>, <span class="dv">1</span>, <span class="fu">ifel</span>(ndvi <span class="sc">&gt;=</span> <span class="fl">0.6</span>, <span class="dv">3</span>, <span class="dv">2</span>))</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">zonal</span>(temp, bins, <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">zonal</span>(<span class="fu">ifel</span>(<span class="sc">!</span><span class="fu">is.na</span>(temp), <span class="dv">1</span>, <span class="cn">NA</span>), bins, <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>coarse <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(temp, <span class="at">fact =</span> <span class="dv">3</span>, <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Compare the original maximum with the maximum of the block means. Record both cell sizes and explain how missing values enter a block. The <a href="https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites">thermal instrument</a> samples at 100 m before resampling to a 30 m grid. Can you assign a separate reading to each rowhouse?</p>
-</section>
-<section id="wednesday-studio-prepare-the-handoff" class="level3">
-<h3 data-anchor-id="wednesday-studio-prepare-the-handoff">Wednesday studio: prepare the handoff</h3>
-<p>Finish the export chunk. Write <code>output/surface.tif</code> with two bands named <code>temp_c</code> and <code>ndvi</code>, in that order. Reopen it and compare geometry, names and valid counts. In QGIS add the GeoTIFF twice. Under <strong>Layer Properties → Symbology</strong>, choose <strong>Singleband pseudocolor</strong> and select a different band on each copy. Record the legend endpoints and the treatment of NoData. Close both layers before rerendering.</p>
-</section>
-</section>
-<section id="critique-revise-the-request" class="level2">
-<h2 data-anchor-id="critique-revise-the-request">Critique: revise the request</h2>
-<p>Write a 100–150 word recommendation to the worker center. Give one comparison with units, date and time. Explain why surface temperature does not measure indoor air, the length of a shift or access to paid breaks. Propose a safe follow-up that workers would help design. For your own poster, replace one claim about people with a more precise statement about what your source observes.</p>
-<p><strong>Reading response:</strong> use <a href="https://r.geocompx.org/raster-vector">Geocomputation with R §6.2</a> or <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged">USGS on gaps in temperature retrievals</a> to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause.</p>
+<section id="write-one-processor-not-three" class="level2">
+<h2 data-anchor-id="write-one-processor-not-three">Write one processor, not three</h2>
+<p>Build and iterate your own function. Keep city cell centers on the outward-snapped crop. For this shared comparison, exclude <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">QA_PIXEL bits</a> 0–5 and 7. Use the provided bit reader, reject invalid thermal codes (retain 293–65535) and apply the <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">USGS scales and offsets</a> before Celsius conversion and <a href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index">NDVI</a>. Restrict both reflectances to 0–1 and protect the denominator. Document where values drop out. Compare July’s peak with a 90 m block mean maximum. What is lost when a loading yard shares a cell with a roof?</p>
+<ul>
+<li><strong>Single date:</strong> keep the July temperature and NDVI on their own valid masks. Write <code>output/surface.tif</code> with two 30 m bands, <code>temp_c</code> then <code>ndvi</code>. Compare the maps and at least two NDVI ranges.</li>
+<li><strong>Matched dates:</strong> for each date, identify cells valid for both measures. Compare available land with the intersection across all dates. Write <code>output/dates.csv</code> with cell counts, both temperature means, their difference and matched NDVI by date. Write matched temperatures to <code>output/series.tif</code> in the order <code>jul16</code>, <code>aug01</code>, <code>aug25</code>. Reopen both files and test geometry, masks, names and precision.</li>
+<li><strong>Interpretation:</strong> map deviations from each date’s matched city mean on one diverging scale centered at zero. Check that each anomaly surface averages to approximately zero. Which change comes from holding geography fixed? Which remains unexplained?</li>
+</ul>
 </section>
 <section id="submit-and-keep" class="level2">
 <h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
-<p>Submit the Heat folder with project, scripts, data, edited notebook, rendered HTML, paired maps, recommendation and GeoTIFF. Omit the duplicate <code>output/acquired/</code> downloads. Keep your working copy for <a href="../../labs/lab08/index.html">Lab 8</a>.</p>
+<p>Submit one project folder through Blackboard. Include source, inputs or documented recovery files, rendered HTML, the outputs named here, credits and a separate <a href="../../readings/index.html#lab7">reading response</a>. Name a passage, explain which decision it challenges and show your revision. Restart R and render before submitting.</p>
 <ul>
-<li><strong>Workflow (1):</strong> a fresh render from the documented scene and a readable two-band GeoTIFF.</li>
-<li><strong>Check (1):</strong> before and after values, common cells, NDVI comparison and the scale test.</li>
-<li><strong>Interpretation (1):</strong> a defensible recommendation and a concrete change to your poster. The reading response is graded separately.</li>
+<li><strong>Workflow (1):</strong> one tested processor, two reopened rasters, date table and comparable maps.</li>
+<li><strong>Check (1):</strong> explain the raw minimum, quantify losses by mask and scale, and verify common cells, not just equal counts.</li>
+<li><strong>Interpretation (1):</strong> rewrite the recommendation for workers. Distinguish a relative anomaly from absolute heat, a trend and a person’s exposure.</li>
 </ul>
+<p>Keep both rasters in <strong>Heat</strong> for <a href="../../labs/lab08/index.html">Lab 8</a>. Name one time or place your poster misses. You may omit the duplicate live downloads from your submission.</p>
 
 
 </section>

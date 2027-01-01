@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -174,9 +139,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#encounter-cover-the-caption" id="toc-encounter-cover-the-caption" class="nav-link active" data-scroll-target="#encounter-cover-the-caption">Encounter: cover the caption</a></li>
-  <li><a href="#demonstrate-from-an-analytical-layer-to-a-composition" id="toc-demonstrate-from-an-analytical-layer-to-a-composition" class="nav-link" data-scroll-target="#demonstrate-from-an-analytical-layer-to-a-composition">Demonstrate: from an analytical layer to a composition</a></li>
-  <li><a href="#critique-whose-argument-survives-the-export" id="toc-critique-whose-argument-survives-the-export" class="nav-link" data-scroll-target="#critique-whose-argument-survives-the-export">Critique: whose argument survives the export?</a></li>
+  <li><a href="#which-symbols-will-a-reader-confuse" id="toc-which-symbols-will-a-reader-confuse" class="nav-link active" data-scroll-target="#which-symbols-will-a-reader-confuse">Which symbols will a reader confuse?</a></li>
+  <li><a href="#make-a-change-you-can-test" id="toc-make-a-change-you-can-test" class="nav-link" data-scroll-target="#make-a-change-you-can-test">Make a change you can test</a></li>
+  <li><a href="#prove-it-will-print" id="toc-prove-it-will-print" class="nav-link" data-scroll-target="#prove-it-will-print">Prove it will print</a></li>
   <li><a href="#submit-and-keep" id="toc-submit-and-keep" class="nav-link" data-scroll-target="#submit-and-keep">Submit and keep</a></li>
   </ul>
 </nav>
@@ -207,34 +172,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Due Friday, April 16 at 11:59 p.m. Eastern</strong> · 3 lab points · The <a href="../../project/index.html#assessment">full poster draft</a> is a separate 10-point milestone on the same day.</p>
 <p><a href="../../downloads/Patterns.zip" class="primary-action">Same Patterns project</a> <a href="../../readings/index.html#lab10" class="next-action">Reading for Lab 10</a></p>
 <p>A reader points to a gray tract: “So the people who live here are safe?” If an accurate calculation invites that interpretation, the map still needs work. Your job is to find the first misreading, revise the figure and check whether the change helped.</p>
-<p><strong>Plan two work sessions.</strong> Use the first for the shared Patterns comparison. Before the second, bring your own map layer, the draft from March and the result of your method check. In the second session, repeat the export and reader test on your own question. Reuse the workflow, not the Baltimore conclusion. The two submissions are listed at the end.</p>
-<section id="encounter-cover-the-caption" class="level2">
-<h2 data-anchor-id="encounter-cover-the-caption">Encounter: cover the caption</h2>
-<p>Open your <a href="../../labs/lab09/index.html">Lab 9</a> map. Hide the caption and show the figure to a partner for 30 seconds. Ask what the colors compare, what the pale areas mean and where the estimate may rest on very little observed ground. Record their first answer without a name. Do not explain the image first.</p>
-<p>Continue in <strong>Patterns</strong>. Open <code>lab10.qmd</code> in RStudio Desktop and run preflight. It checks the saved GeoPackage and prints the two-way table. Write down the count for every class of <code>q_flag</code> and the number below half coverage. If your notebook reports recovery mode, follow the alternative here.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>If you missed Lab 9
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>With no Lab 9 layer, preflight writes <code>output/coverage.gpkg</code>. Map <strong>observed</strong> instead: distinguish below half from at least half coverage. Explain why water in the footprint can change the fraction. Use <code>"coverage" &lt; 0.5</code> to select labels, not a second symbol repeating the fill. Do not invent clusters. The same design, reader test and poster criteria apply. If a bad layer exists, fix its keys or start with a clean extract rather than quietly changing questions.</p>
-</div>
-</div>
-</section>
-<section id="demonstrate-from-an-analytical-layer-to-a-composition" class="level2">
-<h2 data-anchor-id="demonstrate-from-an-analytical-layer-to-a-composition">Demonstrate: from an analytical layer to a composition</h2>
-<section id="keep-the-result-intact" class="level3">
-<h3 data-anchor-id="keep-the-result-intact">Keep the result intact</h3>
-<ol type="1">
-<li>In QGIS start a new project. Save as <code>Patterns.qgz</code> beside <code>Patterns.Rproj</code>. In Project → Properties → General, save paths as <strong>relative</strong>. Set the project CRS to <strong>EPSG:26985</strong>. Open the GeoPackage through the Browser and add only <strong>patterns</strong>. Check 199 features in the attribute table. Compare counts for each code with the R table, using Select by Expression, then clear the selection.</li>
-<li>Open Layer Styling (F7) or Properties → Symbology. Choose <strong>Categorized</strong>, set Value to <code>q_flag</code> and click <strong>Classify</strong>. Keep the resulting codes intact. A graduated ramp for these codes would imply a numeric order. Inspect nulls before removing a catch-all category. Do not edit the values to fix the legend.</li>
-<li>Make a first print layout as described next. Export it as <code>output/before.png</code>. Save the same extent for your revision. Keep the first file even if the labels are awkward.</li>
-</ol>
+<p><strong>Plan two work sessions.</strong> Use the first for the shared Patterns comparison. Before the second, bring your own map layer, the draft from March and the result of your method check. In the second session, repeat the export and reader test on your own question. Reuse the workflow, not the Baltimore conclusion. Submit the shared lab and your individual draft separately.</p>
+<section id="which-symbols-will-a-reader-confuse" class="level2">
+<h2 data-anchor-id="which-symbols-will-a-reader-confuse">Which symbols will a reader confuse?</h2>
+<p>Open <code>lab10.qmd</code> in Patterns. Run the input check and record the data path. Before opening QGIS, predict one likely misreading and design a test that could disprove your prediction. Keep edits to labels and symbols separate from the analytical fields.</p>
+<p>Use your <code>patterns</code> layer from Lab 9. Pick one neighbor rule for the main figure. Show thin coverage independently of the local label. Make a companion graphic in R showing how often the classification survives a graph change. Reconcile its denominator with a cross-tabulation and inspect a particular tract in both the table and the layout.</p>
+<p><strong>Recovery:</strong> without the Lab 9 layer, the notebook creates <code>output/coverage.gpkg</code>. Map coverage instead. For the companion, compare how many tracts fall below 25%, 50% and 75%. Do not invent local results. Label the question and caption accordingly.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/p-style.png" class="img-fluid figure-img" alt="QGIS Layer Styling uses Categorized on q_flag. The Baltimore City map uses orange for high among high, blue for low among low and pale gray for no detection."></p>
@@ -242,56 +185,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </section>
-<section id="build-a-layout-at-its-intended-size" class="level3">
-<h3 data-anchor-id="build-a-layout-at-its-intended-size">Build a layout at its intended size</h3>
-<ul>
-<li><strong>Page:</strong> Project → New Print Layout. Name it Poster map. Right-click the page → Page Properties. Choose Custom and set width <strong>300 mm</strong>, height <strong>335 mm</strong>, portrait. This is the map panel, not the 40 × 30 inch poster.</li>
-<li><strong>Frame:</strong> Add Item → Add Map. Draw a frame across the upper 275 mm. Use Move Item Content to center the whole city with a little space at every edge. Lock the layer list. Leave style locking off until both versions are done. Keep north up and set rotation to zero for this example.</li>
-<li><strong>Key:</strong> Add Legend, link it to the map and switch off automatic updating to edit labels, or use matched swatches and Add Label as in the example. Remove file names, include every displayed symbol and verify the key after any style change. Put city, date and orientation on the panel. State the comparison, unit and sources on the panel or in the adjacent poster caption. Include a scale if readers must estimate distance.</li>
-<li><strong>Type:</strong> Try 30–32 pt on the near-column-width layout. Check labels after placement. A 30 pt label on a figure reduced to half its original width will appear at 15 pt.&nbsp;Zooming a screen preview does not change the printed size.</li>
-</ul>
-</section>
-<section id="revise-the-first-misreading" class="level3">
-<h3 data-anchor-id="revise-the-first-misreading">Revise the first misreading</h3>
-<p>Double-click each symbol to change its appearance, then edit the legend text. Try burnt orange <code>#b44717</code> for HH, blue <code>#195d89</code> for LL and pale gray <code>#e3e6e6</code> for NS, with narrow white outlines. Identify contrast classes separately if present. Do not assign blank or missing records to NS. Check that the distinction survives grayscale or explain it with direct labels and a text alternative.</p>
-<p>Under <a href="https://docs.qgis.org/3.40/en/docs/user_manual/style_library/label_settings.html">Labels</a>, choose Single Labels. Select the expression button beside Value. Try this expression, then adapt the named tracts to your evidence:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> <span class="ot">"coverage"</span> <span class="op">&lt;</span> <span class="fl">0.5</span> <span class="cf">THEN</span> <span class="st">'×'</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> <span class="ot">"tract"</span> <span class="kw">IN</span> (<span class="st">'702'</span>, <span class="st">'1509'</span>) <span class="cf">THEN</span> <span class="ot">"tract"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use bold dark text, a thin white buffer and placement over a point inside each polygon. Inspect the layout, not only the canvas. How many crosses are visible? A collision can silently hide a mark. Try a different placement, a leader line or a larger inset. If a tract satisfies both conditions, the first matching line wins. For the recovery map use <code>CASE WHEN "coverage" &lt; 0.5 THEN "tract" END</code>.</p>
+<section id="make-a-change-you-can-test" class="level2">
+<h2 data-anchor-id="make-a-change-you-can-test">Make a change you can test</h2>
+<p>Save a relative-path <code>Patterns.qgz</code> beside the project file. Create a print layout. Export <code>output/before.png</code> and <code>output/after.png</code> at the same extent and dimensions. Hold the data fixed. Change a key, hierarchy, annotation or class wording in response to what someone actually reads. Include place, unit, date, evidence limit and credit. Label selectively. Do not use a screenshot as a production export.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/p-layout.png" class="img-fluid figure-img" alt="QGIS Print Layout showing tracts 702 and 1509, four crosses for below-half coverage, a three-category key and the overpass date."></p>
 <figcaption>The layout uses two selected tract labels, four coverage marks and a key. The full title and data credits belong on the surrounding poster.</figcaption>
 </figure>
 </div>
+<p>Cover the caption. Ask a reader what the main contrast means and what a pale tract tells them. Record the first paraphrase without a name. Change one element and repeat. If working alone, describe your inspection honestly and leave the reader question open. Do not invent feedback.</p>
 </section>
-<section id="export-then-inspect-the-file" class="level3">
-<h3 data-anchor-id="export-then-inspect-the-file">Export, then inspect the file</h3>
-<ol type="1">
-<li>Choose Layout → <a href="https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/create_output.html">Export as Image</a>. Use PNG at 300 dpi, antialiasing on, crop to content off, world file off. The example produces about 3,543 × 3,956 px. Export the revision as <code>output/after.png</code>. Open both images outside QGIS. A screenshot of the interface is not your final map.</li>
-<li>Save the project. Close QGIS, reopen the saved project from a copy of the folder, then open Project → Layouts → Poster map. Check for missing data, clipped marks and mismatched keys. Count the crosses again. Return to RStudio and render <code>lab10.qmd</code> with both images in place.</li>
-<li>Compare the same detail before and after at the same scale. Point to one place, not just a palette. Ask your reader again. If working alone, hide the caption, write down what is ambiguous and repeat after a pause. Label this as a solo test, not peer feedback.</li>
-</ol>
-</section>
-</section>
-<section id="critique-whose-argument-survives-the-export" class="level2">
-<h2 data-anchor-id="critique-whose-argument-survives-the-export">Critique: whose argument survives the export?</h2>
-<p>For the <strong>individual full draft</strong>, carry the workflow to your own project. Import your own analytical result, choose an appropriate encoding, save the QGIS project and its authorized inputs inside your Portfolio and export only the composition to <code>figures/main-map.png</code>. Do not substitute our Baltimore figure for your research.</p>
-<p>In <code>poster.qmd</code>, replace the prompt and the commented image with one active line like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Your result, place, unit, period and source.](figures/main-map.png)</span>{width="98%"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Render. Confirm <strong>one 40 × 30 inch landscape page</strong>. Inspect the PDF at actual size and at fit-to-page. Can a reader locate your question, evidence and limitation? Give the map a short text description and credit the people who produced the data. Include your alternative analytical figure, not just two color schemes.</p>
-<p><strong>Reading response:</strong> use a passage from <a href="https://doi.org/10.1068/a37326">Pavlovskaya</a> to reconsider what the map can represent. Identify one relationship your symbols omit, such as paid breaks, unpaid care or control over housing repairs. Change one mark, caption or distribution decision.</p>
+<section id="prove-it-will-print" class="level2">
+<h2 data-anchor-id="prove-it-will-print">Prove it will print</h2>
+<p>Write your own R check for image dimensions, distinct files and effective pixels per inch (pixel width divided by intended width in inches). Set a defensible minimum before inspecting the exports. Show the result in <code>output/preflight.csv</code> and embed both versions plus the companion graphic in the notebook. A changed checksum cannot tell you whether the label improved. Move a copy of the folder, reopen the QGIS project and layout and check the saved layers and actual-size text.</p>
+<p>Use the <a href="../../resources/index.html#layout">layout guide</a> and <a href="https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/create_output.html">QGIS export reference</a> as needed. For image metadata, try <code>png::readPNG(path, info = TRUE)</code> and <code>dim()</code>, or read the PNG header. Keep package installation out of the render.</p>
 </section>
 <section id="submit-and-keep" class="level2">
 <h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
-<p>Use Blackboard for both submissions. For <strong>Lab 10</strong>, submit Patterns with your saved project, source layer, before and after PNGs, edited QMD and rendered HTML. Describe a matching detail, the reader test and the revision. For the <strong>full draft</strong>, submit the complete independent poster PDF separately. Keep its editable files for <a href="../../project/studio.html">critique and final handoff</a>.</p>
+<p>Submit one project folder through Blackboard. Include source, inputs or documented recovery files, rendered HTML, the outputs named here, credits and a separate <a href="../../readings/index.html#lab10">reading response</a>. Name a passage, explain which decision it challenges and show your revision. Restart R and render before submitting.</p>
 <ul>
-<li><strong>Workflow (1):</strong> portable QGIS project, matching data, working layout and print-quality export.</li>
-<li><strong>Check (1):</strong> verified counts and final size, before and after detail and an honest reader test.</li>
-<li><strong>Interpretation (1):</strong> explain why the change matters for a named reader and transfer it to your own project. Reading credit is separate.</li>
+<li><strong>Workflow (1):</strong> portable QGIS layout and layer, paired exports, reproducible companion and HTML.</li>
+<li><strong>Check (1):</strong> reconcile map and graphic counts, test the moved folder and show a passing print-size audit.</li>
+<li><strong>Interpretation (1):</strong> document the misreading, evidence after revision and what the map still cannot show about access to relief.</li>
 </ul>
+<p><strong>Separate Blackboard submission:</strong> apply the test to your own question, place the revised figure in your <a href="../../project/studio.html#draft">full poster draft</a>, render the landscape PDF and inspect it at intended size. The lab is not the poster.</p>
 
 
 </section>

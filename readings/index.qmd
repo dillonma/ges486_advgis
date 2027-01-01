@@ -25,25 +25,25 @@ Technical reference: [tidycensus and the ACS](https://walker-data.com/tidycensus
 
 Read Spielman, Folch and Nagle, [Patterns and causes of uncertainty in the American Community Survey](https://europepmc.org/articles/PMC4232960).
 
-[Lab 3](../labs/lab03/index.qmd) is self-paced. Ask which places a precision cutoff could remove from consideration. Write the reading response in your notebook and post the revised recommendation and one question to Blackboard.
+[Lab 3](../labs/lab03/index.qmd) is self-paced. Which tract lost a visit when you changed the ranking rule? Write the reading response in your notebook and post the revised recommendation and one question to Blackboard.
 
 ## Lab 4 · Scale and projection {#lab4}
 
 Read chapter 3, “Scale and Projection,” and Walker, [Census geographic data and applications in R](https://walker-data.com/census-r/census-geographic-data-and-applications-in-r.html), chapter 5.
 
-In [Lab 4](../labs/lab04/index.qmd), a missing relationship and an undefined rate can look identical. How should the map distinguish them? Carry that decision into the geographic unit in your proposal.
+In [Lab 4](../labs/lab04/index.qmd), a missing relationship and an undefined rate can look identical. How should the map distinguish them? What else disappears when a center stands for a square? Carry that decision into the geographic unit in your proposal.
 
 ## Lab 5 · Who defines the classes? {#lab5}
 
 Read chapter 5, “Lines and Areas,” and Schuurman, [Formalization Matters: Critical GIS and Ontology Research](https://doi.org/10.1111/j.1467-8306.2006.00513.x).
 
-Follow one tract through the [three legends](../labs/lab05/index.qmd). Who gave a threshold the power to decide which places get a visit? **GES 687:** also read Carter, [Geography, Race, and Quantification](https://doi.org/10.1080/00330120903143466). Explain what is lost when categories are treated as given.
+Follow one tract through the [three legends](../labs/lab05/index.qmd). Use your five eligibility counts. Who gave a threshold the power to decide which places get a visit? **GES 687:** also read Carter, [Geography, Race, and Quantification](https://doi.org/10.1080/00330120903143466). Explain what is lost when categories are treated as given.
 
 ## Lab 6 · Viewpoint and visibility {#lab6}
 
 Read Kwan, [Feminist Visualization: Re-envisioning GIS as a Method in Feminist Geographic Research](https://doi.org/10.1111/1467-8306.00309).
 
-In [The vertical city](../labs/vertical-city/index.qmd), point to a building obscured by the camera and an activity absent from the records. Which problem can a new viewpoint solve? Bring your working map to the first draft critique. There is no extra response for draft week.
+In [The vertical city](../labs/vertical-city/index.qmd), point to a building obscured by the camera and an activity absent from the records. Which problem can a new viewpoint solve? Which persists after you clip the footprint? Bring your working map to the first draft critique. There is no extra response for draft week.
 
 ## Optional network lab {#network}
 
@@ -53,25 +53,25 @@ Read the [sfnetworks routing example](https://cran.r-project.org/web/packages/sf
 
 Read [Geocomputation with R, §6.2, Raster cropping](https://r.geocompx.org/raster-vector) and the [USGS explanation of gaps in Landsat temperature retrievals](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged).
 
-For [Lab 7](../labs/lab07/index.qmd), trace a missing value to a particular rule. If a worker center sees a blank area on the map, what would your caption need to say?
+For [Lab 7](../labs/lab07/index.qmd), trace a missing value across the three dates. Who disappears when you keep only common cells? If a worker center sees a blank area on the map, what would your caption need to say?
 
 ## Lab 8 · Whose average? {#lab8}
 
 Read [Geocomputation with R, §6.3, Raster extraction](https://r.geocompx.org/raster-vector) and Grove and colleagues, [The Legacy Effect: Understanding How Segregation and Environmental Injustice Unfold over Time in Baltimore](https://research.fs.usda.gov/treesearch/56190).
 
-In [Lab 8](../labs/lab08/index.qmd), change the weight while holding geography fixed. What additional historical evidence would you need to connect the result to investment, maintenance or dispossession?
+In [Lab 8](../labs/lab08/index.qmd), change the weight while holding geography fixed, then interpret persistence. What additional historical evidence would you need to connect the result to investment, maintenance or dispossession?
 
 ## Lab 9 · Proximity and process {#lab9}
 
 Read chapter 6, “Relations, Networks, Flows.” **GES 687:** also read Wyly, [Strategic Positivism](https://doi.org/10.1080/00330120902931952), alongside Carter from Lab 5.
 
-In [Lab 9](../labs/lab09/index.qmd), identify a relationship that neither graph represents. Would a shared landlord or workplace link places the map calls distant? For [method studio](../project/studio.qmd#test), use chapter 8, “Process and Pattern,” or Smith, [Gentrification and Uneven Development](https://www.jstor.org/stable/143793), as appropriate to your question.
+In [Lab 9](../labs/lab09/index.qmd), explain what a spatially patterned residual cannot identify. Would a shared landlord or workplace link places the map calls distant? For [method studio](../project/studio.qmd#test), use chapter 8, “Process and Pattern,” or Smith, [Gentrification and Uneven Development](https://www.jstor.org/stable/143793), as appropriate to your question.
 
 ## Lab 10 · Reading the map {#lab10}
 
 Read Pavlovskaya, [Theorizing with GIS: A Tool for Critical Geographies?](https://doi.org/10.1068/a37326).
 
-In [Lab 10](../labs/lab10/index.qmd), record a reader’s first interpretation before explaining the map. Change a mark, caption or circulation decision in light of an omitted relationship, such as control over repairs or access to a paid break.
+In [Lab 10](../labs/lab10/index.qmd), compare the map alone with the map and its diagnostic graphic. Change a mark, caption or circulation decision in light of an omitted relationship, such as control over repairs or access to a paid break.
 
 ## Critique and revision
 

@@ -67,6 +67,22 @@ In `compare` keep `GEOID`, `tract` and `pct`. Add `fixed`, `rank5` and `near` fr
 
 Trace 203, 1303, 1509, 1003 and one tract of your choice through the three legends. Contrast a switch with a stable class. What does the map leave out about the sampling margins from [Lab 3](../lab03/index.qmd)?
 
+## How many invitations does a legend buy? · 40 minutes
+
+Cross-tabulate the equal-width and quintile codes for defined shares. Retain all 25 cells, including zeros, and write `output/transitions.csv`. Reconcile the diagonal against your stable count for this pair. List undefined cases separately. This is a change of rule, not a time series.
+
+For the near-parity scheme hold the lower breaks fixed. Move only the start of the top class through 65, 70, 75, 80 and 85 percent. Compare each set of GEOIDs to the set at 75%, using unrounded shares and your existing classification function. Here is a toy comparison:
+
+```r
+a <- c("A", "B", "C")
+b <- c("B", "C", "D")
+length(intersect(a, b)) / length(union(a, b))
+```
+
+This overlap score is the Jaccard index. Write a function that reports the cutoff, selected count, entries, exits, shared count and score. Iterate over all five thresholds and save `output/thresholds.csv`. At the reference edge the index should be one. Check that tightening eligibility never adds a tract, and reconcile counts in both directions. Graph invitations against the cutoff and mark a case that changes eligibility.
+
+If the union can visit 20 tracts, which rule leaves capacity and which needs another selection decision? Explain why the fill color cannot measure who has time to attend. In Lab 6 you will choose your own sequence of operations and checks.
+
 ## Check the handoff · 10 minutes
 
 Complete `export`. Save `breaks.csv`, `classes.csv` and `classes.gpkg` under `output/`. Reopen the layer with `st_read()` and check 199 keys and the same missing category. Install [QGIS](https://qgis.org/download/) by next week.
@@ -81,8 +97,8 @@ Write **about 100 words** to the field team. Choose a rule, explain a consequenc
 
 **Reading response, scored separately:** use [Schuurman](https://doi.org/10.1111/j.1467-8306.2006.00513.x) or O’Sullivan chapter 5 to revise one category or legend. GES 687: also use [Carter](https://doi.org/10.1080/00330120903143466). If you map racial categories, identify who defined them, where they overlap and what your grouping suppresses.
 
-Submit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break and class tables, GeoPackage, recommendation, response and credits. Keep the classification comparison for the [first poster draft](../../project/index.qmd#assessment). In [Lab 6](../vertical-city/index.qmd), ask what it means when an entire building disappears from a skyline.
+Submit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break, class, transition and threshold tables plus a sensitivity graph, GeoPackage, recommendation, response and credits. Keep the classification comparison for the [first poster draft](../../project/index.qmd#assessment). In [Lab 6](../vertical-city/index.qmd), ask what it means when an entire building disappears from a skyline.
 
 - **Workflow (1):** portable render, comparable maps, exact breaks and a readable classified layer.
-- **Check (1):** boundary and tie tests, correct denominators, a changed tract and a stable one.
+- **Check (1):** boundary and tie tests, transition totals, a changed and stable tract, and five reconciled cutoff runs.
 - **Interpretation (1):** audience-specific choice, social consequence and a concrete poster test.

@@ -69,6 +69,19 @@ centres <- read.csv("data/centres.csv") |>
 # Join to the containing tract by location, not by neighborhood name.
 ```
 
+## Six overlays
+
+```{r}
+#| label: overlay
+# Name the point matches located. Make boxes one center at a time.
+# write clip_windows(side) returning a data frame of positive-area pieces.
+# pieces <- bind_rows(lapply(c(600,1200),clip_windows))
+# Group by both window and side. Check summed area against side squared.
+# Export output/overlay.csv, then display the six summaries.
+```
+
+Which point match hides the greatest split? What denominator could make an allocation defensible?
+
 ## Map and export
 
 ```{r}

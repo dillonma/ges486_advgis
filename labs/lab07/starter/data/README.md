@@ -1,6 +1,6 @@
 # Heat | Baltimore City
 
-Open Heat.Rproj in RStudio Desktop. All files are local. Keep data unchanged; write to output. The public course [preparation script](https://github.com/dillonma/ges486_advgis/blob/main/data_prep/heat.R) stages a new snapshot separately. This one was retrieved December 31, 2026.
+Open Heat.Rproj in RStudio Desktop. All files are local. Keep data unchanged; write to output. The public course [preparation script](https://github.com/dillonma/ges486_advgis/blob/main/data_prep/heat.R) stages a new snapshot separately. The July scene was retrieved December 31, 2026, and the two August scenes on January 1, 2027. See the individual JSON manifests for exact UTC retrieval and acquisition times.
 
 ## Lab 7
 
@@ -10,7 +10,15 @@ Open Heat.Rproj in RStudio Desktop. All files are local. Keep data unchanged; wr
 - `R/flags.R` tests any specified [QA_PIXEL bits](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands) starting from bit 0: fill, dilated cloud, cirrus, cloud, shadow, snow. Bit 7 marks water. The class rule screens those six flags, then excludes water for a land comparison. No aerosol or radiometric saturation band is included. A retained pixel is not a guarantee of quality.
 - `restart.tif` is a recovery input for Lab 8 only. It contains screened Celsius and NDVI for city cell centers, no water, natural range reflectance and positive NDVI denominator. State if you use it. Do not submit it as your own Lab 7 result.
 
+### Three-date series
+
+The companion extracts are [Landsat 9, August 1](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240801_02_T1) and [Landsat 8, August 25](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_015033_20240825_02_T1), 2024, path 015 row 033. Files scene-0801 and scene-0825 use the same grid, four-band order and screening conventions as July. Each .json records its own metadata, request and checksum. This is a fixed comparison, not a representative sample of summer.
+
+In the RStudio Console, run `source("R/get-series.R")` then `paths <- get_series()`. Only three exact matches are accepted. Inspect paths before reporting a successful retrieval. `get_series(FALSE)` reads the verified local archive. The original single-date get-scene.R remains available for July alone. The offline render must not depend on a network request.
+
 ## Lab 8
+
+- `restart-series.tif`: recovery only, three Celsius layers (jul16, aug01, aug25). All use the intersection of valid land temperature and NDVI across all three dates. Do not substitute this restricted July layer for the single-date baseline in the regression.
 
 - `impervious.tif`: 2024 [USGS Annual NLCD fractional impervious surface](https://www.usgs.gov/centers/eros/science/annual-nlcd-fractional-impervious-surface) via [MRLC WCS](https://www.mrlc.gov/data-services-page), 0–100 percent, native 30 m Albers grid (EPSG:5070). It includes constructed surfaces, not tenure or ownership. Reproject to the temperature template before stacking.
 - `zones.gpkg`: [Census 2024 TIGER/Line block groups](https://www2.census.gov/geo/tiger/TIGER2024/BG/tl_2024_24_bg.zip), Maryland, county-equivalent 510, projected to EPSG:32618. Layer groups contains 618 polygons. Layer city dissolves them, including water. GEOID is 12-character text. tract_id is its first 11 characters.

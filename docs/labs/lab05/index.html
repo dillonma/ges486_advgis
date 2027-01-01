@@ -178,6 +178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#demonstrate-write-three-rules-15-minutes" id="toc-demonstrate-write-three-rules-15-minutes" class="nav-link" data-scroll-target="#demonstrate-write-three-rules-15-minutes">Demonstrate: write three rules · 15 minutes</a></li>
   <li><a href="#test-the-edges-15-minutes" id="toc-test-the-edges-15-minutes" class="nav-link" data-scroll-target="#test-the-edges-15-minutes">Test the edges · 15 minutes</a></li>
   <li><a href="#hold-the-map-still-15-minutes" id="toc-hold-the-map-still-15-minutes" class="nav-link" data-scroll-target="#hold-the-map-still-15-minutes">Hold the map still · 15 minutes</a></li>
+  <li><a href="#how-many-invitations-does-a-legend-buy-40-minutes" id="toc-how-many-invitations-does-a-legend-buy-40-minutes" class="nav-link" data-scroll-target="#how-many-invitations-does-a-legend-buy-40-minutes">How many invitations does a legend buy? · 40 minutes</a></li>
   <li><a href="#check-the-handoff-10-minutes" id="toc-check-the-handoff-10-minutes" class="nav-link" data-scroll-target="#check-the-handoff-10-minutes">Check the handoff · 10 minutes</a></li>
   <li><a href="#critique-and-submit-10-minutes" id="toc-critique-and-submit-10-minutes" class="nav-link" data-scroll-target="#critique-and-submit-10-minutes">Critique and submit · 10 minutes</a></li>
   </ul>
@@ -254,6 +255,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>In <code>compare</code> keep <code>GEOID</code>, <code>tract</code> and <code>pct</code>. Add <code>fixed</code>, <code>rank5</code> and <code>near</code> from the three class vectors. Define <code>changed</code> as <code>fixed != rank5 | fixed != near</code>. Count pairwise changes and the number of <strong>distinct</strong> tracts that ever switch. Do not add the pairwise counts. Use all defined tracts as the comparison denominator, then report the excluded case.</p>
 <p>Trace 203, 1303, 1509, 1003 and one tract of your choice through the three legends. Contrast a switch with a stable class. What does the map leave out about the sampling margins from <a href="../../labs/lab03/index.html">Lab 3</a>?</p>
 </section>
+<section id="how-many-invitations-does-a-legend-buy-40-minutes" class="level2">
+<h2 data-anchor-id="how-many-invitations-does-a-legend-buy-40-minutes">How many invitations does a legend buy? · 40 minutes</h2>
+<p>Cross-tabulate the equal-width and quintile codes for defined shares. Retain all 25 cells, including zeros, and write <code>output/transitions.csv</code>. Reconcile the diagonal against your stable count for this pair. List undefined cases separately. This is a change of rule, not a time series.</p>
+<p>For the near-parity scheme hold the lower breaks fixed. Move only the start of the top class through 65, 70, 75, 80 and 85 percent. Compare each set of GEOIDs to the set at 75%, using unrounded shares and your existing classification function. Here is a toy comparison:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">intersect</span>(a, b)) <span class="sc">/</span> <span class="fu">length</span>(<span class="fu">union</span>(a, b))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This overlap score is the Jaccard index. Write a function that reports the cutoff, selected count, entries, exits, shared count and score. Iterate over all five thresholds and save <code>output/thresholds.csv</code>. At the reference edge the index should be one. Check that tightening eligibility never adds a tract, and reconcile counts in both directions. Graph invitations against the cutoff and mark a case that changes eligibility.</p>
+<p>If the union can visit 20 tracts, which rule leaves capacity and which needs another selection decision? Explain why the fill color cannot measure who has time to attend. In Lab 6 you will choose your own sequence of operations and checks.</p>
+</section>
 <section id="check-the-handoff-10-minutes" class="level2">
 <h2 data-anchor-id="check-the-handoff-10-minutes">Check the handoff · 10 minutes</h2>
 <p>Complete <code>export</code>. Save <code>breaks.csv</code>, <code>classes.csv</code> and <code>classes.gpkg</code> under <code>output/</code>. Reopen the layer with <code>st_read()</code> and check 199 keys and the same missing category. Install <a href="https://qgis.org/download/">QGIS</a> by next week.</p>
@@ -269,10 +280,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-anchor-id="critique-and-submit-10-minutes">Critique and submit · 10 minutes</h2>
 <p>Write <strong>about 100 words</strong> to the field team. Choose a rule, explain a consequence for one tract and say what else organizers would need before using it. A tract’s renter share cannot tell us whether a landlord controls several buildings or who has time to attend. Name a sensitivity check for your own poster.</p>
 <p><strong>Reading response, scored separately:</strong> use <a href="https://doi.org/10.1111/j.1467-8306.2006.00513.x">Schuurman</a> or O’Sullivan chapter 5 to revise one category or legend. GES 687: also use <a href="https://doi.org/10.1080/00330120903143466">Carter</a>. If you map racial categories, identify who defined them, where they overlap and what your grouping suppresses.</p>
-<p>Submit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break and class tables, GeoPackage, recommendation, response and credits. Keep the classification comparison for the <a href="../../project/index.html#assessment">first poster draft</a>. In <a href="../../labs/vertical-city/index.html">Lab 6</a>, ask what it means when an entire building disappears from a skyline.</p>
+<p>Submit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break, class, transition and threshold tables plus a sensitivity graph, GeoPackage, recommendation, response and credits. Keep the classification comparison for the <a href="../../project/index.html#assessment">first poster draft</a>. In <a href="../../labs/vertical-city/index.html">Lab 6</a>, ask what it means when an entire building disappears from a skyline.</p>
 <ul>
 <li><strong>Workflow (1):</strong> portable render, comparable maps, exact breaks and a readable classified layer.</li>
-<li><strong>Check (1):</strong> boundary and tie tests, correct denominators, a changed tract and a stable one.</li>
+<li><strong>Check (1):</strong> boundary and tie tests, transition totals, a changed and stable tract, and five reconciled cutoff runs.</li>
 <li><strong>Interpretation (1):</strong> audience-specific choice, social consequence and a concrete poster test.</li>
 </ul>
 

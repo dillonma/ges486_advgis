@@ -62,6 +62,11 @@ for name, lab in packets.items():
     source = Path("labs", lab, "starter")
     if name == "Network":
         assert all((source / f).is_file() for f in ("network.qmd","Network.Rproj","data/walk.gpkg"))
+    if name == "Heat":
+        assert all((source / f).is_file() for f in (
+            "R/get-series.R","data/scene.tif","data/scene-0801.tif","data/scene-0825.tif",
+            "data/scene.json","data/scene-0801.json","data/scene-0825.json",
+            "data/restart.tif","data/restart-series.tif","lab07.qmd","lab08.qmd"))
     if name == "Patterns":
         assert not list((source / "input").glob("*.csv")), "Do not package student inputs"
         assert all((source / f).is_file() for f in ("R/prepare.R","lab09.qmd","lab10.qmd","data/restart.csv","data/tracts.gpkg"))

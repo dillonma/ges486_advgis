@@ -74,6 +74,28 @@ Replace a claim about which tract has more with a sentence you can defend. What 
 # stopifnot(nrow(back) == 199, identical(back$GEOID, d$GEOID))
 ```
 
+## One function, six comparisons
+
+```{r}
+#| label: precision
+pairs <- data.frame(first=c("1509","1303","2201"),second=c("1303","806","402"))
+cases <- merge(pairs,data.frame(level=c(.90,.95)),by=NULL)
+# Write compare_pair(first, second, level). Return one data frame row.
+# Check labels before subsetting. Try cases[1,] before mapping all rows.
+# pieces <- lapply(seq_len(nrow(cases)), function(i) ... )
+# Combine and check the six rows. Record both failed-input tests.
+```
+
+## A fixed outreach budget
+
+```{r}
+#| label: budget
+# Turn the Lab 2 ranking idea into a function taking scores, keys and k.
+# Compare renter and lo. Export contrasts.csv and invitations.csv under output/.
+```
+
+Who gains and loses a visit? Compare one changed tract with one that stays. Reverse a pair and explain the result.
+
 ## Data biography and discussion
 
 Write about 150 words. Include producer, period, place, universe, uncertainty, one omission and your revised recommendation. Mark one sentence for your poster. Add a separate reading response and credits. Post your revised sentence and one question to Blackboard; do not include household information.

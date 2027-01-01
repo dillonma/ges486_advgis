@@ -4,8 +4,22 @@ source("labs/lab07/starter/R/acquire.R")
 source("data_prep/geography.R")
 stage <- tempfile("Heat-", tmpdir = getwd())
 dir.create(stage)
-src <- refresh_scene(dest = stage)
+# Pin the same three items as Heat/R/get-series.R. Always stage fresh copies.
+items <- find_scenes()
+src <- refresh_scene(items,heat_id,dest=stage)
 out <- dirname(src)
+companions <- c("0801"="LC09_L2SP_015033_20240801_02_T1",
+                "0825"="LC08_L2SP_015033_20240825_02_T1")
+for (stamp in names(companions)) {
+  path <- refresh_scene(items,companions[[stamp]],dest=stage)
+  stopifnot(compareGeom(open_scene(path),open_scene(src)))
+  for (ext in c("tif","json")) {
+    target <- file.path(out,paste0("scene-",stamp,".",ext))
+    stopifnot(file.copy(file.path(dirname(path),paste0("scene.",ext)),target))
+  }
+}
+message("Three dated scenes staged in ",out)
+if ("--scenes-only" %in% commandArgs(trailingOnly=TRUE)) quit(status=0)
 bg <- st_transform(baltimore("block group")[,c("GEOID","estimate","moe")],32618)
 names(bg)[match(c("estimate","moe"),names(bg))] <- c("population","pop_moe")
 stopifnot(nrow(bg)==618, all(bg$population>=0), all(bg$pop_moe>=0))

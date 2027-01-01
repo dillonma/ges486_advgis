@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -175,12 +140,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#choose-your-building-data" id="toc-choose-your-building-data" class="nav-link active" data-scroll-target="#choose-your-building-data">Choose your building data</a></li>
-  <li><a href="#prepare-and-inspect-15-minutes" id="toc-prepare-and-inspect-15-minutes" class="nav-link" data-scroll-target="#prepare-and-inspect-15-minutes">Prepare and inspect · 15 minutes</a></li>
-  <li><a href="#test-the-assumption-15-minutes" id="toc-test-the-assumption-15-minutes" class="nav-link" data-scroll-target="#test-the-assumption-15-minutes">Test the assumption · 15 minutes</a></li>
-  <li><a href="#make-the-plan-in-qgis-15-minutes" id="toc-make-the-plan-in-qgis-15-minutes" class="nav-link" data-scroll-target="#make-the-plan-in-qgis-15-minutes">Make the plan in QGIS · 15 minutes</a></li>
-  <li><a href="#raise-the-buildings-20-minutes" id="toc-raise-the-buildings-20-minutes" class="nav-link" data-scroll-target="#raise-the-buildings-20-minutes">Raise the buildings · 20 minutes</a></li>
-  <li><a href="#make-a-poster-decision-10-minutes" id="toc-make-a-poster-decision-10-minutes" class="nav-link" data-scroll-target="#make-a-poster-decision-10-minutes">Make a poster decision · 10 minutes</a></li>
-  <li><a href="#optional-bring-in-another-city" id="toc-optional-bring-in-another-city" class="nav-link" data-scroll-target="#optional-bring-in-another-city">Optional: bring in another city</a></li>
+  <li><a href="#your-brief-defend-a-skyline" id="toc-your-brief-defend-a-skyline" class="nav-link" data-scroll-target="#your-brief-defend-a-skyline">Your brief: defend a skyline</a></li>
+  <li><a href="#two-decisions-to-test" id="toc-two-decisions-to-test" class="nav-link" data-scroll-target="#two-decisions-to-test">Two decisions to test</a></li>
+  <li><a href="#what-the-camera-hides" id="toc-what-the-camera-hides" class="nav-link" data-scroll-target="#what-the-camera-hides">What the camera hides</a></li>
+  <li><a href="#submit-and-keep" id="toc-submit-and-keep" class="nav-link" data-scroll-target="#submit-and-keep">Submit and keep</a></li>
   </ul>
 </nav>
     </div>
@@ -220,50 +183,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-anchor-id="choose-your-building-data">Choose your building data</h2>
 <p>Use the supplied file or <a href="../../labs/vertical-city/acquire.html">acquire the Overture buildings yourself</a> <strong>before</strong> running the first chunk. Both routes carry equal credit. They use the same release, sample rule and four-layer export. The download guide includes a recovery path if the release expires.</p>
 </section>
-<section id="prepare-and-inspect-15-minutes" class="level2">
-<h2 data-anchor-id="prepare-and-inspect-15-minutes">Prepare and inspect · 15 minutes</h2>
-<p><strong>Work in two passes.</strong> Start in R with the coverage audit and the two scenarios. Before switching programs, reopen the four layers and check the counts. In studio, make and save the plan first. Only then open the 3D view. If a driver fails, use the equivalent R view here rather than spending the session troubleshooting graphics.</p>
-<p>Extract the project and open <code>VerticalCity.Rproj</code> in RStudio Desktop, <strong>Source</strong> mode. For the optional download, follow the <a href="../../labs/vertical-city/acquire.html">acquisition guide</a> first. Install <code>sf</code>, <code>dplyr</code>, <code>knitr</code> and <code>rmarkdown</code> once if needed. Open <code>vertical-city.qmd</code>. Read <code>data/README.md</code>, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(b)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(b<span class="sc">$</span>height_m <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run the coverage chunk. In <a href="../../labs/lab04/index.html">Lab 4</a> you assigned the centers of these squares to tracts. Now assign a point inside each building to a square. What changed about the unit? In <a href="../../labs/lab05/index.html">Lab 5</a> an undefined share had its own symbol. What will stand for unknown height here?</p>
-<ol type="1">
-<li>Inspect the <a href="https://docs.overturemaps.org/schema/reference/buildings/building/">Overture schema</a>. A building is not necessarily a home or a parcel. Heights can come from a different provider than the footprint.</li>
-<li>Read <code>R/windows.R</code>. The workflow transforms WGS84 coordinates to NAD83 / Maryland (EPSG:26985) and assigns one interior point per footprint to an equal-size square. Explain why counting every polygon intersection could double-count a building.</li>
-<li>Record your data path and verify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from <a href="../../labs/lab01/index.html">Lab 1</a>. Which heights might be modelled?</li>
-</ol>
+<section id="your-brief-defend-a-skyline" class="level2">
+<h2 data-anchor-id="your-brief-defend-a-skyline">Your brief: defend a skyline</h2>
+<p>From here on you design the workflow. The starter loads the input and defines the sample. It does not compute the answer. Open <code>VerticalCity.Rproj</code> and <code>vertical-city.qmd</code> in RStudio. In your notebook, sketch the sequence of functions you need and name one result that would make you abandon 3D. Use <a href="../../labs/lab04/index.html">Lab 4</a> for the projection and boundary logic.</p>
+<p>A community group wants to compare development in three 600 m squares. Can it use the skyline? Distinguish the availability of a supplied height from its accuracy. Compare positive-height coverage by building count and by clipped footprint area, and audit the source field. Keep unknowns visible throughout.</p>
 </section>
-<section id="test-the-assumption-15-minutes" class="level2">
-<h2 data-anchor-id="test-the-assumption-15-minutes">Test the assumption · 15 minutes</h2>
-<p>Run the scenario chunk using 3 m per floor, then change the multiplier and explain the alternative. Only records with floors but no usable height may enter the scenario. Preserve <code>height_m</code>. Compare the sum of footprint area times height for each window under the original and alternative assumptions.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate areas in the projected layer before dropping geometry.</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>b<span class="sc">$</span>area_m2 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(b))</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># In each window, sum area_m2 * height_m for supplied records.</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with area_m2 * scenario_m for records with a scenario.</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Report how many records each sum includes.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Keep a three-column comparison for each square: supplied heights alone, the 3 m scenario and your alternative. Record the number of contributing buildings for each sum. Confirm that every supplied value stays fixed, the same IDs enter both scenarios and unknowns stay missing. Describe why the first comparison changes membership while the second changes a parameter. Restore 3 m for the common map.</p>
-<p>The result is a partial envelope volume in cubic meters, not floor area, housing supply or rental value. We use the entire footprint when its interior point qualifies, even if a wall crosses the edge of a square.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../../assets/scenario.png" class="img-fluid figure-img" alt="Simplified R view of Downtown with supplied heights in teal, floor-based scenarios in ochre and unknown footprints flat."></p>
-<figcaption>Downtown under the 3 m per floor scenario. Ochre adds 17 prisms to the 45 teal ones. Gray remains unknown.</figcaption>
-</figure>
+<section id="two-decisions-to-test" class="level2">
+<h2 data-anchor-id="two-decisions-to-test">Two decisions to test</h2>
+<ul>
+<li><strong>Height:</strong> compare supplied records with two explicit scenarios, 3 and 3.5 metres per positive reported floor, only where height is unavailable. Write a function and run it for both assumptions. Report contributing counts and partial prism volumes in m³ by square. Test that the same IDs contribute to both scenarios and no supplied value changes. Unknown is not zero.</li>
+<li><strong>Boundary:</strong> using the 3 m scenario, compare whole footprints admitted by an interior point with the same IDs clipped to their assigned square in EPSG:26985. Use <a href="https://r-spatial.github.io/sf/reference/geos_binary_ops">sf overlay</a>. How many buildings are cut, and how much area and volume are lost? Check each ID for area gains and explain what the extract cannot restore.</li>
+</ul>
+<p>Save <code>coverage.csv</code>, <code>volumes.csv</code>, <code>boundaries.csv</code> and <code>city.gpkg</code> in <code>output/</code>. Include all <code>footprints</code>, the three <code>windows</code>, a <code>supplied</code> subset and a <code>scenario</code> subset with usable 3 m scenario heights. Reopen the layers and verify keys and missing values. Close QGIS before overwriting a layer.</p>
+</section>
+<section id="what-the-camera-hides" class="level2">
+<h2 data-anchor-id="what-the-camera-hides">What the camera hides</h2>
+<p>Choose a sample and compare the same place in a QGIS plan and an oblique view. Keep the plan as a reference. Distinguish supplied, inferred and unknown heights. Label the scenario, units, camera and source. Explain a specific occlusion. Save a portable QGIS project and two figures in the notebook. Would a viewer mistake a difference in documentation for disinvestment?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-</section>
-<section id="make-the-plan-in-qgis-15-minutes" class="level2">
-<h2 data-anchor-id="make-the-plan-in-qgis-15-minutes">Make the plan in QGIS · 15 minutes</h2>
-<p>Use the <a href="../../resources/index.html#layout">first-layout walkthrough</a> if the layout window is unfamiliar. Save the QGIS project beside <code>VerticalCity.Rproj</code>. The project stores your layer choices and styles, not the data itself.</p>
-<p>Render the notebook. Look for <code>output/city.gpkg</code> and <code>output/coverage.csv</code>. The GeoPackage contains four layers. In a blank QGIS project, use the Browser panel to open it, or <strong>Layer → Add Layer → Add Vector Layer</strong>. Use the project CRS EPSG:26985.</p>
-<ol type="1">
-<li>Add <code>footprints</code> as a pale gray base. Add <code>supplied</code> above it in dark teal. Keep <code>windows</code> for the study outline. Leave <code>scenario</code> off for now.</li>
-<li>Use <strong>Filter</strong> on each displayed layer with <code>"window" = 'Downtown'</code>. Check for 177 footprints and 45 supplied heights. Zoom to the base layer. Do not filter the whole project down to the supplied records.</li>
-<li>Create a print layout with the map, a two-entry key, a scale bar, a descriptive title, source and date. Export the plan to <code>figures/plan.png</code>. Save the QGIS project in the extracted folder with relative paths.</li>
-</ol>
-</section>
-<section id="raise-the-buildings-20-minutes" class="level2">
-<h2 data-anchor-id="raise-the-buildings-20-minutes">Raise the buildings · 20 minutes</h2>
-<p>Open <strong>Properties</strong> on <code>supplied</code>. Start in <strong>Elevation</strong>, enable extrusion and use the data-defined control at the right of Height to select <code>height_m</code>. Do not type a constant. Go to <strong>3D View</strong>, choose Single Symbol and verify the same field controls Extrusion. Use walls and roofs with subtle edge contrast. The screenshots show QGIS 3.40. The <a href="https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/vector_properties.html">3.44 layer guide</a> describes how these controls interact.</p>
-<div class="panel-pair">
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Display help if you need it
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the <a href="../../resources/index.html#layout">first layout guide</a>. For 3D, check the data-defined override for Height under Elevation or Extrusion under 3D View. Choose a metre field, flat terrain and no vertical exaggeration. Use a separate flat footprint layer for unknowns.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/elevation.jpg" class="img-fluid figure-img" alt="Enable Extrusion checked, with a yellow override button to the right of Height."></p>
@@ -276,36 +224,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>3D View: check the override beside Extrusion.</figcaption>
 </figure>
 </div>
+<p><strong>If the graphics driver fails</strong>, keep the QGIS plan and use the provided <code>oblique()</code> in <code>R/oblique.R</code> for the second figure. Inspect its arguments and expected fields. The same evidentiary standard applies.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/scenario.png" class="img-fluid figure-img" alt="Simplified R view of Downtown with supplied heights in teal, floor-based scenarios in ochre and unknown footprints flat."></p>
+<figcaption>Downtown under the 3 m per floor scenario. Ochre adds 17 prisms to the 45 teal ones. Gray remains unknown.</figcaption>
+</figure>
 </div>
-<p>Choose <strong>View → New 3D Map View</strong>. Use flat terrain for this comparison. Tilt the camera. Check one tall building against the plan and note a feature it occludes. Record the direction and tilt, then use the <a href="https://docs.qgis.org/3.44/en/docs/user_manual/map_views/3d_map_view.html">3D view’s image export</a> to save <code>figures/scene.png</code>. Retain the plan alongside it. For the alternative, use <code>scenario_m</code> on the <code>scenario</code> layer instead of <code>supplied</code>, distinguishing the two sources.</p>
-<p><strong>If 3D fails:</strong> keep the QGIS plan and export the provided R view instead. This is an equivalent route. The R function draws exterior rings as simplified prisms. No roof details, terrain or physical shadows are modelled.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">png</span>(<span class="st">"figures/scene.png"</span>, <span class="at">width =</span> <span class="dv">2200</span>, <span class="at">height =</span> <span class="dv">1420</span>, <span class="at">res =</span> <span class="dv">200</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">oblique</span>(b, <span class="at">place =</span> <span class="st">"Downtown"</span>, <span class="at">field =</span> <span class="st">"height_m"</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
 </section>
-<section id="make-a-poster-decision-10-minutes" class="level2">
-<h2 data-anchor-id="make-a-poster-decision-10-minutes">Make a poster decision · 10 minutes</h2>
-<p>Close the GeoPackage in QGIS before rerendering, especially on Windows. Uncomment both figures and replace the captions. Write 120–180 words on what your comparison supports, what it cannot establish and what you would need to study property relations or care work. Bring one layout decision to your own poster. Do not force a skyline into an unrelated project.</p>
-<p><strong>Reading response, scored separately:</strong> use <a href="https://doi.org/10.1111/1467-8306.00309">Kwan on feminist visualization</a> to change a viewpoint, symbol or layer. Explain whose experience the change still cannot show.</p>
-<p><strong>Submit:</strong> one compressed project folder with the notebook and HTML, coverage table, volume comparison, GeoPackage, QGIS project, two exports, interpretation and reading response. Reopen a copy from another directory before uploading. Keep one figure or a reason to omit it for your <a href="../../project/index.html#assessment">first poster draft</a>.</p>
-<p><strong>For <a href="../../labs/lab07/index.html">Lab 7</a>:</strong> write one sentence distinguishing a missing height from a zero. What would be the analogous mistake in a temperature raster?</p>
+<section id="submit-and-keep" class="level2">
+<h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
+<p>Submit one project folder through Blackboard. Include source, inputs or documented recovery files, rendered HTML, the outputs named here, credits and a separate <a href="../../readings/index.html#lab6">reading response</a>. Name a passage, explain which decision it challenges and show your revision. Restart R and render before submitting.</p>
 <ul>
-<li><strong>1 point:</strong> valid spatial assignment, complete denominator and reproducible GeoPackage.</li>
-<li><strong>1 point:</strong> two labelled views, clear treatment of unknowns and a documented sensitivity test.</li>
-<li><strong>1 point:</strong> a defensible claim, a limitation and a specific decision for your poster.</li>
+<li><strong>Workflow (1):</strong> reproducible scenario function, provenance, four layers and two comparable views.</li>
+<li><strong>Check (1):</strong> ID and area checks, source audit and distinct effects of height and boundary rules.</li>
+<li><strong>Interpretation (1):</strong> defend or reject a skyline for this audience. Explain why volume cannot establish occupancy, value or who maintains the buildings.</li>
 </ul>
-</section>
-<section id="optional-bring-in-another-city" class="level2">
-<h2 data-anchor-id="optional-bring-in-another-city">Optional: bring in another city</h2>
-<p>Use <a href="https://explore.overturemaps.org/">Overture Explorer</a> or try the <a href="https://cran.r-project.org/web/packages/overtureR/readme/README.html">overtureR example</a> with a small bounding box. This optional query needs an internet connection and additional packages. The example starts in Baltimore. Change all four coordinates for a different site. Never overwrite the course snapshot.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(overtureR)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>box <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">76.618</span>, <span class="at">ymin =</span> <span class="fl">39.286</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">76.610</span>, <span class="at">ymax =</span> <span class="fl">39.293</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>live <span class="ot">&lt;-</span> <span class="fu">open_curtain</span>(<span class="st">"building"</span>, box) <span class="sc">|&gt;</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">record_overture</span>(<span class="at">output_dir =</span> <span class="fu">tempfile</span>(<span class="st">"buildings-"</span>), <span class="at">overwrite =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>()</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="fu">is.na</span>(live<span class="sc">$</span>height))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Record the release, place, provider, license and fraction missing before you map anything. Check the current schema rather than assuming the frozen column names match. The course exercise itself needs no live service.</p>
+<p>Take one design decision to your <a href="../../project/index.html#assessment">first draft</a>. Keep the full project, including the checked input if used. Do not submit the raw download.</p>
 <p><strong>Data:</strong> <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>, 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints. <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
 
 

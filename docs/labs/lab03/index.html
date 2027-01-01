@@ -177,6 +177,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#encounter-recover-the-evidence-10-minutes" id="toc-encounter-recover-the-evidence-10-minutes" class="nav-link active" data-scroll-target="#encounter-recover-the-evidence-10-minutes">Encounter: recover the evidence · 10 minutes</a></li>
   <li><a href="#demonstrate-draw-the-interval-20-minutes" id="toc-demonstrate-draw-the-interval-20-minutes" class="nav-link" data-scroll-target="#demonstrate-draw-the-interval-20-minutes">Demonstrate: draw the interval · 20 minutes</a></li>
   <li><a href="#test-the-claim-20-minutes" id="toc-test-the-claim-20-minutes" class="nav-link" data-scroll-target="#test-the-claim-20-minutes">Test the claim · 20 minutes</a></li>
+  <li><a href="#stress-test-the-outreach-list-40-minutes" id="toc-stress-test-the-outreach-list-40-minutes" class="nav-link" data-scroll-target="#stress-test-the-outreach-list-40-minutes">Stress-test the outreach list · 40 minutes</a></li>
   <li><a href="#critique-rewrite-the-recommendation-15-minutes" id="toc-critique-rewrite-the-recommendation-15-minutes" class="nav-link" data-scroll-target="#critique-rewrite-the-recommendation-15-minutes">Critique: rewrite the recommendation · 15 minutes</a></li>
   <li><a href="#submit-and-keep-10-minutes" id="toc-submit-and-keep-10-minutes" class="nav-link" data-scroll-target="#submit-and-keep-10-minutes">Submit and keep · 10 minutes</a></li>
   </ul>
@@ -250,6 +251,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>In <code>export</code>, uncomment the write and read-back check. Keep all 199 rows, the original fields and both endpoints. Do not replace your Lab 2 input.</li>
 </ol>
 </section>
+<section id="stress-test-the-outreach-list-40-minutes" class="level2">
+<h2 data-anchor-id="stress-test-the-outreach-list-40-minutes">Stress-test the outreach list · 40 minutes</h2>
+<p><strong>Write one function, then change the inputs.</strong> Instead of copying the two-row comparison, write a function with two tract labels and a confidence level as arguments. Start with the pairs 1509 minus 1303 and 1303 minus 806. Add 2201 minus 402. Compare 90% and 95% for all three pairs. The published margins are still 90% margins. Change the multiplier on the combined standard error, not the units or the two published margins.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>levels_to_try <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">90</span>, .<span class="dv">95</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>critical <span class="ot">&lt;-</span> <span class="cf">function</span>(level) <span class="fu">qnorm</span>((<span class="dv">1</span> <span class="sc">+</span> level) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(levels_to_try, critical, <span class="fu">numeric</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use the case table in the notebook. Run a single row first, then iterate over the row numbers. Return the labels, level, signed difference, standard error, endpoints and whether you can distinguish the counts. Save six rows as <code>output/contrasts.csv</code>. Reject an absent label and a self-comparison. Reverse one valid pair: what must happen to the sign and interval width? Show one failed input and one passing check without breaking Render. Report individual intervals, not a joint guarantee for six tests.</p>
+<p><strong>Keep the budget fixed.</strong> Choose 20 tracts by estimated renter count, then 20 by the lower endpoint of each tract’s 90% interval. Break ties by ascending GEOID. Save all 199 IDs with two membership flags in <code>output/invitations.csv</code>. Reconcile the overlap, entries and exits. Describe one tract that loses a visit. Who could challenge this penalty for imprecision? A lower endpoint is neither a minimum headcount nor a confidence bound for a rank.</p>
+</section>
 <section id="critique-rewrite-the-recommendation-15-minutes" class="level2">
 <h2 data-anchor-id="critique-rewrite-the-recommendation-15-minutes">Critique: rewrite the recommendation · 15 minutes</h2>
 <p>Write a <strong>150-word data biography</strong>. Identify the producer, period, geography, universe, margin and one omission. Explain how your estimate differs from a list of tenants. Would a precision cutoff direct outreach away from people whose housing is already hard to document? Propose a way to ask about organizing priorities without collecting home addresses. Mark one sentence for your poster’s data panel.</p>
@@ -258,10 +268,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="submit-and-keep-10-minutes" class="level2">
 <h2 data-anchor-id="submit-and-keep-10-minutes">Submit and keep · 10 minutes</h2>
-<p>Restart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, full <code>output/intervals.csv</code>, biography, response and credits. Keep your editable project for <a href="../../labs/lab04/index.html">Lab 4</a>. Install <code>sf</code> in the Console before the next meeting.</p>
+<p>Restart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, intervals, contrasts and invitations CSVs, biography, response and credits. Keep your editable project for <a href="../../labs/lab04/index.html">Lab 4</a>. Install <code>sf</code> in the Console before the next meeting.</p>
 <ul>
 <li><strong>Workflow (1):</strong> the notebook renders from the documented path and exports a complete, readable table and chart.</li>
-<li><strong>Check (1):</strong> both comparisons use count margins, state the assumption and distinguish overlap from the difference test.</li>
+<li><strong>Check (1):</strong> six contrasts, guard tests, assumptions and a reconciled comparison of two 20-tract lists.</li>
 <li><strong>Interpretation (1):</strong> the biography revises the outreach claim and identifies a specific omission and poster sentence.</li>
 </ul>
 

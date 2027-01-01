@@ -1,6 +1,6 @@
 ---
 title: "Is a cluster an explanation?"
-subtitle: "Lab 9 · Spatial weights, permutation tests and neighborhood change"
+subtitle: "Lab 9 · Neighborhood rules and spatial regression diagnostics"
 ---
 
 **Due {{< var labnine >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
@@ -9,168 +9,31 @@ subtitle: "Lab 9 · Spatial weights, permutation tests and neighborhood change"
 
 A cooling coalition can pay for a short series of field visits. It wants to start where hotter surfaces cluster. A city analyst proposes counting every tract that touches another. A worker asks whether a road, a gate or a shift schedule matters more. Which relationship can you actually measure today?
 
-## Encounter: name the neighbors
-
-1. Extract **Patterns** once and open `Patterns.Rproj` in RStudio Desktop. In the Console, install missing packages with `install.packages(c("sf", "spdep"))`. Use spdep 1.3-5 or later. Open `lab09.qmd` in Source mode.
-2. Copy your complete, unrounded [Lab 8](../lab08/index.qmd) `heat-tracts.csv` to `input/`. Without it, setup reads `data/restart.csv`. State which you used. If setup rejects a present file, inspect it rather than deleting rows.
-3. Run only setup. List three neighbors of the yellow tract by eye. Should a shared corner count? Write down one connection your rule would miss and your prediction about similarity before testing.
+Open `Patterns.Rproj` and `lab09.qmd` in RStudio. Install [the analysis packages](../../resources/index.qmd#setup) first. Bring in `input/heat-tracts.csv` from Lab 8 or identify the archived July restart. Inspect `R/prepare.R`. Keep all 199 tracts, in the same order, and flag coverage below half. Mark your expected neighbors of 1304 before testing.
 
 ![Run the setup chunk in RStudio. The local view is a prompt for a prediction, not the graph used for inference.](../../assets/p-start.png){fig-alt="RStudio with a 199-row city table, the lab09 notebook in Source mode, and a plot of tract 1304 surrounded by labeled Baltimore census tracts."}
 
-## Demonstrate: make the rule explicit
+## What counts as nearby?
 
-### Check the table before the statistic
+Use projected `sf` geometry. Compare queen contiguity (0.01 m snap) with four nearest interior points, symmetrized by including a link if either endpoint chooses it. Use row-standardized weights. Prove ID alignment, check components, islands and row sums, and inspect the actual neighbors of 1304. What movement might be impossible along one of those links?
 
-Open `R/prepare.R`. Find the lines that test uniqueness, match GEOIDs, project to Maryland meters and give x its names. In your notebook, print the input, sample size, missing values and range of coverage. Explain why `nrow()` alone cannot catch a shuffled table. Why does a missing renter percentage not automatically exclude a tract from this analysis?
+Write a function to run the same analysis under both graphs. Use seed 486, one core and 9,999 permutations for final results. Document package versions. Test positive global [Moran’s I](https://r-spatial.github.io/spdep/reference/moran.mc.html) on July `area_c`. For [local screens](https://r-spatial.github.io/spdep/reference/localmoran.html), use two-sided conditional permutations without within-row repeats. Take the simulated rank probability, not the folded or normal approximation. Apply Benjamini–Hochberg within each graph at 0.05. Compare raw and adjusted counts. Label significant centered value/lag pairs HH, LL, HL, LH or Tie and use NS for non-detection. Map both with a shared key. Follow one changed and one stable tract.
 
-`x` contains one **valid-area mean land surface temperature** per tract for [16 July 2024](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1). Give each tract one observation. Do not substitute population, air temperature or personal exposure. Find the four tracts with less than half coverage. Retain them for this comparison, mark them on both maps and discuss one.
+## What remains after a model?
 
-### Construct two graphs
+A claim about clustering of temperatures is not a claim about clustering of regression errors. Fit ordinary least squares (OLS) for `area_c ~ ndvi + impervious`. Inspect predictor correlation, units and residuals against fitted values. Use the same rows for every comparison. Explain why the two predictors could reflect a common history of land investment.
 
-Type the code into the matching chunks. Use [queen contiguity](https://r-spatial.github.io/spdep/reference/poly2nb.html) as the primary specification. A shared vertex suffices. The 0.01 m tolerance addresses tiny coordinate differences, not a ten-meter search radius. For the alternative, connect [four nearest](https://r-spatial.github.io/spdep/reference/knearneigh.html) interior points and keep a link selected in either direction. Verify which rule actually gives 1304 more neighbors.
+- **Diagnose:** run [regression-specific residual Moran’s I](https://r-spatial.github.io/spdep/reference/lm.morantest.html) and [adjusted Rao score tests](https://r-spatial.github.io/spdep/reference/lm.RStests.html) for error and lag dependence under each graph. State each null and compare the evidence. Do not run an ordinary random-label test on fitted residuals.
+- **Compare:** fit a [spatial error model](https://cran.rstudio.com/web/packages/spatialreg/refman/spatialreg.html) under both graphs as a specified rival, not an automatic winner. Report lambda, both slopes, AIC on the same sample and a descriptive Moran’s I on the fitted innovations. Separate a better fit from a causal claim. What evidence could distinguish uneven public investment from a sensor or boundary effect?
 
-```r
-queen <- poly2nb(city, queen = TRUE, row.names = id, snap = .01)
-four <- knn2nb(knearneigh(xy, k = 4), row.names = id, sym = TRUE)
-graphs <- list(queen = queen, four = four)
-links <- function(nb) {
-  stopifnot(identical(attr(nb, "region.id"), names(x)))
-  c(min = min(card(nb)), max = max(card(nb)), directed_links = sum(card(nb)),
-    islands = sum(card(nb) == 0), components = n.comp.nb(nb)$nc)
-}
-sapply(graphs, links)
-lapply(graphs, function(nb) city$tract[nb[[i]]])
-stopifnot(all(sapply(graphs, function(nb) min(card(nb)) > 0 && n.comp.nb(nb)$nc == 1)))
-weights <- lapply(graphs, nb2listw, style = "W", zero.policy = FALSE)
-sapply(weights, function(w) sum(w$weights[[i]]))
-```
-
-Report links, degree range, islands and components. Reciprocal links count twice in the total. With [W weights](https://r-spatial.github.io/spdep/reference/nb2listw.html), each row sums to one. Compute the weight of one link from 1304 in each graph. A symmetric neighborhood relation need not give symmetric weights. If a row has no neighbors, stop and investigate boundaries and excluded observations. Do not assign a lag of zero by accident.
-
-### Test a global pattern
-
-**Pause at the graph.** For tract 1304, write one neighbor’s ID, that link’s weight and the units of the weighted average. Only move on once the weights sum to one and the IDs match. The global test asks about one pattern across the city. The local screen asks 199 questions about particular tracts. A citywide result cannot tell you which tract to label.
-
-Ask whether similar values lie near each other more often than under random reassignment of the same observations to a fixed graph. The random-label expectation is \(-1/(n-1)\). With 199 tracts this is about −0.005, not −1. Use the upper tail because we specified positive association before looking at the result.
-
-```r
-B <- 9999L
-seed <- 486L
-global <- function(w) {
-  set.seed(seed)
-  m <- moran.mc(x, w, nsim = B, alternative = "greater", zero.policy = FALSE)
-  c(observed = unname(m$statistic), expected = -1/(length(x) - 1), p = m$p.value)
-}
-sapply(weights, global)
-mean(x)
-city$tract[city$coverage < .5]
-```
-
-For each graph, report the observed I, reference expectation, seed, number of permutations and [Monte Carlo p-value](https://r-spatial.github.io/spdep/reference/moran.mc.html). What is the smallest possible upper-tail p-value with this many draws? Explain why smooth sensor measurements or uneven coverage complicate a random-label comparison. A global result cannot tell the coalition where to visit.
-
-### Read a local result
-
-Center the tract means. Under row standardization, the lag is a weighted neighbor average. In each pair the first letter describes the focal tract and the second its neighbors. H and L mean above and below the unweighted mean of tract means. HH and LL indicate similar values, HL and LH a contrast. A sign pair alone is not evidence against a null.
-
-In [conditional local permutations](https://r-spatial.github.io/spdep/reference/localmoran.html), keep the focal value fixed and reassign others without repeating a draw within a row. Use the two-sided simulated rank column, not the normal approximation or folded column. Inspect `colnames(perm)` inside the function if your version differs.
-
-```r
-screen_local <- function(w) {
-  v <- x - mean(x)
-  lag_v <- lag.listw(w, v, zero.policy = FALSE)
-  perm <- localmoran_perm(x, w, nsim = B, iseed = seed,
-                          alternative = "two.sided", no_repeat_in_row = TRUE)
-  col <- grep(" Sim$", colnames(perm), value = TRUE)
-  col <- col[!grepl("folded", col)]
-  stopifnot(length(col) == 1L, identical(rownames(perm), id))
-  raw <- perm[, col]
-  stopifnot(all(is.finite(raw)))
-  bh <- p.adjust(raw, method = "BH")
-  pair <- ifelse(v == 0 | lag_v == 0, "Tie",
-                 paste0(ifelse(v > 0, "H", "L"), ifelse(lag_v > 0, "H", "L")))
-  data.frame(GEOID = id, lag_c = lag_v + mean(x), Ii = perm[, "Ii"],
-             raw, bh, pair, flag = ifelse(bh <= .05, pair, "NS"))
-}
-a <- screen_local(weights$queen)
-b <- screen_local(weights$four)
-totals <- function(z) c(raw = sum(z$raw <= .05), BH = sum(z$bh <= .05))
-sapply(list(queen = a, four = b), totals)
-table(queen = a$flag, four = b$flag)
-sum(a$flag != b$flag)
-```
-
-Compare raw and [Benjamini–Hochberg adjusted](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html) counts at 0.05. Treat 199 local tests in the primary graph as one family. Repeat separately for sensitivity, not as a second chance to claim a finding. Shared neighbors create dependence. Use this as an exploratory screen, not a guarantee under arbitrary dependence. Report your versions and one-core setting. Differences near the threshold are worth investigating, not reasons to try seeds until a tract qualifies.
-
-### Make a comparison someone else can read
-
-Choose at least one changing and one stable tract yourself. Replace or extend the example list. Keep one palette and extent. Add a caption naming **all observed categories**, the meaning of a cross, the scene date, unit and sources. Close the layer in QGIS before rendering.
-
-```r
-stopifnot(identical(a$GEOID, id), identical(b$GEOID, id))
-city$q_flag <- a$flag
-city$k_flag <- b$flag
-city$q_bh <- a$bh
-city$k_bh <- b$bh
-city$changed <- a$flag != b$flag
-city$thin <- city$coverage < .5
-detail <- data.frame(tract = city$tract, area_c = x, coverage = city$coverage,
-                     a, k_lag = b$lag_c, k_raw = b$raw, k_bh = b$bh, k_flag = b$flag)
-print(detail[detail$tract %in% c("1304", "1306", "1509", "1003", "102"), ], digits = 4)
-palette9 <- c(HH = "#b44717", LL = "#195d89", HL = "#a44e9b", LH = "#47896a",
-              NS = "#e3e6e6", Tie = "#c6b978")
-compare_maps <- function() {
-  old <- par(mfrow = c(1,2), mar = c(.2,.2,2,.2))
-  on.exit(par(old))
-  for (rule in c("q_flag","k_flag")) {
-    flag <- city[[rule]]
-    plot(st_geometry(city), border = "white", lwd = .45, col = palette9[flag],
-         main = if (rule == "q_flag") "Queen" else "Four nearest, reciprocated")
-    points(xy[city$thin, , drop = FALSE], pch = 4, lwd = 1.5)
-  }
-}
-compare_maps()
-png("output/screens.png", width = 2400, height = 1350, res = 235)
-compare_maps()
-dev.off()
-write.csv(detail, "output/local.csv", row.names = FALSE)
-st_write(city, "output/patterns.gpkg", layer = "patterns",
-         delete_layer = TRUE, quiet = TRUE)
-sessionInfo()
-```
-
-Under this palette orange is HH, blue LL, purple HL, green LH, tan a tie and gray **no detection** (NS). Crosses mark less than half coverage. A missing temperature would require a separate symbol and reconsideration of the graph. Gray is neither missing nor a claim of safety.
-
-### Optional: from a map to a process
-
-Suppose an organizing coalition has a contact in tract 1304. In each round, every reached tract can relay a notice to each neighbor once. Before running the code, predict which graph will reach more tracts by round two. Use the graph objects from this notebook.
-
-```r
-reach <- function(nb, start, rounds = 3L) {
-  reached <- start
-  counts <- length(reached)
-  for (step in seq_len(rounds)) {
-    reached <- union(reached, unlist(nb[reached], use.names = FALSE))
-    counts <- c(counts, length(reached))
-  }
-  setNames(counts, paste0("round_", 0:rounds))
-}
-sapply(graphs, reach, start = i)
-```
-
-The starting group and relay rule stay fixed. Only the graph changes. This is a model of a hypothetical process, not an observation of organizing. What happens if a shared workplace matters more than a shared edge, or if nobody has paid time to relay the notice? There is no additional submission.
-
-## Critique: what would you investigate?
-
-Write 100–150 words to the coalition. Trace one change through the tract mean, lag and adjusted value. Contrast it with one stable result. Name a process that could produce the pattern, a plausible rival and a way to distinguish them without publishing household locations. Who controls shade investment, the pace of work or the timing of a rest break? What evidence would workers or caregivers want collected before the map travels?
-
-For the [April 7 method studio](../../project/index.qmd#method), bring one figure from your own project, a rival method and one result of changing an assumption. You do not have to put Moran’s I on your poster.
-
-**Reading response:** use O’Sullivan chapter 6 to defend or revise one relationship in your analysis. GES 687: bring [Wyly](https://doi.org/10.1080/00330120902931952) into conversation with Carter. Which part of this comparison can support a political argument, and what else would you need?
+Write `output/diagnostics.csv` with one row per graph, `output/local.csv` with both screens and `output/patterns.gpkg` (layer `patterns`, EPSG:26985). Retain `GEOID` and `tract` as text, numeric `area_c` and `coverage`, and both labels `q_flag` and `k_flag`. Verify the exported layer. Keep model results separate from the local labels.
 
 ## Submit and keep
 
-Submit the edited Patterns project, self-contained HTML, diagnostic table, two-panel map and caption, coalition note, reading response, `output/local.csv` and `output/patterns.gpkg`. Keep that project for [Lab 10](../lab10/index.qmd).
+Submit one project folder through Blackboard. Include source, inputs or documented recovery files, rendered HTML, the outputs named here, credits and a separate [reading response](../../readings/index.qmd#lab9). Name a passage, explain which decision it challenges and show your revision. Restart R and render before submitting.
 
-- **Workflow (1):** reproducible keyed join, two defensible graphs and readable exports.
-- **Check (1):** graph diagnostics, null, simulation settings, raw versus adjusted evidence and changed labels.
-- **Interpretation (1):** a bounded conclusion, alternative explanation and independent poster test. Reading credit is separate.
+- **Workflow (1):** two reusable graph comparisons, aligned models, paired maps and checked exports.
+- **Check (1):** global versus residual tests, local multiplicity, both adjusted diagnostics and a same-sample model comparison.
+- **Interpretation (1):** explain a coefficient or label that changes, identify a rival mechanism and propose a non-invasive field check.
+
+Bring a rival explanation for your own project to [method studio](../../project/studio.qmd#test). Keep Patterns for [Lab 10](../lab10/index.qmd).

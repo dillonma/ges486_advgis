@@ -25,54 +25,18 @@ plot(st_geometry(city[near, ]), col = ifelse(near == i, "gold", "grey94"),
 text(xy[near, ], labels = city$tract[near], cex = .72)
 ```
 
-Write your prediction here. Use the Lab 9 guide for code. Replace prompts with code and interpretation, then Render from a fresh session.
+## Your investigation
 
-## Give distance a competitor
-
-Record one rule before running it. Check that the row IDs and the order of x match both graphs.
+Predict the neighbors of 1304. Design a reusable graph comparison. Keep your local screen and model diagnostics separate. State the null before reporting each test and distinguish a change of graph from a change of model.
 
 ```{r}
-# Add your code here.
+# Add your own functions, analysis, figures and checks. Add chunks as needed.
 ```
 
-Write what changed and what stayed fixed.
+## What changed your decision?
 
-## Test the citywide pattern
+Document a failed test or plausible rival, the evidence that settled it and one uncertainty you cannot resolve. Record a specific change to your independent poster.
 
-Specify the positive alternative in advance. Compare observed I with the random-label expectation, not with −1.
+## Reading response and credits
 
-```{r}
-# Add your code here.
-```
-
-Write what changed and what stayed fixed.
-
-## Ask a local question
-
-Hold the focal value fixed. Compare a raw two-sided simulated rank with its BH adjustment. Do not use a normal approximation or a folded probability.
-
-```{r}
-# Add your code here.
-```
-
-Write what changed and what stayed fixed.
-
-## Map the screen and follow one place
-
-Save the two panels and exports. Distinguish a low neighbor mean from no detection. Compare a switch and a stable result.
-
-```{r}
-# Add your code here.
-```
-
-Write what changed and what stayed fixed.
-
-## Coalition note and poster test
-
-Write 100–150 words. Give one changed and one stable tract, a limit, a process and a safe way to investigate it. Transfer a test to your own poster.
-
-## Separate reading response
-
-Name a passage, a decision and a revision.
-
-[Data and preparation](https://github.com/dillonma/ges486_advgis/tree/main/labs/lab09/starter) · [Global test](https://r-spatial.github.io/spdep/reference/moran.mc.html) · [Local test](https://r-spatial.github.io/spdep/reference/localmoran.html) · [R adjustments](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html)
+Connect a passage to a revision. Identify producers, versions, dates and licenses. Replace all prompts before submitting. [Lab 9 brief](https://dillonma.github.io/ges486_advgis/labs/lab09/).

@@ -11,7 +11,10 @@ stopifnot(st_crs(g)$epsg == 4269, all(st_is_valid(g)), !any(st_is_empty(g)),
           nrow(g) == 199, nrow(d) == 199, !anyDuplicated(g$GEOID),
           !anyDuplicated(d$GEOID), all(grepl("^[0-9]{11}$", d$GEOID)),
           setequal(g$GEOID, d$GEOID),
-          all(c("tract","area_c","coverage") %in% names(d)),
+          all(c("tract","area_c","coverage","ndvi","impervious") %in% names(d)),
+          is.numeric(d$ndvi), all(is.finite(d$ndvi)), all(abs(d$ndvi)<=1),
+          is.numeric(d$impervious), all(is.finite(d$impervious)),
+          all(d$impervious>=0 & d$impervious<=100),
           is.numeric(d$area_c), all(is.finite(d$area_c)), sd(d$area_c) > 0,
           is.numeric(d$coverage), all(d$coverage > 0 & d$coverage <= 1))
 g <- st_transform(g[order(g$GEOID), "GEOID"], 26985)

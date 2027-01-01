@@ -61,6 +61,21 @@ st_drop_geometry(located)
 
 Explain what [the predicate](https://r-spatial.github.io/sf/reference/st_join.html) means. Inspect a zero or multiple match before changing the rule. What if a center lies precisely on a shared boundary? These points locate [Lab 6](../vertical-city/index.qmd) samples. They do not establish neighborhood boundaries.
 
+## When a point is not a neighborhood · 45 minutes
+
+Predict which center represents its surroundings least well. A point belongs to a tract, but can we describe a 600 m square by that tract’s renter share? Build axis-aligned squares in EPSG:26985 for all three centers. Test 600 m and 1,200 m side lengths. These are independent samples, not six mutually exclusive zones.
+
+```r
+one <- st_as_sfc(st_bbox(st_buffer(centres[1, ], dist = 300)))
+st_area(one)
+```
+
+That bounding box is a square, not a circle. Confirm 360,000 m² before writing a function for any positive side length. Construct each box separately and keep its window name. Use [sf intersection](https://r-spatial.github.io/sf/reference/geos_binary_ops) to get pieces with tract attributes. Exclude contacts with zero area. Calculate each piece’s share of the original square, not of its tract. Work in square metres throughout.
+
+**Audit the overlay.** Write `output/overlay.csv` with window, side length, tract key, area, fraction, center-tract flag and renter percentage. For each of the six windows report the number of intersecting tracts, share in the center tract, fraction with defined percentages and area-weighted mean of those percentages. Verify the pieces cover the square within a declared tolerance. Investigate gaps or overlaps rather than rescaling them away.
+
+Compare your prediction with one window at both sizes. Why can’t averaging percentages by land area recover the share of occupied units that rent? Identify the additional denominator and geographic evidence an organizer would need. Carry that distinction to Lab 6, where you will have actual footprint boundaries.
+
 ## Map and reopen · 15 minutes
 
 Build `locator` with `ggplot()`. Add `geom_sf(data = city)` as context, `geom_sf(data = focus)` in a distinct fill and `geom_sf(data = centres)` in a contrasting point symbol. Label both comparison tracts, using leader lines or a key where needed. Include the place, unit, source, date and a statement of what the points represent. Save `output/locator.png` with `ggsave()`.
@@ -77,8 +92,8 @@ Explain which outreach decision could change if a lost key looked like zero rent
 
 **Reading response, scored separately:** use O’Sullivan chapter 3 or [Walker chapter 5](https://walker-data.com/census-r/census-geographic-data-and-applications-in-r.html) to challenge your key, unit or map. Describe your revision.
 
-Submit one compressed Housing folder on Blackboard with source, inputs, HTML, audit, area comparison, three point matches, locator, GeoPackage and response. Keep the project for next week.
+Submit one compressed Housing folder on Blackboard with source, inputs, HTML, audit, area comparison, three point matches, overlay table, six summaries, locator, GeoPackage and response. Keep the project for next week.
 
 - **Workflow (1):** reproducible locator and reopened projected layer with the original keys and attributes.
-- **Check (1):** two-sided audit, area comparison with units and explicit point-match counts.
+- **Check (1):** two-sided audit, area comparison with units, point matches and conserved area at both scales.
 - **Interpretation (1):** a specific consequence of the failed join, a projection limit and a proposal decision.

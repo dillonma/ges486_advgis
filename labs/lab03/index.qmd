@@ -55,6 +55,20 @@ delta + c(-1, 1) * 1.645 * se
 2. Repeat with 1303 minus 806. Print the individual intervals alongside the interval for the difference. Can two intervals overlap even when zero falls outside the interval for the difference? Treat this as a teaching example, not a hunt for significant differences across the city.
 3. In `export`, uncomment the write and read-back check. Keep all 199 rows, the original fields and both endpoints. Do not replace your Lab 2 input.
 
+## Stress-test the outreach list · 40 minutes
+
+**Write one function, then change the inputs.** Instead of copying the two-row comparison, write a function with two tract labels and a confidence level as arguments. Start with the pairs 1509 minus 1303 and 1303 minus 806. Add 2201 minus 402. Compare 90% and 95% for all three pairs. The published margins are still 90% margins. Change the multiplier on the combined standard error, not the units or the two published margins.
+
+```r
+levels_to_try <- c(.90, .95)
+critical <- function(level) qnorm((1 + level) / 2)
+vapply(levels_to_try, critical, numeric(1))
+```
+
+Use the case table in the notebook. Run a single row first, then iterate over the row numbers. Return the labels, level, signed difference, standard error, endpoints and whether you can distinguish the counts. Save six rows as `output/contrasts.csv`. Reject an absent label and a self-comparison. Reverse one valid pair: what must happen to the sign and interval width? Show one failed input and one passing check without breaking Render. Report individual intervals, not a joint guarantee for six tests.
+
+**Keep the budget fixed.** Choose 20 tracts by estimated renter count, then 20 by the lower endpoint of each tract’s 90% interval. Break ties by ascending GEOID. Save all 199 IDs with two membership flags in `output/invitations.csv`. Reconcile the overlap, entries and exits. Describe one tract that loses a visit. Who could challenge this penalty for imprecision? A lower endpoint is neither a minimum headcount nor a confidence bound for a rank.
+
 ## Critique: rewrite the recommendation · 15 minutes
 
 Write a **150-word data biography**. Identify the producer, period, geography, universe, margin and one omission. Explain how your estimate differs from a list of tenants. Would a precision cutoff direct outreach away from people whose housing is already hard to document? Propose a way to ask about organizing priorities without collecting home addresses. Mark one sentence for your poster’s data panel.
@@ -65,8 +79,8 @@ Write a **150-word data biography**. Identify the producer, period, geography, u
 
 ## Submit and keep · 10 minutes
 
-Restart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, full `output/intervals.csv`, biography, response and credits. Keep your editable project for [Lab 4](../lab04/index.qmd). Install `sf` in the Console before the next meeting.
+Restart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, intervals, contrasts and invitations CSVs, biography, response and credits. Keep your editable project for [Lab 4](../lab04/index.qmd). Install `sf` in the Console before the next meeting.
 
 - **Workflow (1):** the notebook renders from the documented path and exports a complete, readable table and chart.
-- **Check (1):** both comparisons use count margins, state the assumption and distinguish overlap from the difference test.
+- **Check (1):** six contrasts, guard tests, assumptions and a reconciled comparison of two 20-tract lists.
 - **Interpretation (1):** the biography revises the outreach claim and identifies a specific omission and poster sentence.

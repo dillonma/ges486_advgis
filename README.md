@@ -11,9 +11,9 @@ This is the reusable course base. [All ten labs](labs/index.qmd) have full instr
 - **Positron (optional):** If you already use [Positron for Quarto](https://positron.posit.co/quarto), you can use it for independent work. We teach, demonstrate and troubleshoot in RStudio Desktop, Source mode. You do not need to install a second editor.
 - **Instructor material:** keep solutions, keys and student work out of this public repository, including branches and commit history. Keep both lecture editions in the private teaching repository. The site build rejects presentations and links to them. None of the class projects require credentials.
 - **Housing sequence:** extract [Housing](labs/lab03/starter/) once. Render lab03.qmd (self-paced), lab04.qmd and lab05.qmd in order. Test the full Lab 2 export in `input/tracts.csv` and independent restarts. R packages: dplyr, ggplot2 and, from Lab 4, sf.
-- **Raster sequence:** open the same [Heat project](labs/lab07/starter/) both weeks. Use `source("R/get-scene.R")` once in the Console for the automated Landsat search and download. Both notebooks render offline. If you missed the first week, Lab 8 has a recovery raster.
+- **Raster sequence:** open the same [Heat project](labs/lab07/starter/) both weeks. Use `source("R/get-series.R")` and `paths <- get_series()` once in the Console for the automated Landsat search and download. Both notebooks render offline. If you missed the first week, Lab 8 has single-date and common-mask recovery rasters.
 
-- **Spatial analysis and print sequence:** open [Patterns](labs/lab09/starter/) once. Install sf and spdep (1.3-5 or later). Lab 9 reads Heat/output/heat-tracts.csv after you copy it to input/. Lab 10 reads output/patterns.gpkg. Both have independent offline entry points.
+- **Spatial analysis and print sequence:** open [Patterns](labs/lab09/starter/) once. Install sf, spdep (1.3-5 or later) and spatialreg. Lab 9 reads Heat/output/heat-tracts.csv after you copy it to input/. Lab 10 reads output/patterns.gpkg. Both have independent offline entry points.
 - **Poster studio:** [closing guide](project/studio.qmd), [worksheet](labs/lab01/starter/studio.qmd) and [rubric](project/index.qmd). Check both the draft and final handoffs. Students never need to publish work online.
 
 ## Build and check
@@ -27,6 +27,8 @@ python -m http.server 8000 --directory docs
 
 Open [the local preview](http://localhost:8000/). The build creates the student ZIPs from the `starter/` folders, stages only course content, renders Quarto, checks pages, local links and copies, then replaces the generated `docs/`. Do not hand-edit generated HTML or archives. Commit source, downloads and rendered output together. See [the review checklist](FLOWS.md).
 
+Labs 3–5 develop functions for uncertainty, spatial overlay and sensitivity. Starting in Lab 6, student notebooks provide inputs and checks, not complete procedures. Three Landsat dates feed a separate persistence analysis; the July table remains the fixed input for regression diagnostics. Lab 10 adds a companion graphic and export audit.
+
 [Labs 1 and 2](labs/index.qmd) now use record-level building coverage, keyed Census joins and programming for an organizing decision. For fresh Census requests use tidycensus only; keep the offline reference inputs. The [optional Overture route](labs/vertical-city/acquire.qmd) and [full network bonus](labs/network/index.qmd) have separate checks. The latter adds up to three points without changing the ten required labs or poster.
 
 Student projects are standalone. Extract each ZIP **outside** the course repository before testing. Render `lab01.qmd` and `poster.qmd` inside Portfolio, `lab02.qmd` inside Tenure and `vertical-city.qmd` inside VerticalCity. Close any open QGIS layers before rerunning the latter. The poster extension and its license are bundled. See [data preparation](data_prep/README.md) for the Overture and Census extracts.
@@ -37,7 +39,7 @@ When adding a lab, register its page in `_quarto.yml`, add its starter to `packe
 
 ## Branches and release
 
-1. Develop reusable labs on `main`. Before teaching, confirm the final exam slot and graduate grade thresholds, and check a lab computer.
+1. Develop reusable labs on `main`. Before teaching, confirm the final exam slot and check a lab computer.
 2. Create a teaching branch from the current base when you need a term-specific copy, for example `git switch -c terms/2028-spring main`. Keep announcements and dates on that branch. Bring general fixes back to `main` as focused changes. Leave past terms at their last taught state.
 3. Pages serves **one** branch and directory at a time. A new branch does not publish itself. Keep `main:/docs` as the publication source unless you intentionally choose a teaching branch. Verify the homepage and downloads after any switch. The course URL need not change.
 
