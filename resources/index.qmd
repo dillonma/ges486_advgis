@@ -1,6 +1,6 @@
 ---
 title: "Data & guides"
-subtitle: "Six RStudio projects for ten labs and one research poster"
+subtitle: "Six core RStudio projects and one optional network project"
 ---
 
 Download a project only when you start it. Extract the whole folder before opening the `.Rproj` file. Keep **Portfolio** all semester. When a later lab reuses a project, open your existing copy instead of extracting over your work.
@@ -9,12 +9,13 @@ Download a project only when you start it. Extract the whole folder before openi
 
 | Project | Open in RStudio | What to keep |
 |:--|:--|:--|
-| [Portfolio.zip](../downloads/Portfolio.zip) | [Lab 1](../labs/lab01/index.qmd) · `lab01.qmd`, then `poster.qmd` | Three Baltimore building samples, your poster, `_extensions/`, `figures/` and the later `studio.qmd` worksheet. |
-| [Tenure.zip](../downloads/Tenure.zip) | [Lab 2](../labs/lab02/index.qmd) · `lab02.qmd` | ACS counts, margins and your 199-row `output/tracts.csv`. Keep text IDs and unrounded shares. |
+| [Portfolio.zip](../downloads/Portfolio.zip) | [Lab 1](../labs/lab01/index.qmd) · `lab01.qmd`, then `poster.qmd` | Footprint and window tables, coverage plot, your poster, `_extensions/`, `figures/` and the later `studio.qmd` worksheet. |
+| [Tenure.zip](../downloads/Tenure.zip) | [Lab 2](../labs/lab02/index.qmd) · `lab02.qmd` | Query definition, both ACS tables, strategies.csv and your 199-row `output/tracts.csv`. Keep text IDs and unrounded shares. |
 | [Housing.zip](../downloads/Housing.zip) | [Lab 3](../labs/lab03/index.qmd), [4](../labs/lab04/index.qmd) and [5](../labs/lab05/index.qmd) · `lab03.qmd` through `lab05.qmd` | Intervals, boundaries, projection checks and three classifications. Keep the entire project together. |
-| [VerticalCity.zip](../downloads/VerticalCity.zip) | [Lab 6](../labs/vertical-city/index.qmd) · `vertical-city.qmd` | Building footprints, the four-layer GeoPackage, QGIS project, plan and oblique view. |
+| [VerticalCity.zip](../downloads/VerticalCity.zip) | [Lab 6](../labs/vertical-city/index.qmd) · `vertical-city.qmd` | [Download your own buildings](../labs/vertical-city/acquire.qmd) or use the archive. Keep the four-layer GeoPackage, QGIS project, plan and oblique view. |
 | [Heat.zip](../downloads/Heat.zip) | [Lab 7](../labs/lab07/index.qmd) and [8](../labs/lab08/index.qmd) · `lab07.qmd`, `lab08.qmd` | Landsat, impervious cover, zones, `output/surface.tif` and both summary tables. |
 | [Patterns.zip](../downloads/Patterns.zip) | [Lab 9](../labs/lab09/index.qmd) and [10](../labs/lab10/index.qmd) · `lab09.qmd`, `lab10.qmd` | Tracts, comparison table, GeoPackage, QGIS project and both versions of your map. |
+| [Network.zip](../downloads/Network.zip) | [Optional network lab](../labs/network/index.qmd) · `network.qmd` | Four-layer walking model, 18 scenarios, map and recommendation. |
 
 Each download includes a `data/README.md` with source information. Keep inputs unchanged, write new files to the specified folders and cite the original producers, not just the course.
 
@@ -27,6 +28,8 @@ In the **Console**, run only the lines for packages you need. Keep installation 
 ```r
 install.packages(c("knitr", "rmarkdown"))  # Lab 1
 install.packages(c("dplyr", "ggplot2"))  # Lab 2
+install.packages("tidycensus")           # Lab 2 live request only
+install.packages(c("sfnetworks", "igraph")) # Optional network lab
 install.packages("sf")                   # Lab 4
 install.packages(c("terra", "jsonlite")) # Lab 7
 install.packages("spdep")                # Lab 9

@@ -1,0 +1,60 @@
+---
+title: "Acquire your own Overture buildings"
+subtitle: "Lab 6 field guide · Two routes to the same Baltimore comparison"
+---
+
+[Get VerticalCity.zip](../../downloads/VerticalCity.zip){.primary-action} [Return to Lab 6](index.qmd){.next-action}
+
+You can complete the same assignment for the same credit with either route. Before choosing, predict which of the three windows would look most developed if a cartographer drew **only** buildings with a height. Would you expect the best-documented square to be the one with the most housing?
+
+## Route A: start with the archive
+
+Extract **VerticalCity**, then open `VerticalCity.Rproj` and `vertical-city.qmd` in RStudio Desktop, Source mode. Leave `use_download <- FALSE`. The notebook reads `data/buildings.geojson`. Read `data/README.md`, note the release and selection rule, and continue to the checks below. Nothing connects to the internet.
+
+## Route B: make the extract yourself
+
+Allow an extra 20–30 minutes. You need an internet connection and a local Python installation for the Overture transfer only. Work in the same RStudio project. **The spatial analysis is in R with sf.** Do not install software on a managed machine without permission.
+
+### Decide what to request
+
+Open `R/get-buildings.py` as text. Locate the [Overture buildings release](https://stac.overturemaps.org/2026-12-16.0/collections.parquet), the single Baltimore partition and the four bounds. Longitude comes first. The rectangle extends from −76.63 to −76.57 west longitude and 39.27 to 39.31 north latitude. It covers all three squares with room for buildings crossing an edge. It is a **retrieval area**, not the area you will analyze.
+
+We request whole `building` features, not `building_part`. Combining both can count the same structure twice. Look up [height, num_floors, is_underground and sources](https://docs.overturemaps.org/schema/reference/buildings/building/). Which would you need to separate a missing height from a building known only through a floor count?
+
+### Download once in the Terminal
+
+Open **Tools → Terminal → New Terminal**. Use the Terminal tab, not the R Console or a Quarto chunk. From the folder containing `VerticalCity.Rproj`, run these lines one at a time. If your Python launcher is `python3` or `py`, substitute that name in both lines.
+
+```bash
+python -m pip install overturemaps==2.2.1
+python R/get-buildings.py
+```
+
+The helper uses the [Overture Python client](https://docs.overturemaps.org/getting-data/overturemaps-py/) and Arrow to read only the named partition and requested fields. It will not start a global scan if the catalog is offline. Expect **43,203 candidate records** in `input/baltimore.geojson`. Do not rename a partial file. If the file already exists, inspect it rather than downloading twice.
+
+### Select the sample in R
+
+Switch to the **Console**. If needed install `sf`, `jsonlite` and `dplyr` once. Read the helper before running it:
+
+```r
+source("R/prepare-buildings.R")
+prepare_buildings()
+```
+
+The R function checks the release count, IDs, fields and coordinate reference system. It removes explicitly underground records, transforms the geometry to NAD83 / Maryland (EPSG:26985, metres) and assigns one point on each surface to a 600 m square. It keeps each selected polygon whole. It compares IDs, fields, square membership and footprint areas with the archive before writing `input/checked.gpkg`. Explain why these results would differ from counting every polygon that touches a square.
+
+Only after the check passes, change the first chunk in `vertical-city.qmd` to `use_download <- TRUE`. Save, restart R and render. Confirm that the HTML prints **input/checked.gpkg**. Keep that file with the project for offline grading. Leave the original archive intact. You may omit the large raw candidate file from your submission.
+
+## Check either route
+
+| Sample square | Footprints | Positive heights |
+|:--|--:|--:|
+| Downtown | 177 | 45 |
+| Harbor East | 96 | 23 |
+| Upper Fells Point | 1,851 | 43 |
+
+Check for unique IDs, valid polygons and no unassigned buildings. Compare these counts with your [Lab 1](../lab01/index.qmd) audit. Record your route, release, access date, selection rule and one check in your notebook. Distinguish a supplied height from a verified field measurement. Who might maintain a building whose footprint stays flat? What evidence would you need before using a skyline to make a claim about investment?
+
+**Recovery:** if installation, access, the release or a check fails, record the failed step and first useful message. Stop after ten minutes of troubleshooting. Set `use_download <- FALSE` and render again. Never substitute a newer release without documenting a separate comparison. The data service can change; your grade does not depend on its availability.
+
+Continue with [the Lab 6 coverage audit and QGIS workflow](index.qmd). Credit [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), release 2026-12-16.0, © OpenStreetMap contributors, including Microsoft Global ML Building Footprints, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

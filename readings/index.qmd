@@ -19,6 +19,8 @@ Read D’Ignazio and Klein, [What Gets Counted Counts](https://data-feminism.mit
 
 In [Lab 2](../labs/lab02/index.qmd), try replacing “renters” with “renter-occupied housing units.” What claim no longer follows? Decide which measure a tenant organization could actually use.
 
+Technical reference: [tidycensus and the ACS](https://walker-data.com/tidycensus/reference/get_acs.html). Inspect the fields and compare the units before writing your ranking function.
+
 ## Lab 3 · Uncertainty and place {#lab3}
 
 Read Spielman, Folch and Nagle, [Patterns and causes of uncertainty in the American Community Survey](https://europepmc.org/articles/PMC4232960).
@@ -42,6 +44,10 @@ Follow one tract through the [three legends](../labs/lab05/index.qmd). Who gave 
 Read Kwan, [Feminist Visualization: Re-envisioning GIS as a Method in Feminist Geographic Research](https://doi.org/10.1111/1467-8306.00309).
 
 In [The vertical city](../labs/vertical-city/index.qmd), point to a building obscured by the camera and an activity absent from the records. Which problem can a new viewpoint solve? Bring your working map to the first draft critique. There is no extra response for draft week.
+
+## Optional network lab {#network}
+
+Read the [sfnetworks routing example](https://cran.r-project.org/web/packages/sfnetworks/vignettes/sfn04_routing.html) alongside the [walking model](../labs/network/index.qmd). What route decision changes when a center closes before a care worker’s shift ends? Use your answer in the memo, not an additional reading response.
 
 ## Lab 7 · Measuring heat {#lab7}
 

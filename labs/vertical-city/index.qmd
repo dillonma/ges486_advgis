@@ -11,11 +11,15 @@ Downtown and Upper Fells Point have 45 and 43 supplied heights in our samples. O
 
 ![Downtown in QGIS. All footprints remain visible on the plan. Only buildings with a supplied height rise in the 3D view.](../../assets/qgis.jpg){fig-alt="QGIS with gray and teal building footprints, the Layers panel at left and a floating 3D view of the same Downtown sample."}
 
+## Choose your building data
+
+Use the supplied file or [acquire the Overture buildings yourself](acquire.qmd) **before** running the first chunk. Both routes carry equal credit. They use the same release, sample rule and four-layer export. The download guide includes a recovery path if the release expires.
+
 ## Prepare and inspect · 15 minutes
 
 **Work in two passes.** Start in R with the coverage audit and the two scenarios. Before switching programs, reopen the four layers and check the counts. In studio, make and save the plan first. Only then open the 3D view. If a driver fails, use the equivalent R view here rather than spending the session troubleshooting graphics.
 
-Extract the project and open `VerticalCity.Rproj` in RStudio Desktop, **Source** mode. Install `sf`, `dplyr`, `knitr` and `rmarkdown` once if needed. Open `vertical-city.qmd`. Read `data/README.md`, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:
+Extract the project and open `VerticalCity.Rproj` in RStudio Desktop, **Source** mode. For the optional download, follow the [acquisition guide](acquire.qmd) first. Install `sf`, `dplyr`, `knitr` and `rmarkdown` once if needed. Open `vertical-city.qmd`. Read `data/README.md`, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:
 
 ```r
 nrow(b)
@@ -26,7 +30,7 @@ Run the coverage chunk. In [Lab 4](../lab04/index.qmd) you assigned the centers 
 
 1. Inspect the [Overture schema](https://docs.overturemaps.org/schema/reference/buildings/building/). A building is not necessarily a home or a parcel. Heights can come from a different provider than the footprint.
 2. Read `R/windows.R`. The workflow transforms WGS84 coordinates to NAD83 / Maryland (EPSG:26985) and assigns one interior point per footprint to an equal-size square. Explain why counting every polygon intersection could double-count a building.
-3. Verify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from [Lab 1](../lab01/index.qmd). Which heights might be modelled?
+3. Record your data path and verify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from [Lab 1](../lab01/index.qmd). Which heights might be modelled?
 
 ## Test the assumption · 15 minutes
 

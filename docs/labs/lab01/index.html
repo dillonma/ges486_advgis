@@ -177,6 +177,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#before-class" id="toc-before-class" class="nav-link active" data-scroll-target="#before-class">Before class</a></li>
   <li><a href="#open-the-project-10-minutes" id="toc-open-the-project-10-minutes" class="nav-link" data-scroll-target="#open-the-project-10-minutes">Open the project · 10 minutes</a></li>
   <li><a href="#read-the-three-rows-20-minutes" id="toc-read-the-three-rows-20-minutes" class="nav-link" data-scroll-target="#read-the-three-rows-20-minutes">Read the three rows · 20 minutes</a></li>
+  <li><a href="#audit-the-footprints-independent-work" id="toc-audit-the-footprints-independent-work" class="nav-link" data-scroll-target="#audit-the-footprints-independent-work">Audit the footprints · independent work</a></li>
   <li><a href="#render-and-break-something-15-minutes" id="toc-render-and-break-something-15-minutes" class="nav-link" data-scroll-target="#render-and-break-something-15-minutes">Render and break something · 15 minutes</a></li>
   <li><a href="#give-your-poster-a-question-25-minutes" id="toc-give-your-poster-a-question-25-minutes" class="nav-link" data-scroll-target="#give-your-poster-a-question-25-minutes">Give your poster a question · 25 minutes</a></li>
   <li><a href="#submit-5-minutes" id="toc-submit-5-minutes" class="nav-link" data-scroll-target="#submit-5-minutes">Submit · 5 minutes</a></li>
@@ -242,14 +243,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>Downtown, Harbor East and Upper Fells Point, from left to right. Teal marks supplied heights. Gray marks footprints without a height. North is up.</figcaption>
 </figure>
 </div>
-<p><strong>Your turn.</strong> Replace <code>NA_real_</code> in the last chunk with a calculation using the two relevant columns. Compute a percentage for each row, not one percentage for the entire table. Check that your results lie between 0 and 100. Compare two windows using both counts and shares. Would a blank entry tell you whether anyone lives there?</p>
+<p><strong>Your turn.</strong> Replace <code>NA_real_</code> in the comparison chunk with a calculation using the two relevant columns. Compute a percentage for each row, not one percentage for the entire table. Check that your results lie between 0 and 100. Compare two windows using both counts and shares. Would a blank entry tell you whether anyone lives there?</p>
+</section>
+<section id="audit-the-footprints-independent-work" class="level2">
+<h2 data-anchor-id="audit-the-footprints-independent-work">Audit the footprints · independent work</h2>
+<p>Allow <strong>2–3 hours outside class</strong> for the audit, figure, interpretation and poster revision. A mapper says the skyline is representative because almost the same number of buildings rise in two squares. Decide what evidence would change your mind before running the next chunk.</p>
+<section id="move-between-two-units" class="level3">
+<h3 data-anchor-id="move-between-two-units">Move between two units</h3>
+<p>Read <code>data/footprints.csv</code> beside <code>data/windows.csv</code>. One file has a row for each mapped building ID, the other a row for each square. Look at <code>head()</code>, <code>names()</code> and <code>str()</code> before using either. In the Console try:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> footprints<span class="sc">$</span>height_m</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>h[<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(h) <span class="sc">&amp;</span> h <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(keep)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>footprints[keep, <span class="fu">c</span>(<span class="st">"window"</span>, <span class="st">"height_m"</span>)] <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The brackets select positions in a vector, or rows and columns around a comma in a table. The exclamation mark means “not,” and both tests around <code>&amp;</code> must hold. Why does <code>h != NA</code> fail? Compare <code>mean(h)</code> with <code>mean(h[keep])</code>. Report <strong>n, mean, median and range in metres</strong> for supplied positive heights. Which buildings get a vote in that mean?</p>
+<p>Use <code>ifelse(keep, "Supplied", "Unknown")</code> to label each row. Cross-tabulate the labels with the square name. Reconcile all three counts and totals against the first file by <strong>name</strong>, not by position. Write one check with <code>stopifnot()</code> that would catch a missing record. Try it on a copy with one row removed, then restore the valid input. Leave only working code in the render.</p>
+</section>
+<section id="choose-what-to-weight" class="level3">
+<h3 data-anchor-id="choose-what-to-weight">Choose what to weight</h3>
+<p>Compare the pooled percentage with the mean of the three unrounded window percentages. Name the unit you give equal weight in each calculation. Which answers a question about a randomly selected mapped footprint? Which answers a question about a randomly selected study square? Neither sample was drawn to represent Baltimore.</p>
+<p>Make a figure <strong>without copying a finished chart</strong>. Look up <code>?barplot</code> or <code>?plot</code> in the Console. Show all three coverage percentages on a common 0–100 scale, identify each square, label the unit and write a caption with denominators and source. Explain why the figure would mislead a tenants’ group if you labeled it “occupied buildings.” Name one kind of work that keeps these buildings habitable and propose a way to learn about it without identifying residents.</p>
+</section>
 </section>
 <section id="render-and-break-something-15-minutes" class="level2">
 <h2 data-anchor-id="render-and-break-something-15-minutes">Render and break something · 15 minutes</h2>
 <ol type="1">
 <li>Replace the author and write your interpretation. Save. Use <strong>Render</strong> to produce <code>lab01.html</code>. Open it outside RStudio.</li>
 <li>Change the input path from <code>windows.csv</code> to <code>window.csv</code> and render again. Read the first useful error with a partner. Restore the correct path.</li>
-<li>Restart R and render without running code in the Console first. If it fails, look for an object you created interactively but never defined in the document.</li>
+<li>Restart R and render without running code in the Console first. Record the failed line, first useful error, diagnosis and repair in prose. If the render depends on a Console object, define it in the document.</li>
 </ol>
 <p><a href="https://quarto.org/docs/get-started/hello/rstudio.html">Quarto’s RStudio tutorial</a> and <a href="https://docs.posit.co/ide/user/ide/guide/code/projects.html">Posit’s project guide</a> show these controls.</p>
 </section>
@@ -263,9 +284,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-anchor-id="submit-5-minutes">Submit · 5 minutes</h2>
 <p>Zip the project folder with both source files, data, extension, rendered HTML and poster PDF. Include your short response to this week’s reading in the notebook. Keep your editable copy for the <a href="../../project/index.html">next milestone</a>.</p>
 <ul>
-<li><strong>1 point:</strong> the notebook renders in a fresh session using a relative path.</li>
-<li><strong>1 point:</strong> your two-window comparison uses correct denominators and distinguishes missing data from absence.</li>
-<li><strong>1 point:</strong> your poster renders and identifies a question, audience and data limitation.</li>
+<li><strong>Workflow · 1:</strong> both files load by relative path, the notebook renders independently, and your figure and debugging note are legible.</li>
+<li><strong>Check · 1:</strong> reconcile the record counts, describe positive heights and explain both weighting choices with the correct denominators.</li>
+<li><strong>Interpretation · 1:</strong> compare two windows without inferring vacancy, identify missing labor or knowledge, and render a poster question with an audience and a data limitation.</li>
 </ul>
 <p><strong>Data:</strong> <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>, release 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints under ODbL 1.0.</p>
 

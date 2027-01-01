@@ -176,9 +176,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#encounter-choose-a-tract" id="toc-encounter-choose-a-tract" class="nav-link active" data-scroll-target="#encounter-choose-a-tract">Encounter: choose a tract</a></li>
   <li><a href="#demonstrate-rebuild-the-comparison" id="toc-demonstrate-rebuild-the-comparison" class="nav-link" data-scroll-target="#demonstrate-rebuild-the-comparison">Demonstrate: rebuild the comparison</a></li>
+  <li><a href="#allocate-20-teams" id="toc-allocate-20-teams" class="nav-link" data-scroll-target="#allocate-20-teams">Allocate 20 teams</a></li>
   <li><a href="#critique-revise-your-claim" id="toc-critique-revise-your-claim" class="nav-link" data-scroll-target="#critique-revise-your-claim">Critique: revise your claim</a></li>
   <li><a href="#submit-and-keep-a-copy" id="toc-submit-and-keep-a-copy" class="nav-link" data-scroll-target="#submit-and-keep-a-copy">Submit and keep a copy</a></li>
-  <li><a href="#optional-trace-the-download" id="toc-optional-trace-the-download" class="nav-link" data-scroll-target="#optional-trace-the-download">Optional: trace the download</a></li>
   </ul>
 </nav>
     </div>
@@ -247,6 +247,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="demonstrate-rebuild-the-comparison" class="level2">
 <h2 data-anchor-id="demonstrate-rebuild-the-comparison">Demonstrate: rebuild the comparison</h2>
 <p>Extract <strong>Tenure</strong> and open <code>Tenure.Rproj</code>, then <code>lab02.qmd</code> in RStudio Desktop, <strong>Source</strong> mode. Use R 4.1 or later. If needed, run <code>install.packages(c("dplyr", "ggplot2"))</code> once in the Console. You also need knitr and rmarkdown from <a href="../../labs/lab01/index.html">Lab 1</a>. The data are included. You can finish the entire assignment without an API key.</p>
+<section id="acquire-or-recover-the-records" class="level3">
+<h3 data-anchor-id="acquire-or-recover-the-records">Acquire or recover the records</h3>
+<p>Plan <strong>4–5 independent hours</strong>, including the allocation experiment. You can submit the same analysis with either route. Open <code>R/acquire.R</code> and locate the geography, state, county, five-year survey, ending year and named variables. Describe what changing county 510 to a different county would do to the join. Explain why the two median fields cannot identify a particular tenant’s rent burden.</p>
+<ul>
+<li><strong>Live route:</strong> install <a href="https://walker-data.com/tidycensus/articles/basic-usage.html">tidycensus</a> privately in the Console. With a <a href="https://api.census.gov/data/key_signup.html">Census key</a> already configured outside this project, run <code>source("R/acquire.R")</code> and <code>save_query()</code> once in the Console. Never type, print or project a key during class. This stages verified B25003 counts plus median monthly gross rent and annual household income in <code>output/acs.csv</code>. Keep that file for offline rendering. Do not call the API in a notebook chunk.</li>
+<li><strong>Archive route:</strong> if a key, connection or matching vintage is unavailable, use the two supplied tables. Cite the archive and explain the check you would perform after a live request. No credit is lost. The archive has no dollar medians. Do not invent them.</li>
+</ul>
+<p>Either way, use the common tenure fields for the comparison. Inspect <code>data/context.csv</code>, which aggregates the class population data to the same tract IDs in a different order. Residents, occupied units and rent-paying households are different universes.</p>
+</section>
 <section id="check-the-records" class="level3">
 <h3 data-anchor-id="check-the-records">Check the records</h3>
 <p>Read <code>data/README.md</code> alongside the <a href="https://api.census.gov/data/2024/acs/acs5/groups/B25003.html">Census field definitions</a>. Identify the universe, the set of units eligible for this table, and distinguish it from the geography of a row. The estimates refer to housing units, not people. Run the setup and import chunks, then add checks such as:</p>
@@ -289,6 +298,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 </section>
 </section>
+<section id="allocate-20-teams" class="level2">
+<h2 data-anchor-id="allocate-20-teams">Allocate 20 teams</h2>
+<p>Now a union has 20 teams and can assign one to each selected tract. An organizer argues for concentrating on the largest inventories of renter-occupied units. Another wants places where renters make up the largest share of occupied units. Keep the number of teams fixed. Do not assume a team visits every door.</p>
+<ol type="1">
+<li><strong>Join by key.</strong> Verify uniqueness and use <code>anti_join()</code> in both directions before a <code>left_join(..., by = "GEOID")</code>. Confirm row count and resident total after joining. Check what would happen with <code>cbind()</code> on these files. Never use the population field as the tenure denominator.</li>
+<li><strong>Write a reusable function.</strong> Give it a table, a column name and a team budget. Exclude undefined shares from both lists. Sort descending by the unrounded column, then ascending by full GEOID to break ties. Try the pattern below with a budget of three. Validate that invalid budgets fail rather than silently returning fewer tracts.</li>
+<li><strong>Compare.</strong> For 20 teams, report both lists, IDs in common and IDs unique to each. Stack the two labeled selections with <code>bind_rows()</code>. Use <code>group_by()</code> and <code>summarise()</code> to report tracts, renter units, occupied units, residents and the pooled renter share for each strategy. Do not add totals across the two lists. Why is the mean of tract shares a different statistic?</li>
+<li><strong>Try another budget.</strong> Use base R’s <code>lapply()</code> or, if you install purrr, <code>purrr::map()</code> to rerun both rules at 10, 20 and 30 teams. Save one row per strategy and budget to <code>output/strategies.csv</code>. Check one result by hand or with a second calculation. Report a specific tract that switches eligibility and the assumption that made it switch.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>choose_tracts <span class="ot">&lt;-</span> <span class="cf">function</span>(data, field, k) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  eligible <span class="ot">&lt;-</span> <span class="fu">filter</span>(data, <span class="sc">!</span><span class="fu">is.na</span>(pct))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Add a guard for k here. Use stopifnot() or stop().</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  eligible <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(.data[[field]]), GEOID) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_head</span>(<span class="at">n =</span> k)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A quoted name such as <code>"renter"</code> selects a column through <code>.data[[field]]</code>. A function returns the last expression it evaluates. Start with one call. Only iterate once the small case works. See <a href="https://r4ds.hadley.nz/functions.html">writing functions</a> and <a href="https://r4ds.hadley.nz/iteration.html">iteration</a>.</p>
+<p><strong>Decision memo, 150–200 words.</strong> Recommend a rule or reject both for a stated reason. Support the decision with the overlap and an estimate from each list. Explain how landlord concentration, shift work or unpaid care could change the geography of actual contact. Name evidence the union could collect with consent before sending volunteers. Treat ranks as provisional point estimates, not tests of differences.</p>
+</section>
 <section id="critique-revise-your-claim" class="level2">
 <h2 data-anchor-id="critique-revise-your-claim">Critique: revise your claim</h2>
 <p>Consider an apartment occupied without rent, with its owner living elsewhere. Where does the <a href="https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf">ACS tenure definition</a> put it? What happens to a vacant apartment or a bed in group quarters? Revise the sentence “97.4% of people in tract 402 pay rent and face eviction.” Identify each claim the table cannot support.</p>
@@ -304,7 +332,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="submit-and-keep-a-copy" class="level2">
 <h2 data-anchor-id="submit-and-keep-a-copy">Submit and keep a copy</h2>
 <p>Export the full <code>city</code> table to <code>output/tracts.csv</code> using <code>write.csv()</code> with <code>row.names = FALSE</code>. Read the file back with the same <code>colClasses</code>. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.</p>
-<p>Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for <a href="../../labs/lab03/index.html">Lab 3</a>. A count’s margin of error is in housing units. It does not become a margin in percentage points.</p>
+<p>Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary, R folder and both exports. If you used the live route, include <code>output/acs.csv</code> too. Retain your editable copy for <a href="../../labs/lab03/index.html">Lab 3</a>. A count’s margin of error is in housing units. It does not become a margin in percentage points.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -319,31 +347,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Workflow · 1</td>
-<td style="text-align: left;">A portable render, two labeled charts and a complete table that can be read back.</td>
+<td style="text-align: left;">Document the query or recovery, render both charts, reuse a ranking function and include both CSV exports.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Check · 1</td>
-<td style="text-align: left;">Unique text keys, a defensible zero rule and a second tract comparison.</td>
+<td style="text-align: left;">Audit keys in both directions, preserve the undefined share, test a second pair and verify budgets, overlap and pooled shares.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Interpretation · 1</td>
-<td style="text-align: left;">A caption, outreach decision, missing relationship and revised sentence for your poster.</td>
+<td style="text-align: left;">Revise the caption, defend an outreach decision with evidence in your memo and state a limit for your poster.</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="optional-trace-the-download" class="level2">
-<h2 data-anchor-id="optional-trace-the-download">Optional: trace the download</h2>
-<p>The <a href="https://github.com/dillonma/ges486_advgis/blob/main/data_prep/tenure.R">course extraction script</a> reads the Census summary file without a key. If you already have a Census key configured privately, use <a href="https://walker-data.com/tidycensus/reference/get_acs.html">Walker’s get_acs() guide</a> to compare the same fields. Run this separately, not during projection or in your submitted notebook. The live query is not graded.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>api_check <span class="ot">&lt;-</span> tidycensus<span class="sc">::</span><span class="fu">get_acs</span>(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">geography =</span> <span class="st">"tract"</span>, <span class="at">state =</span> <span class="st">"24"</span>, <span class="at">county =</span> <span class="st">"510"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(<span class="at">occupied =</span> <span class="st">"B25003_001"</span>, <span class="at">owner =</span> <span class="st">"B25003_002"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">renter =</span> <span class="st">"B25003_003"</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">year =</span> <span class="dv">2024</span>, <span class="at">survey =</span> <span class="st">"acs5"</span>, <span class="at">output =</span> <span class="st">"wide"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometry =</span> <span class="cn">FALSE</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">setequal</span>(api_check<span class="sc">$</span>GEOID, housing<span class="sc">$</span>GEOID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use the supplied CSV for submission. Never paste a key into code, screenshots or files you share.</p>
+<p>Keep the original eight columns plus unrounded <code>pct</code> in <code>tracts.csv</code>. Save joined context and strategy labels separately. Never include a key, history or environment file in your submission.</p>
 
 
 </section>

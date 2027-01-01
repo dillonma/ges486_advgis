@@ -5,6 +5,7 @@ format:
   html:
     embed-resources: true
     toc: true
+editor: source
 ---
 
 ## What can we count?
@@ -37,6 +38,44 @@ windows
 ```
 
 Which two squares would look most different if a map omitted every missing height? Include both denominators. Explain why a missing height is not an empty property.
+
+## Check a second file
+
+Before running: what would make the two skylines equally representative?
+
+```{r}
+footprints <- read.csv("data/footprints.csv")
+str(footprints)
+h <- footprints$height_m
+keep <- !is.na(h) & h > 0
+head(h[keep])
+stopifnot(!anyDuplicated(footprints$id))
+# Check the overall row count against total. Test on a disposable copy.
+# Make a label with ifelse(). Cross-tabulate window by label with table().
+# Match each row by window name. Do both files agree in every square?
+```
+
+What does an unknown height mean? Explain what happens when you compare a value to NA with == rather than using is.na().
+
+```{r}
+mean(h)
+# Report sample size, mean, median and range for h[keep], with units.
+# Compare mean(windows$percent) with 100 * known / total.
+```
+
+Who or what receives equal weight in each answer? Which decision could each support?
+
+## Draw and debug
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+# Build your own three-window coverage figure. Replace this comment with code.
+```
+
+Caption: describe the comparison, denominators and source. Name a kind of work that the recorded heights cannot describe and a way to study it safely.
+
+Debugging log: failed line, error, diagnosis, repair and evidence that the repair worked.
 
 ## My project
 

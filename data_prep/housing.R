@@ -1,14 +1,9 @@
-# Rscript data_prep/housing.R [local TIGER/Line MD tract ZIP]
-# Stage recovery inputs in a NEW directory. Inspect them before copying.
+# Rscript data_prep/housing.R
 suppressPackageStartupMessages(library(sf))
-args <- commandArgs(trailingOnly = TRUE)
-src <- if (length(args)) args[1] else tempfile(fileext = ".zip")
-if (!length(args)) download.file(
-  "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip", src, mode="wb")
+source("data_prep/geography.R")
 out <- tempfile("Housing-", tmpdir = getwd())
 stopifnot(dir.create(out))
-md <- st_read(paste0("/vsizip/", normalizePath(src, winslash = "/")), quiet = TRUE)
-tracts <- md[md$STATEFP == "24" & md$COUNTYFP == "510", c("GEOID", "NAME")]
+tracts <- tract_layer()
 names(tracts)[names(tracts) == "NAME"] <- "tr_name"
 tracts <- tracts[order(tracts$GEOID), ]
 d <- read.csv("labs/lab02/starter/data/tenure.csv", colClasses=c(GEOID="character", tract="character"))

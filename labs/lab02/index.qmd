@@ -28,6 +28,15 @@ Source: U.S. Census Bureau, [2020–2024 American Community Survey (ACS), table 
 
 Extract **Tenure** and open `Tenure.Rproj`, then `lab02.qmd` in RStudio Desktop, **Source** mode. Use R 4.1 or later. If needed, run `install.packages(c("dplyr", "ggplot2"))` once in the Console. You also need knitr and rmarkdown from [Lab 1](../lab01/index.qmd). The data are included. You can finish the entire assignment without an API key.
 
+### Acquire or recover the records
+
+Plan **4–5 independent hours**, including the allocation experiment. You can submit the same analysis with either route. Open `R/acquire.R` and locate the geography, state, county, five-year survey, ending year and named variables. Describe what changing county 510 to a different county would do to the join. Explain why the two median fields cannot identify a particular tenant’s rent burden.
+
+- **Live route:** install [tidycensus](https://walker-data.com/tidycensus/articles/basic-usage.html) privately in the Console. With a [Census key](https://api.census.gov/data/key_signup.html) already configured outside this project, run `source("R/acquire.R")` and `save_query()` once in the Console. Never type, print or project a key during class. This stages verified B25003 counts plus median monthly gross rent and annual household income in `output/acs.csv`. Keep that file for offline rendering. Do not call the API in a notebook chunk.
+- **Archive route:** if a key, connection or matching vintage is unavailable, use the two supplied tables. Cite the archive and explain the check you would perform after a live request. No credit is lost. The archive has no dollar medians. Do not invent them.
+
+Either way, use the common tenure fields for the comparison. Inspect `data/context.csv`, which aggregates the class population data to the same tract IDs in a different order. Residents, occupied units and rent-paying households are different universes.
+
 ### Check the records
 
 Read `data/README.md` alongside the [Census field definitions](https://api.census.gov/data/2024/acs/acs5/groups/B25003.html). Identify the universe, the set of units eligible for this table, and distinguish it from the geography of a row. The estimates refer to housing units, not people. Run the setup and import chunks, then add checks such as:
@@ -81,6 +90,29 @@ ggplot(pair, aes(tract, renter)) +
 2. Compare your charts with `ggplot(pair, aes(tract)) + geom_bar()`. Why do two bars of height one appear? See the [ggplot2 distinction between counting and plotting values](https://ggplot2.tidyverse.org/reference/geom_bar.html).
 3. Write a caption naming the source, period, table, geography, denominator and one unsupported inference. Describe the estimates without claiming a statistically significant difference.
 
+## Allocate 20 teams
+
+Now a union has 20 teams and can assign one to each selected tract. An organizer argues for concentrating on the largest inventories of renter-occupied units. Another wants places where renters make up the largest share of occupied units. Keep the number of teams fixed. Do not assume a team visits every door.
+
+1. **Join by key.** Verify uniqueness and use `anti_join()` in both directions before a `left_join(..., by = "GEOID")`. Confirm row count and resident total after joining. Check what would happen with `cbind()` on these files. Never use the population field as the tenure denominator.
+2. **Write a reusable function.** Give it a table, a column name and a team budget. Exclude undefined shares from both lists. Sort descending by the unrounded column, then ascending by full GEOID to break ties. Try the pattern below with a budget of three. Validate that invalid budgets fail rather than silently returning fewer tracts.
+3. **Compare.** For 20 teams, report both lists, IDs in common and IDs unique to each. Stack the two labeled selections with `bind_rows()`. Use `group_by()` and `summarise()` to report tracts, renter units, occupied units, residents and the pooled renter share for each strategy. Do not add totals across the two lists. Why is the mean of tract shares a different statistic?
+4. **Try another budget.** Use base R’s `lapply()` or, if you install purrr, `purrr::map()` to rerun both rules at 10, 20 and 30 teams. Save one row per strategy and budget to `output/strategies.csv`. Check one result by hand or with a second calculation. Report a specific tract that switches eligibility and the assumption that made it switch.
+
+```r
+choose_tracts <- function(data, field, k) {
+  eligible <- filter(data, !is.na(pct))
+  # Add a guard for k here. Use stopifnot() or stop().
+  eligible |>
+    arrange(desc(.data[[field]]), GEOID) |>
+    slice_head(n = k)
+}
+```
+
+A quoted name such as `"renter"` selects a column through `.data[[field]]`. A function returns the last expression it evaluates. Start with one call. Only iterate once the small case works. See [writing functions](https://r4ds.hadley.nz/functions.html) and [iteration](https://r4ds.hadley.nz/iteration.html).
+
+**Decision memo, 150–200 words.** Recommend a rule or reject both for a stated reason. Support the decision with the overlap and an estimate from each list. Explain how landlord concentration, shift work or unpaid care could change the geography of actual contact. Name evidence the union could collect with consent before sending volunteers. Treat ranks as provisional point estimates, not tests of differences.
+
 ## Critique: revise your claim
 
 Consider an apartment occupied without rent, with its owner living elsewhere. Where does the [ACS tenure definition](https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf) put it? What happens to a vacant apartment or a bed in group quarters? Revise the sentence “97.4% of people in tract 402 pay rent and face eviction.” Identify each claim the table cannot support.
@@ -101,27 +133,12 @@ For your [poster](../../project/index.qmd), finish: “I count ___ among ___. Th
 
 Export the full `city` table to `output/tracts.csv` using `write.csv()` with `row.names = FALSE`. Read the file back with the same `colClasses`. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.
 
-Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for [Lab 3](../lab03/index.qmd). A count’s margin of error is in housing units. It does not become a margin in percentage points.
+Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary, R folder and both exports. If you used the live route, include `output/acs.csv` too. Retain your editable copy for [Lab 3](../lab03/index.qmd). A count’s margin of error is in housing units. It does not become a margin in percentage points.
 
 | Point | What to show |
 |:--|:--|
-| Workflow · 1 | A portable render, two labeled charts and a complete table that can be read back. |
-| Check · 1 | Unique text keys, a defensible zero rule and a second tract comparison. |
-| Interpretation · 1 | A caption, outreach decision, missing relationship and revised sentence for your poster. |
+| Workflow · 1 | Document the query or recovery, render both charts, reuse a ranking function and include both CSV exports. |
+| Check · 1 | Audit keys in both directions, preserve the undefined share, test a second pair and verify budgets, overlap and pooled shares. |
+| Interpretation · 1 | Revise the caption, defend an outreach decision with evidence in your memo and state a limit for your poster. |
 
-## Optional: trace the download
-
-The [course extraction script](https://github.com/dillonma/ges486_advgis/blob/main/data_prep/tenure.R) reads the Census summary file without a key. If you already have a Census key configured privately, use [Walker’s get_acs() guide](https://walker-data.com/tidycensus/reference/get_acs.html) to compare the same fields. Run this separately, not during projection or in your submitted notebook. The live query is not graded.
-
-```r
-api_check <- tidycensus::get_acs(
-  geography = "tract", state = "24", county = "510",
-  variables = c(occupied = "B25003_001", owner = "B25003_002",
-                renter = "B25003_003"),
-  year = 2024, survey = "acs5", output = "wide",
-  geometry = FALSE
-)
-setequal(api_check$GEOID, housing$GEOID)
-```
-
-Use the supplied CSV for submission. Never paste a key into code, screenshots or files you share.
+Keep the original eight columns plus unrounded `pct` in `tracts.csv`. Save joined context and strategy labels separately. Never include a key, history or environment file in your submission.

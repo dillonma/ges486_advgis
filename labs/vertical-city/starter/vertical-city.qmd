@@ -19,13 +19,18 @@ library(sf)
 library(dplyr)
 source("R/windows.R")
 source("R/oblique.R")
-b <- st_read("data/buildings.geojson", quiet = TRUE) |>
+use_download <- FALSE  # TRUE only after prepare_buildings() passes
+building_file <- if (use_download) "input/checked.gpkg" else "data/buildings.geojson"
+print(building_file)
+b <- st_read(building_file, quiet = TRUE) |>
   st_transform(26985)
 stopifnot(!anyDuplicated(b$id), all(st_is_valid(b)))
 squares <- make_windows()
 b$window <- assign_window(b, squares)
 stopifnot(!anyNA(b$window))
 ```
+
+Which path did you use? Record source, release, access date, selection rule and one check. Compare the raw rectangle with the final three windows if you downloaded it yourself.
 
 ## A coverage audit
 

@@ -56,10 +56,12 @@ for path in ROOT.rglob("*"):
     if path.relative_to(ROOT).parts[0] not in {".git", "docs", ".quarto"} and path.is_file():
         check_release(path.relative_to(ROOT))
 
-packets = {"Portfolio":"lab01", "Tenure":"lab02", "Housing":"lab03", "VerticalCity":"vertical-city", "Heat":"lab07", "Patterns":"lab09"}
+packets = {"Portfolio":"lab01", "Tenure":"lab02", "Housing":"lab03", "VerticalCity":"vertical-city", "Heat":"lab07", "Patterns":"lab09", "Network":"network"}
 Path("downloads").mkdir(exist_ok=True)
 for name, lab in packets.items():
     source = Path("labs", lab, "starter")
+    if name == "Network":
+        assert all((source / f).is_file() for f in ("network.qmd","Network.Rproj","data/walk.gpkg"))
     if name == "Patterns":
         assert not list((source / "input").glob("*.csv")), "Do not package student inputs"
         assert all((source / f).is_file() for f in ("R/prepare.R","lab09.qmd","lab10.qmd","data/restart.csv","data/tracts.gpkg"))
@@ -71,7 +73,9 @@ for name, lab in packets.items():
             rel = f.relative_to(source)
             if not f.is_file() or any(p.startswith(".") for p in rel.parts):
                 continue
-            if f.suffix not in {".Rproj",".qmd",".md",".csv",".geojson",".yml",".lua",".typ",".json",".R",".gpkg",".tif"} and f.name != "LICENSE":
+            if rel.parts[0] == "input" and f.name != "README.md":
+                raise ValueError(f"Do not ship local inputs: {rel}")
+            if f.suffix not in {".Rproj",".qmd",".md",".csv",".geojson",".yml",".lua",".typ",".json",".R",".gpkg",".tif"} and f.name != "LICENSE" and rel.as_posix() != "R/get-buildings.py":
                 continue
             if rel.parts[0] == "output" or "_files" in str(rel):
                 continue
@@ -100,13 +104,13 @@ with tempfile.TemporaryDirectory() as tmp:
                 raise ValueError(f"Unexpected download: {path}")
             with ZipFile(path) as z:
                 for entry in z.namelist():
-                    check_release(entry, z.read(entry).decode() if entry.endswith((".md", ".qmd", ".R")) else None)
+                    check_release(entry, z.read(entry).decode() if entry.endswith((".md", ".qmd", ".R", ".py")) else None)
     for p in ["index.html","syllabus/index.html","labs/index.html","project/index.html",
               "schedule/index.html","readings/index.html","resources/index.html",
               "assets/source-sans-pro-regular.woff","assets/source-sans-pro-semibold.woff",
               "labs/lab01/index.html","labs/lab02/index.html",
               "labs/lab03/index.html","labs/lab04/index.html","labs/lab05/index.html",
-              "labs/vertical-city/index.html","labs/lab07/index.html","labs/lab08/index.html",
+              "labs/vertical-city/index.html","labs/vertical-city/acquire.html","labs/network/index.html","labs/lab07/index.html","labs/lab08/index.html",
               "labs/lab09/index.html","labs/lab10/index.html","project/studio.html","search.json"]:
         assert (site/p).is_file(), p
     for name in packets:

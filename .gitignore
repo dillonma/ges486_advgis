@@ -24,3 +24,6 @@
 **/starter/*.qgs
 **/starter/*.qgz~
 __pycache__/
+/Tenure-*/
+/Network-stage/
+/labs/vertical-city/starter/input/

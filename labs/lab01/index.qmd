@@ -41,13 +41,39 @@ Each square is 600 m on a side. A footprint is assigned by a point inside it, so
 
 ![Downtown, Harbor East and Upper Fells Point, from left to right. Teal marks supplied heights. Gray marks footprints without a height. North is up.](../../assets/windows.png){fig-alt="Three equal squares contain 177, 96 and 1,851 footprints. The last contains many more small, gray footprints."}
 
-**Your turn.** Replace `NA_real_` in the last chunk with a calculation using the two relevant columns. Compute a percentage for each row, not one percentage for the entire table. Check that your results lie between 0 and 100. Compare two windows using both counts and shares. Would a blank entry tell you whether anyone lives there?
+**Your turn.** Replace `NA_real_` in the comparison chunk with a calculation using the two relevant columns. Compute a percentage for each row, not one percentage for the entire table. Check that your results lie between 0 and 100. Compare two windows using both counts and shares. Would a blank entry tell you whether anyone lives there?
+
+## Audit the footprints · independent work
+
+Allow **2–3 hours outside class** for the audit, figure, interpretation and poster revision. A mapper says the skyline is representative because almost the same number of buildings rise in two squares. Decide what evidence would change your mind before running the next chunk.
+
+### Move between two units
+
+Read `data/footprints.csv` beside `data/windows.csv`. One file has a row for each mapped building ID, the other a row for each square. Look at `head()`, `names()` and `str()` before using either. In the Console try:
+
+```r
+h <- footprints$height_m
+h[1:8]
+keep <- !is.na(h) & h > 0
+table(keep)
+footprints[keep, c("window", "height_m")] |> head()
+```
+
+The brackets select positions in a vector, or rows and columns around a comma in a table. The exclamation mark means “not,” and both tests around `&` must hold. Why does `h != NA` fail? Compare `mean(h)` with `mean(h[keep])`. Report **n, mean, median and range in metres** for supplied positive heights. Which buildings get a vote in that mean?
+
+Use `ifelse(keep, "Supplied", "Unknown")` to label each row. Cross-tabulate the labels with the square name. Reconcile all three counts and totals against the first file by **name**, not by position. Write one check with `stopifnot()` that would catch a missing record. Try it on a copy with one row removed, then restore the valid input. Leave only working code in the render.
+
+### Choose what to weight
+
+Compare the pooled percentage with the mean of the three unrounded window percentages. Name the unit you give equal weight in each calculation. Which answers a question about a randomly selected mapped footprint? Which answers a question about a randomly selected study square? Neither sample was drawn to represent Baltimore.
+
+Make a figure **without copying a finished chart**. Look up `?barplot` or `?plot` in the Console. Show all three coverage percentages on a common 0–100 scale, identify each square, label the unit and write a caption with denominators and source. Explain why the figure would mislead a tenants’ group if you labeled it “occupied buildings.” Name one kind of work that keeps these buildings habitable and propose a way to learn about it without identifying residents.
 
 ## Render and break something · 15 minutes
 
 1. Replace the author and write your interpretation. Save. Use **Render** to produce `lab01.html`. Open it outside RStudio.
 2. Change the input path from `windows.csv` to `window.csv` and render again. Read the first useful error with a partner. Restore the correct path.
-3. Restart R and render without running code in the Console first. If it fails, look for an object you created interactively but never defined in the document.
+3. Restart R and render without running code in the Console first. Record the failed line, first useful error, diagnosis and repair in prose. If the render depends on a Console object, define it in the document.
 
 [Quarto’s RStudio tutorial](https://quarto.org/docs/get-started/hello/rstudio.html) and [Posit’s project guide](https://docs.posit.co/ide/user/ide/guide/code/projects.html) show these controls.
 
@@ -63,8 +89,8 @@ Render the poster. Check for **one landscape PDF page, 40 × 30 inches**. The st
 
 Zip the project folder with both source files, data, extension, rendered HTML and poster PDF. Include your short response to this week’s reading in the notebook. Keep your editable copy for the [next milestone](../../project/index.qmd).
 
-- **1 point:** the notebook renders in a fresh session using a relative path.
-- **1 point:** your two-window comparison uses correct denominators and distinguishes missing data from absence.
-- **1 point:** your poster renders and identifies a question, audience and data limitation.
+- **Workflow · 1:** both files load by relative path, the notebook renders independently, and your figure and debugging note are legible.
+- **Check · 1:** reconcile the record counts, describe positive heights and explain both weighting choices with the correct denominators.
+- **Interpretation · 1:** compare two windows without inferring vacancy, identify missing labor or knowledge, and render a poster question with an audience and a data limitation.
 
 **Data:** [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), release 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. Includes Microsoft Global ML Building Footprints under ODbL 1.0.

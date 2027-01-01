@@ -1,16 +1,8 @@
-# Optional: redraw the teaching locator with Rscript data_prep/tract-map.R [local.zip].
+# Rscript data_prep/tract-map.R
 library(sf)
 library(ggplot2)
-args <- commandArgs(trailingOnly = TRUE)
-if (length(args)) {
-  src <- normalizePath(args[1])
-} else {
-  src <- tempfile(fileext = ".zip")
-  download.file("https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip",
-                src, mode = "wb")
-}
-md <- st_read(paste0("/vsizip/", src), quiet = TRUE)
-city <- st_transform(md[md$COUNTYFP == "510", ], 26985)
+source("data_prep/geography.R")
+city <- st_transform(tract_layer(), 26985)
 csv <- read.csv("labs/lab02/starter/data/tenure.csv", colClasses = c(GEOID = "character", tract = "character"))
 stopifnot(!anyDuplicated(city$GEOID), setequal(city$GEOID, csv$GEOID),
           all(city$NAME == csv$tract[match(city$GEOID, csv$GEOID)]))

@@ -16,6 +16,8 @@ stopifnot(sum(tab$with_height) == 111L)
 print(tab)
 print(table(b$window, b$height_src, useNA = "ifany"))
 write.csv(tab, file.path(p, "data/windows.csv"), row.names = FALSE)
+write.csv(st_drop_geometry(b)[c("id", "window", "height_m", "floors")],
+          file.path(p, "data/footprints.csv"), row.names = FALSE, na = "")
 # Makes small multiples with identical scale and north up. No clipping at box edges.
 plot_windows <- function(file, highlight = TRUE, w = 2520, h = 960) {
   png(file, width = w, height = h, res = 180, type = "cairo", bg = "white")

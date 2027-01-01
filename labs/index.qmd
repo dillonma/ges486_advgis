@@ -3,7 +3,7 @@ title: "Labs"
 subtitle: "Ten contributions to your research poster"
 ---
 
-Use each lab to make a decision about your own project. Check [due dates](../schedule/index.qmd#due-dates), [readings](../readings/index.qmd) and [project recovery instructions](../resources/index.qmd#recovery). Submit a brief reading response with each lab: name a specific argument, explain which technical choice it challenges and describe what you did about it.
+Use each required lab to make a decision about your own project. Check [due dates](../schedule/index.qmd#due-dates), [readings](../readings/index.qmd) and [project recovery instructions](../resources/index.qmd#recovery). Submit a brief reading response with each required lab: name a specific argument, explain which technical choice it challenges and describe what you did about it.
 
 ## Lab rubric {#lab-rubric}
 
@@ -13,13 +13,13 @@ Each lab earns **3 points**: one for a reproducible workflow, one for a check th
 
 [Open Lab 1](lab01/index.qmd) · [RStudio starter](../downloads/Portfolio.zip)
 
-Render a Quarto notebook and a landscape poster. Use three equal-sized samples to ask what a count can conceal. Carry your question, audience and first doubt into the poster.
+Rebuild coverage from individual footprints, compare two weighting rules and make your own chart. Render a Quarto notebook and a landscape poster. Carry your question, audience and first doubt into the poster.
 
 ## Lab 2 · Who gets counted? {#lab2}
 
 [Open Lab 2](lab02/index.qmd) · [RStudio starter and Census data](../downloads/Tenure.zip)
 
-Where should a tenant union start? Compare two Baltimore City tracts by renter-occupied units and renter share. Test a zero denominator, make two charts and decide which question each can answer. Keep the complete table for Lab 3.
+Where should a tenant union start? Compare two Baltimore City tracts by renter-occupied units and renter share. Audit a join, write a ranking function and compare strategies for 10, 20 and 30 teams. Keep the complete table for Lab 3.
 
 ## Lab 3 · How uncertain is the comparison? {#lab3}
 
@@ -44,6 +44,14 @@ Compare three rules for assigning the darkest fill. Test ties and missing values
 [Open Lab 6](vertical-city/index.qmd) · [Building data and starter](../downloads/VerticalCity.zip)
 
 Return to the three samples. Audit the provenance of their heights, join the spatial features in R and use QGIS to compare a plan with an oblique view. Decide what your own poster needs.
+
+[Lab 6 option: acquire the Overture buildings yourself](vertical-city/acquire.qmd). The archived route carries the same credit.
+
+## Optional full lab · Who can reach cooling? {#network}
+
+[Open the network lab](network/index.qmd) · [Network project](../downloads/Network.zip)
+
+Opens {{< var networkopen >}}. Compare walking routes and straight lines, change staffing hours and test a slower pace. **Up to 3 extra course points**, due {{< var networkdue >}}. No separate reading response or poster deliverable.
 
 ## Lab 7 · How hot is Baltimore? {#lab7}
 

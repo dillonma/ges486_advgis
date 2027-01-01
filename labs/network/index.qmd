@@ -1,0 +1,59 @@
+---
+title: "Can I get there before it closes?"
+subtitle: "Optional full lab · Walking networks and access to cooling in Baltimore"
+---
+
+**Opens {{< var networkopen >}} · Due {{< var networkdue >}} at 11:59 p.m. Eastern**
+
+**Up to 3 extra course points** · 4–5 hours · Submit through Blackboard.
+
+[Download Network.zip](../../downloads/Network.zip){.primary-action} [Routing guide](https://cran.r-project.org/web/packages/sfnetworks/vignettes/sfn04_routing.html){.next-action}
+
+A union of care workers wants a cooling center that people can reach after a shift. A city analyst draws circles around two buildings. A worker points out that the closest crossing is several blocks away and one site closes before pickup time. How would those facts change the map?
+
+In this **optional network lab**, use walking networks to compare two funding decisions: keep a site open later or staff a third location. The assignment is worth one full lab. It does not replace a required lab or carry a reading-response point. You do not need a finished heat raster or an extra poster milestone. **All three facilities and their hours are hypothetical.** Never use this exercise for directions or health decisions.
+
+## Encounter: draw the shortcut
+
+Extract Network, open `Network.Rproj` and read `data/README.md`. Use RStudio Desktop, Source mode. Install `sf`, `sfnetworks`, `igraph`, `dplyr`, `ggplot2`, `knitr` and `rmarkdown` if needed. No downloads are made during a render.
+
+Run the input chunk. Study one origin and the sites before routing. At 75 metres per minute, how far does the analyst’s 15-minute radius extend? Sketch a plausible reason a route would take longer. State what a block-group point stands for and who could be far from that point.
+
+## Build a graph you can defend
+
+1. Verify a shared projected CRS in metres, 41 distinct origin keys, three unique site connectors, valid edge indices and positive lengths. The order of the 18,946 node rows matters. Do not re-sort them.
+2. Add a numeric length in metres to each edge with `st_length()`. Build an undirected `sfnetwork(nodes, st_drop_geometry(edges), directed = FALSE)`. Keep the original sf lines for the map. The graph uses their measured costs and endpoint indices, avoiding a second set of line geometries. Count components with `igraph::components()`. What evidence would justify connecting two apparent islands? Do not delete them.
+3. Snap each origin to its nearest node with `st_nearest_feature()`. Use `st_distance(..., by_element = TRUE)` for the approach to that node. Match sites to node IDs by connector. Inspect the largest approach on a map. A straight connector could cross an impassable barrier.
+4. Use [st_network_cost()](https://cran.r-project.org/web/packages/sfnetworks/vignettes/sfn04_routing.html) with explicit metre weights and integer node indices. Compute the 41 × 3 route matrix and add each origin’s approach distance to every destination. Compare it with direct distances from the **original** points to the same three sites. Check the matrix order and units. A finite route should not be shorter than its straight-line counterpart beyond rounding tolerance.
+
+**Troubleshooting:** preserve the row order of origins and the column order of A, B, C. Check `dim()` before labeling. If origins snap to the same node, route unique indices and match them back. Keep a single destination as a matrix with `drop = FALSE`. An infinite cost means no modeled path. It is neither zero nor proof that someone cannot travel.
+
+## Change the hours and speed
+
+Use one function and an iterator rather than copying the calculation. Select the open columns, take the minimum **per origin** for each distance measure, and divide metres by metres per minute. Include times exactly on the threshold. Hold the population denominator fixed, including origins with no modeled path.
+
+| Scenario | Sites open | Question |
+|:--|:--|:--|
+| Day | A and B | What does a straight-line service area overstate? |
+| Evening | A only | What changes if B closes before workers finish? |
+| Expanded | A, B and C | What changes if the city funds another staffed site? |
+
+For each scenario cross **10, 15 and 20 minutes** with **75 and 45 m/min**. These are sensitivity assumptions, not measures of any group’s ability. Report estimated residents inside the straight-line threshold, inside the network threshold, inside the circle only, and disconnected. The last two categories can overlap. Also report the network share of all sampled residents.
+
+Test at least three claims: extending time cannot reduce coverage, adding sites cannot reduce coverage and a slower pace cannot increase it. Check one origin by hand. Use ACS point estimates as weights, not exact counts or visits. Explain why summing the margins would not give you a valid interval.
+
+## Critique the funding decision
+
+Map your **daytime, 15-minute, 75 m/min** results. Distinguish within reach, circle only, beyond both and disconnected, giving disconnected origins their own symbol even if they fall inside a circle. Show the links and sites, a key, units and sources. Label a specific origin where the two models disagree, not a household.
+
+Write **200–300 words** comparing an hours change with the additional site. Cite two estimates and a GEOID. Which intervention would you fund, and under what conditions would you change that decision? Discuss paid staffing, disability access and unpaid care. Distinguish what the graph measures from what you would ask workers or residents to verify. Consider how a missing curb ramp or a required stop for child pickup would alter your route model.
+
+## Submit
+
+Submit one compressed project with the editable notebook, self-contained HTML including the map and recommendation, original inputs, `output/access.csv` (18 summaries) and `output/origins.csv` (41 daytime records with both distances, approach, class, population and ID at 15 minutes and 75 m/min). Retain your code. There is no separate reading response.
+
+- **Workflow · 1:** an independently rendering graph analysis, reusable scenario function, labeled map and both tables.
+- **Check · 1:** component and snapping audit, distance and monotonicity tests, one traceable origin and a stable population denominator.
+- **Interpretation · 1:** a supported funding recommendation comparing hours and site expansion, a care or access limitation and a concrete validation plan.
+
+Network: © OpenStreetMap contributors, Overture Maps Foundation, including TomTom contributions, [Overture Transportation](https://docs.overturemaps.org/attribution/), December 2026, ODbL 1.0. Population: [U.S. Census Bureau, 2020–2024 ACS B01003](https://data.census.gov/table/ACSDT5Y2024.B01003). The sample does not represent all of Baltimore.

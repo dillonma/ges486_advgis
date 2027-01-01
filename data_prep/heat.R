@@ -1,34 +1,15 @@
-# From the course root, run Rscript data_prep/heat.R [directory of raw Census files]
-# to stage a NEW candidate in a temporary build folder. The tracked class set
-# changes only when the maintainer deliberately copies a reviewed snapshot.
+# Rscript data_prep/heat.R stages a new candidate, never replaces the class copy.
 suppressPackageStartupMessages({library(sf); library(terra)})
 source("labs/lab07/starter/R/acquire.R")
-arg <- commandArgs(trailingOnly = TRUE)
-local <- if (length(arg)) arg[1] else tempdir()
+source("data_prep/geography.R")
 stage <- tempfile("Heat-", tmpdir = getwd())
 dir.create(stage)
-fetch <- function(filename, url) {
-  path <- file.path(local, filename)
-  if (!file.exists(path)) get_file(url, path)
-  path
-}
 src <- refresh_scene(dest = stage)
 out <- dirname(src)
-bg_path <- fetch("md-bg.zip", "https://www2.census.gov/geo/tiger/TIGER2024/BG/tl_2024_24_bg.zip")
-pop_path <- fetch("b01003.dat", paste0("https://www2.census.gov/programs-surveys/acs/summary_file/",
-   "2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"))
-bg <- st_read(paste0("/vsizip/", normalizePath(bg_path, winslash = "/")), quiet = TRUE)
-bg <- st_transform(bg[bg$COUNTYFP == "510", "GEOID"], 32618)
-bg <- bg[order(bg$GEOID), ]
-pop <- read.delim(text = grep("^1500000US24510[0-9]{7}[|]", readLines(pop_path),
-                              value = TRUE), sep = "|", header = FALSE,
-                  col.names = c("id", "population", "pop_moe"))
-pop$id <- sub("^1500000US", "", pop$id)
-stopifnot(nrow(bg) == 618, !anyDuplicated(pop$id), !anyDuplicated(bg$GEOID),
-          setequal(bg$GEOID, pop$id), all(pop$population >= 0), all(pop$pop_moe >= 0))
+bg <- st_transform(baltimore("block group")[,c("GEOID","estimate","moe")],32618)
+names(bg)[match(c("estimate","moe"),names(bg))] <- c("population","pop_moe")
+stopifnot(nrow(bg)==618, all(bg$population>=0), all(bg$pop_moe>=0))
 bg$tract_id <- substr(bg$GEOID, 1, 11)
-bg$population <- pop$population[match(bg$GEOID, pop$id)]
-bg$pop_moe <- pop$pop_moe[match(bg$GEOID, pop$id)]
 tenure <- "labs/lab02/starter/data/tenure.csv"
 stopifnot(setequal(bg$tract_id, read.csv(tenure, colClasses = "character")$GEOID))
 file.copy(tenure, file.path(out, "tenure.csv"))

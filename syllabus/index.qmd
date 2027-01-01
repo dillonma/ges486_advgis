@@ -28,6 +28,8 @@ We start with a geographic problem you can try on your own computer. You might c
 
 Mondays combine discussion with live coding. Wednesdays move from a short exercise into project studio. Bring your working folder and a question. During the self-paced week, use the assigned notebook and Blackboard discussion instead of attending a regular meeting.
 
+In Labs 1 and 2 you will compare individual records with grouped summaries, write and test a reusable ranking function and trace Census requests through tidycensus. You may use the documented archive instead of a live request. In Lab 6 you may [download Overture buildings](../labs/vertical-city/acquire.qmd) or use the prepared extract for the same credit. The individual poster is the cumulative research assignment.
+
 Start with [R](https://cran.r-project.org/), [RStudio Desktop](https://posit.co/download/rstudio-desktop/) and [Quarto](https://quarto.org/docs/get-started/). We use RStudio Desktop in Source mode for all live coding and screenshots. Install [QGIS](https://qgis.org/download/) by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.
 
 Use [Blackboard](https://my3.my.umbc.edu/go/blackboard) for submissions, announcements and private questions. Submit a ZIP with relative paths and rendered work. Keep keys, identities and restricted records out of the ZIP. Public sharing is optional. Describe any restricted input and provide a permitted sample or a documented alternative for review.
@@ -57,7 +59,9 @@ The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-cal
 | Studio participation | 10% | Attend prepared, share a specific problem and help a peer test a solution. Contact me if you need another way to participate. |
 | Individual poster | 50% | Proposal 10, first draft 10, full draft 10, written peer critique 5, final poster and reproducible files 15. See the [rubric](../project/index.qmd#assessment). |
 
-Each lab includes one reading response worth 1 course point. Cite a specific argument, connect it to a technical choice and explain a revision or a reason to retain your approach. For studio participation, bring work in progress, test a peer’s suggestion and describe the result. You can use an agreed written alternative. The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.
+**[Optional network lab](../labs/network/index.qmd)** ({{< var networkopen >}} through {{< var networkdue >}}, 11:59 p.m. Eastern). This additional assignment is equivalent to one full lab: up to **3 extra course points** added to the regular 100. It does not replace any of the ten required labs or add a reading response. Skipping it has no penalty.
+
+Each required lab includes one reading response worth 1 course point. Cite a specific argument, connect it to a technical choice and explain a revision or a reason to retain your approach. For studio participation, bring work in progress, test a peer’s suggestion and describe the result. You can use an agreed written alternative. The written poster critique is scored only in the poster category. For GES 687, the methods memo is part of the same final 15 points.
 
 **GES 486 letter-grade thresholds:** A 90%, B 80%, C 70%, D 60%, F below 60%.  
 **GES 687 thresholds (draft):** A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation.

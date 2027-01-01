@@ -1,0 +1,68 @@
+---
+title: "Can I get there before it closes?"
+author: "Your name"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+execute:
+  message: false
+---
+
+## Before routing
+
+What might make a center across the street unreachable? Who gets to set the walking speed?
+
+```{r}
+#| label: inputs
+library(sf)
+library(sfnetworks)
+library(dplyr)
+library(ggplot2)
+read_layer <- function(layer) st_read("data/walk.gpkg", layer=layer, quiet=TRUE)
+nodes <- read_layer("nodes")
+edges <- read_layer("edges")
+origins <- read_layer("origins")
+sites <- read_layer("sites")
+dir.create("output",showWarnings=FALSE)
+st_crs(nodes)$units_gdal
+sapply(list(nodes=nodes, edges=edges, origins=origins, sites=sites), nrow)
+# Check IDs, index bounds, common CRS and positive edge lengths.
+```
+
+## What connects to what?
+
+```{r}
+#| label: graph
+# Build the graph, audit components and locate each origin and site.
+# Record the off-graph approach distances. Inspect a large gap.
+```
+
+## Two models of distance
+
+```{r}
+#| label: costs
+# Calculate both origin-by-site matrices, retaining GEOID and destination labels.
+# Test direction, shape, metres, disconnections and the straight-line lower bound.
+```
+
+## If a shift ends early
+
+```{r}
+#| label: scenarios
+cases <- list(day=c("A","B"), evening="A", expanded=c("A","B","C"))
+minutes <- c(10,15,20)
+speeds <- c(75,45)
+# Write one function, then iterate. Save output/access.csv and output/origins.csv.
+```
+
+## Who falls outside the catchment?
+
+```{r}
+#| label: map
+# Plot access, disagreement and disconnected origins at 15 minutes.
+# Name the modeled sites, speed, time, sample, data and main limitation.
+```
+
+Audit a specific origin, explain both sensitivity tests and write your recommendation. Do not identify households. Cite the data in data/README.md and any borrowed code.

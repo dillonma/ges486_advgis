@@ -27,6 +27,8 @@ python -m http.server 8000 --directory docs
 
 Open [the local preview](http://localhost:8000/). The build creates the student ZIPs from the `starter/` folders, stages only course content, renders Quarto, checks pages, local links and copies, then replaces the generated `docs/`. Do not hand-edit generated HTML or archives. Commit source, downloads and rendered output together. See [the review checklist](FLOWS.md).
 
+[Labs 1 and 2](labs/index.qmd) now use record-level building coverage, keyed Census joins and programming for an organizing decision. For fresh Census requests use tidycensus only; keep the offline reference inputs. The [optional Overture route](labs/vertical-city/acquire.qmd) and [full network bonus](labs/network/index.qmd) have separate checks. The latter adds up to three points without changing the ten required labs or poster.
+
 Student projects are standalone. Extract each ZIP **outside** the course repository before testing. Render `lab01.qmd` and `poster.qmd` inside Portfolio, `lab02.qmd` inside Tenure and `vertical-city.qmd` inside VerticalCity. Close any open QGIS layers before rerunning the latter. The poster extension and its license are bundled. See [data preparation](data_prep/README.md) for the Overture and Census extracts.
 
 Render `lab07.qmd` and `lab08.qmd` in Heat. Test once with no generated files and again with the previous week’s export. See the [raster input guide](labs/lab07/starter/data/README.md).

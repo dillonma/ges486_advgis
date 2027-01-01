@@ -26,6 +26,15 @@ dir.create("output", showWarnings = FALSE)
 #| label: import
 types <- c(GEOID = "character", tract = "character")
 housing <- read.csv("data/tenure.csv", colClasses = types)
+source("R/acquire.R")
+fields
+if (file.exists("output/acs.csv")) {
+  live <- read.csv("output/acs.csv", colClasses = types)
+  stopifnot(isTRUE(all.equal(live[names(housing)], housing)))
+  housing <- live[names(housing)]
+  print(summary(live[c("rent", "income")]))
+} else message("Using the class archive")
+context <- read.csv("data/context.csv", colClasses = c(GEOID="character"))
 head(housing, 3)
 # Check the number of rows, distinct keys, key width and tenure totals.
 ```
@@ -77,6 +86,36 @@ Caption: [comparison, survey, table, period, geography, universe and one limit].
 What happened to the order? Which measure fits the proposed use? Whose relationship to housing remains invisible? What additional evidence would help?
 
 For my own poster, I would count ... among ... . This leaves out ... .
+
+## Join the two universes
+
+Record the query geography, period, fields and route. Why can’t a ratio of the two medians measure a household’s rent burden?
+
+```{r}
+#| label: join
+# Inspect context. Check duplicates, then anti_join() both ways.
+# Join by GEOID into outreach. Verify rows and total residents.
+# Retain city separately for Lab 3.
+```
+
+## Compare organizing strategies
+
+```{r}
+#| label: teams
+# Complete choose_tracts(data, field, k). Try k=3 and one invalid budget.
+# Rank by "renter" and "pct" for k=20. Use intersect() and setdiff().
+# Display the two lists with overlap flags. Do not round before sorting.
+```
+
+```{r}
+#| label: sensitivity
+budgets <- c(10L, 20L, 30L)
+# Write a function that returns two labeled summary rows for one budget.
+# bind_rows(lapply(budgets, compare_budget)) combines the three results.
+# Check pooled shares. Export the six rows as output/strategies.csv.
+```
+
+Decision memo (150–200 words): compare both rules, name a tract that changes, question a care or labor assumption and propose a consent-based check.
 
 ## Reading response
 

@@ -14,6 +14,8 @@ project:
     - labs/lab04/index.qmd
     - labs/lab05/index.qmd
     - labs/vertical-city/index.qmd
+    - labs/vertical-city/acquire.qmd
+    - labs/network/index.qmd
     - labs/lab07/index.qmd
     - labs/lab08/index.qmd
     - labs/lab09/index.qmd

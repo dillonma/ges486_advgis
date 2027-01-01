@@ -174,7 +174,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#prepare-and-inspect-15-minutes" id="toc-prepare-and-inspect-15-minutes" class="nav-link active" data-scroll-target="#prepare-and-inspect-15-minutes">Prepare and inspect · 15 minutes</a></li>
+  <li><a href="#choose-your-building-data" id="toc-choose-your-building-data" class="nav-link active" data-scroll-target="#choose-your-building-data">Choose your building data</a></li>
+  <li><a href="#prepare-and-inspect-15-minutes" id="toc-prepare-and-inspect-15-minutes" class="nav-link" data-scroll-target="#prepare-and-inspect-15-minutes">Prepare and inspect · 15 minutes</a></li>
   <li><a href="#test-the-assumption-15-minutes" id="toc-test-the-assumption-15-minutes" class="nav-link" data-scroll-target="#test-the-assumption-15-minutes">Test the assumption · 15 minutes</a></li>
   <li><a href="#make-the-plan-in-qgis-15-minutes" id="toc-make-the-plan-in-qgis-15-minutes" class="nav-link" data-scroll-target="#make-the-plan-in-qgis-15-minutes">Make the plan in QGIS · 15 minutes</a></li>
   <li><a href="#raise-the-buildings-20-minutes" id="toc-raise-the-buildings-20-minutes" class="nav-link" data-scroll-target="#raise-the-buildings-20-minutes">Raise the buildings · 20 minutes</a></li>
@@ -215,17 +216,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>Downtown in QGIS. All footprints remain visible on the plan. Only buildings with a supplied height rise in the 3D view.</figcaption>
 </figure>
 </div>
+<section id="choose-your-building-data" class="level2">
+<h2 data-anchor-id="choose-your-building-data">Choose your building data</h2>
+<p>Use the supplied file or <a href="../../labs/vertical-city/acquire.html">acquire the Overture buildings yourself</a> <strong>before</strong> running the first chunk. Both routes carry equal credit. They use the same release, sample rule and four-layer export. The download guide includes a recovery path if the release expires.</p>
+</section>
 <section id="prepare-and-inspect-15-minutes" class="level2">
 <h2 data-anchor-id="prepare-and-inspect-15-minutes">Prepare and inspect · 15 minutes</h2>
 <p><strong>Work in two passes.</strong> Start in R with the coverage audit and the two scenarios. Before switching programs, reopen the four layers and check the counts. In studio, make and save the plan first. Only then open the 3D view. If a driver fails, use the equivalent R view here rather than spending the session troubleshooting graphics.</p>
-<p>Extract the project and open <code>VerticalCity.Rproj</code> in RStudio Desktop, <strong>Source</strong> mode. Install <code>sf</code>, <code>dplyr</code>, <code>knitr</code> and <code>rmarkdown</code> once if needed. Open <code>vertical-city.qmd</code>. Read <code>data/README.md</code>, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:</p>
+<p>Extract the project and open <code>VerticalCity.Rproj</code> in RStudio Desktop, <strong>Source</strong> mode. For the optional download, follow the <a href="../../labs/vertical-city/acquire.html">acquisition guide</a> first. Install <code>sf</code>, <code>dplyr</code>, <code>knitr</code> and <code>rmarkdown</code> once if needed. Open <code>vertical-city.qmd</code>. Read <code>data/README.md</code>, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(b)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(b<span class="sc">$</span>height_m <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run the coverage chunk. In <a href="../../labs/lab04/index.html">Lab 4</a> you assigned the centers of these squares to tracts. Now assign a point inside each building to a square. What changed about the unit? In <a href="../../labs/lab05/index.html">Lab 5</a> an undefined share had its own symbol. What will stand for unknown height here?</p>
 <ol type="1">
 <li>Inspect the <a href="https://docs.overturemaps.org/schema/reference/buildings/building/">Overture schema</a>. A building is not necessarily a home or a parcel. Heights can come from a different provider than the footprint.</li>
 <li>Read <code>R/windows.R</code>. The workflow transforms WGS84 coordinates to NAD83 / Maryland (EPSG:26985) and assigns one interior point per footprint to an equal-size square. Explain why counting every polygon intersection could double-count a building.</li>
-<li>Verify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from <a href="../../labs/lab01/index.html">Lab 1</a>. Which heights might be modelled?</li>
+<li>Record your data path and verify 2,124 unique records and no unassigned rows. Check coverage in all three windows. Compare the provider table with your interpretation from <a href="../../labs/lab01/index.html">Lab 1</a>. Which heights might be modelled?</li>
 </ol>
 </section>
 <section id="test-the-assumption-15-minutes" class="level2">
