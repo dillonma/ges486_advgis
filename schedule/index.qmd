@@ -1,0 +1,35 @@
+---
+title: "Schedule"
+subtitle: "{{< var term >}} · {{< var meeting >}} · {{< var room >}}"
+---
+
+Start each week with the [readings](../readings/index.qmd) and the question in the lab guide. On Wednesdays, bring your working project and a decision you want someone else to test. The [data and guides](../resources/index.qmd) page lists what to install, download and keep.
+
+[Jump to due dates](#due-dates){.primary-action} [Poster milestones](../project/index.qmd#assessment){.next-action}
+
+## Weekly plan {#weekly-plan}
+
+{{< include ../syllabus/_calendar.md >}}
+
+## Due dates {#due-dates}
+
+Submit each lab and its reading response through Blackboard by **11:59 p.m. Eastern** on the Friday listed. Bring critique materials at the start of class. The proposal and full draft each have their own submission, separate from the lab due that day.
+
+| Date | Lab and response | Poster or studio |
+|:--|:--|:--|
+| {{< var labone >}} | [1 · Skyline](../labs/lab01/index.qmd) | Start Portfolio and keep it for the semester. |
+| {{< var labtwo >}} | [2 · Counts and shares](../labs/lab02/index.qmd) | Specify who enters your comparison. |
+| {{< var labthree >}} | [3 · Uncertainty](../labs/lab03/index.qmd) | Self-paced. Post the revised claim and question to Blackboard. |
+| {{< var labfour >}} | [4 · Projection and joins](../labs/lab04/index.qmd) | **[Proposal](../project/index.qmd#assessment)**, separate submission due {{< var proposal >}}. |
+| {{< var labfive >}} | [5 · Classification](../labs/lab05/index.qmd) | Save a second version of a figure. |
+| {{< var labsix >}} | [6 · The vertical city](../labs/vertical-city/index.qmd) | Decide what a second view reveals. |
+| {{< var first >}} | No lab | **[First draft](../project/index.qmd#assessment)** for critique. |
+| {{< var labseven >}} | [7 · Landsat](../labs/lab07/index.qmd) | Identify a measurement limit. |
+| {{< var labeight >}} | [8 · Weighting and boundaries](../labs/lab08/index.qmd) | Choose one assumption to test. |
+| {{< var method >}} | Studio | [Method check](../project/studio.qmd#test). Bring one figure, not another submission. |
+| {{< var labnine >}} | [9 · Spatial association](../labs/lab09/index.qmd) | Bring your own editable map to the next studio. |
+| {{< var labten >}} | [10 · Layout and export](../labs/lab10/index.qmd) | **[Full draft](../project/studio.qmd#draft)**, separate PDF due {{< var full >}}. |
+| {{< var critique >}} | Studio | [Two written reviews and a revision decision](../project/studio.qmd#review). |
+| {{< var showcase >}} | Showcase | [Present a screen-ready PDF](../project/studio.qmd#showcase). |
+
+**Final poster, files and GES 687 memo:** {{< var final >}} Use the [submission checklist](../project/studio.qmd#final). The [UMBC academic calendar](https://registrar.umbc.edu/spring-undergraduate-academic-calendar/) lists May 11–17 as the exam period. Check the [section schedule](https://registrar.umbc.edu/calendars/final-exams/) before planning around a particular day.

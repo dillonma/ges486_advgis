@@ -5,7 +5,7 @@ subtitle: "Lab 2 · Rental housing, census tracts and the choice of a denominato
 
 **Due {{< var labtwo >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Download Tenure.zip](../../downloads/Tenure.zip){.primary-action} [Lecture slides (.pptx)](../../slides/02-who-gets-counted.pptx){.next-action}
+[Download Tenure.zip](../../downloads/Tenure.zip){.primary-action} [Reading for Lab 2](../../readings/index.qmd#lab2){.next-action}
 
 A Baltimore tenant union has enough volunteers to start in one tract this evening. One organizer wants to reach the largest possible number of renter households. Another wants to start where renting is most common. Would you send them to the same place?
 
@@ -45,6 +45,15 @@ Expect 199 distinct 11-character tract keys, one for each row. The prefix `24510
 
 ### Find a fraction that fails
 
+**From one column to a table.** In Lab 1, `windows$footprints` returned a column. Try the two lines below in the Console. They select the same values, but which result still has a column name and rows? Check with `class()` or `str()`.
+
+```r
+head(housing$renter, 3)
+housing |> select(renter) |> head(3)
+```
+
+Read a pipe from left to right. Start with a table, use `filter()` to keep rows, `select()` to keep columns and `mutate()` to add a column. A pipeline does not overwrite the original table unless you assign its result back to that name.
+
 Type this in the audit chunk. The pipe `|>` passes a result to the next function. The single `|` inside the test means “or.”
 
 ```r
@@ -79,6 +88,8 @@ Consider an apartment occupied without rent, with its owner living elsewhere. Wh
 A single landlord could own many units. A tenant might lose a day’s wages waiting for a repair. Pick one of those relationships. Name evidence you would need beyond B25003 and explain how you would protect the people involved.
 
 ### Wednesday studio
+
+**Before the self-paced week:** find the `renter` and `renter_moe` columns for one tract. Say the unit of each aloud. If one estimate were a single housing unit higher than another, what would you need to know before ranking them? Keep that question for Lab 3.
 
 Choose **two other tracts** with positive occupied totals. Predict the ordering, then report their counts and shares. The order need not reverse. Decide which measure, if either, you would recommend to the union. Explain the limits of judging a whole city from selected pairs.
 

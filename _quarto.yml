@@ -4,6 +4,9 @@ project:
   render:
     - index.qmd
     - syllabus/index.qmd
+    - schedule/index.qmd
+    - readings/index.qmd
+    - resources/index.qmd
     - labs/index.qmd
     - labs/lab01/index.qmd
     - labs/lab02/index.qmd
@@ -19,7 +22,8 @@ project:
     - project/studio.qmd
   resources:
     - "downloads/*.zip"
-    - "slides/*.pptx"
+    - "assets/*.woff"
+    - "assets/*.txt"
     - "assets/*.png"
     - "assets/*.jpg"
 
@@ -32,16 +36,24 @@ website:
         text: Home
       - href: syllabus/index.qmd
         text: Syllabus
+      - href: schedule/index.qmd
+        text: Schedule
+      - href: readings/index.qmd
+        text: Readings
       - href: labs/index.qmd
-        text: Labs & slides
+        text: Labs
       - href: project/index.qmd
         text: Research poster
+      - href: resources/index.qmd
+        text: "Data & guides"
   search: true
   page-footer:
     left: "Geography & Environmental Systems · UMBC"
     right:
-      - href: syllabus/index.qmd#calendar
-        text: Schedule
+      - href: schedule/index.qmd#due-dates
+        text: Due dates
+      - href: labs/index.qmd#lab-rubric
+        text: Lab rubric
       - href: project/index.qmd#assessment
         text: Poster rubric
 format:
@@ -54,4 +66,14 @@ format:
     link-external-newwindow: true
     smooth-scroll: false
     code-copy: true
+    anchor-sections: false
+    include-after-body:
+      text: |
+        <script>
+        for (const table of document.querySelectorAll("main table.table")) {
+          const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+          for (const row of table.querySelectorAll("tbody tr"))
+            [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+        }
+        </script>
 editor: source

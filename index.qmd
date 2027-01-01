@@ -12,6 +12,8 @@ toc: false
 
 Who appears in a skyline? In this course you’ll investigate how people produce spatial data, whose work disappears from the map and what a geographic argument can establish.
 
+[{{< var meeting >}} · {{< var room >}}]{.meeting}
+
 [Start Lab 1](labs/lab01/index.qmd){.primary-action} [View the syllabus](syllabus/index.qmd){.next-action}
 :::
 
@@ -31,7 +33,7 @@ Who appears in a skyline? In this course you’ll investigate how people produce
 
 Open a project, compare three Baltimore samples and render your first Quarto document. Put your own research question on the poster in the first week.
 
-[Lab 1 and slides](labs/lab01/index.qmd)
+[Explore the ten labs](labs/index.qmd) · [Data & guides](resources/index.qmd)
 :::
 ::: {.route}
 ### Finish a map in QGIS

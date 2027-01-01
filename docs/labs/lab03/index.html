@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -195,10 +206,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, February 12 at 11:59 p.m. Eastern</strong> · 3 lab points · Self-paced, no regular meetings.</p>
-<p><a href="../../downloads/Housing.zip" class="primary-action">Download Housing.zip</a> <a href="../../slides/03-how-uncertain.pptx" class="next-action">Self-paced slides (.pptx)</a></p>
+<p><a href="../../downloads/Housing.zip" class="primary-action">Download Housing.zip</a> <a href="../../readings/index.html#lab3" class="next-action">Reading for Lab 3</a></p>
 <p>A tenant union can hold one evening of outreach. Tract 1303 has an estimated 549 renter-occupied homes. Tract 1509 has 550. Before reading the margins, choose where you would start if you wanted to reach more homes. Write the reason in one sentence. Keep it, even if you change your mind.</p>
 <section id="encounter-recover-the-evidence-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-recover-the-evidence-10-minutes">Encounter: recover the evidence · 10 minutes</h2>
+<h2 data-anchor-id="encounter-recover-the-evidence-10-minutes">Encounter: recover the evidence · 10 minutes</h2>
 <ol type="1">
 <li>Extract <strong>Housing</strong> once for Labs 3, 4 and 5. Copy the complete <code>output/tracts.csv</code> from <a href="../../labs/lab02/index.html">Lab 2</a> to <code>Housing/input/tracts.csv</code>. Keep your original. No Lab 2 file? Leave the input folder alone. The notebook reads the supplied <code>data/lab02.csv</code> instead.</li>
 <li>Open <code>Housing.Rproj</code> in RStudio Desktop, then <code>lab03.qmd</code> in <strong>Source</strong> mode. Replace the author. Use R 4.1 or later, knitr, rmarkdown, dplyr and ggplot2. Read <code>data/README.md</code>. Run the setup chunk with its green arrow.</li>
@@ -212,7 +223,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="demonstrate-draw-the-interval-20-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-draw-the-interval-20-minutes">Demonstrate: draw the interval · 20 minutes</h2>
+<h2 data-anchor-id="demonstrate-draw-the-interval-20-minutes">Demonstrate: draw the interval · 20 minutes</h2>
+<p><strong>Check yourself before using the survey.</strong> Imagine an estimate of 40 homes with a 90% margin of 6. Write the endpoints and width on paper. In the Console try <code>40 + c(-1, 1) * 6</code>. You should get 34 and 46, a width of 12. The point is the estimate. The line shows how much sampling uncertainty surrounds it. Neither shows an address.</p>
 <p>Use <a href="https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003">ACS table B25003</a> and its <a href="https://api.census.gov/data/2024/acs/acs5/groups/B25003.html">field definitions</a>. The 2020–2024 survey estimates occupied housing units, not people. <code>renter_moe</code> is a 90% margin in <strong>housing units</strong>. A margin of 111 units is not a margin of 111 percentage points on <code>pct</code>. A share has a related numerator and denominator and needs its own uncertainty calculation.</p>
 <p>In <code>limits</code>, compute the endpoints for <strong>every row</strong> before selecting your pair. Use the same expression for the sum as for the difference, changing the operator.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>intervals <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">lo =</span> renter <span class="sc">-</span> renter_moe,</span>
@@ -224,13 +236,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Build <code>chart</code> with <code>ggplot(pair, aes(x = renter, y = tract))</code>. Add <code>geom_segment(aes(x = lo, xend = hi, yend = tract))</code>, then <code>geom_point()</code>. Use <code>labs()</code> to give the unit, period, confidence level and source. Print <code>chart</code> and use <code>ggsave("output/intervals.png", chart, width = 8, height = 3.6, dpi = 220)</code>. Which line is longer? Which point is farther right?</p>
 </section>
 <section id="test-the-claim-20-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="test-the-claim-20-minutes">Test the claim · 20 minutes</h2>
+<h2 data-anchor-id="test-the-claim-20-minutes">Test the claim · 20 minutes</h2>
 <p>The two lines describe individual estimates. Our question concerns a <strong>difference</strong>. Use the <a href="https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2024_Instructions_for_Stat_Testing_ACS.pdf">Census Bureau’s comparison guidance</a>. For this exercise, treat sampling covariance between distinct tracts in the same period as negligible. Do not assume that for a city and one of its tracts, a ratio or overlapping years.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> intervals[<span class="fu">match</span>(<span class="fu">c</span>(<span class="st">"1509"</span>, <span class="st">"1303"</span>), intervals<span class="sc">$</span>tract), ]</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(v<span class="sc">$</span>GEOID))</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>delta <span class="ot">&lt;-</span> v<span class="sc">$</span>renter[<span class="dv">1</span>] <span class="sc">-</span> v<span class="sc">$</span>renter[<span class="dv">2</span>]</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>((v<span class="sc">$</span>renter_moe <span class="sc">/</span> <span class="fl">1.645</span>)<span class="sc">^</span><span class="dv">2</span>))</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>delta <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fl">1.645</span> <span class="sc">*</span> se</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Check the order, then the units.</strong> Print <code>v$tract</code> and <code>delta</code>. You should see 1509, then 1303, and a difference of <strong>one housing unit</strong>. If the sign is wrong, check the order in <code>match()</code>. If the interval is implausibly narrow, print <code>v$renter_moe</code>: you need two count margins, not two percentages. A difference interval that includes zero does not establish a winner. It does not prove the places identical, either.</p>
 <ol type="1">
 <li>Explain the order of subtraction. Each 90% margin is approximately 1.645 standard errors. We add the squared standard errors, then take the square root. What does it mean if zero is inside the resulting interval? Why is this different from proving equality?</li>
 <li>Repeat with 1303 minus 806. Print the individual intervals alongside the interval for the difference. Can two intervals overlap even when zero falls outside the interval for the difference? Treat this as a teaching example, not a hunt for significant differences across the city.</li>
@@ -238,13 +251,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 </section>
 <section id="critique-rewrite-the-recommendation-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="critique-rewrite-the-recommendation-15-minutes">Critique: rewrite the recommendation · 15 minutes</h2>
+<h2 data-anchor-id="critique-rewrite-the-recommendation-15-minutes">Critique: rewrite the recommendation · 15 minutes</h2>
 <p>Write a <strong>150-word data biography</strong>. Identify the producer, period, geography, universe, margin and one omission. Explain how your estimate differs from a list of tenants. Would a precision cutoff direct outreach away from people whose housing is already hard to document? Propose a way to ask about organizing priorities without collecting home addresses. Mark one sentence for your poster’s data panel.</p>
 <p><strong>Blackboard discussion:</strong> post the revised recommendation and one question a tenant organizer could answer better than the survey. Do not post personal information. This replaces the regular meeting, not the notebook submission.</p>
 <p><strong>Reading response, scored separately:</strong> use <a href="https://europepmc.org/articles/PMC4232960">Spielman, Folch and Nagle</a> to explain why the geography of uncertainty matters. Identify one labeling or selection decision you changed.</p>
 </section>
 <section id="submit-and-keep-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="submit-and-keep-10-minutes">Submit and keep · 10 minutes</h2>
+<h2 data-anchor-id="submit-and-keep-10-minutes">Submit and keep · 10 minutes</h2>
 <p>Restart R, render the saved notebook, then open the HTML outside RStudio. Submit one compressed Housing folder to Blackboard with source, supporting files, HTML, interval plot, full <code>output/intervals.csv</code>, biography, response and credits. Keep your editable project for <a href="../../labs/lab04/index.html">Lab 4</a>. Install <code>sf</code> in the Console before the next meeting.</p>
 <ul>
 <li><strong>Workflow (1):</strong> the notebook renders from the documented path and exports a complete, readable table and chart.</li>
@@ -258,13 +271,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -768,8 +774,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -781,6 +792,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

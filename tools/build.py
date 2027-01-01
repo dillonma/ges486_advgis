@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
-from xml.etree import ElementTree as ET
+import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import subprocess, shutil, tempfile, os
 
@@ -46,21 +46,16 @@ def check_links(site):
     print(f"Checked {count} local references across {len(pages)} HTML pages.")
 
 
-def check_public_slides(folder):
-    """Catch the teaching edition before including it in the public site."""
-    markers = ("presenter view", "return to slide", "before mirroring:",
-               "if stuck:", "instructor only", "ges486_advgis_instructor")
-    for path in sorted(folder.glob("*.pptx")):
-        with ZipFile(path) as deck:
-            for part in deck.namelist():
-                if not part.startswith("ppt/notesSlides/notesSlide") or not part.endswith(".xml"):
-                    continue
-                note = "".join(ET.fromstring(deck.read(part)).itertext()).casefold()
-                if any(marker in note for marker in markers):
-                    raise ValueError(f"{path}: instructor notes in {part}. Use the student deck.")
+private = re.compile(r"\.(?:pptx?|pptm|ppsx?)\b|(?:^|/)slides/|ges486_advgis_instructor|presenter view|return to slide", re.I)
 
+def check_release(path, contents=None):
+    if private.search(str(path)) or (contents and private.search(contents)):
+        raise ValueError(f"Teaching materials or link in public release: {path}")
 
-check_public_slides(Path("slides"))
+for path in ROOT.rglob("*"):
+    if path.relative_to(ROOT).parts[0] not in {".git", "docs", ".quarto"} and path.is_file():
+        check_release(path.relative_to(ROOT))
+
 packets = {"Portfolio":"lab01", "Tenure":"lab02", "Housing":"lab03", "VerticalCity":"vertical-city", "Heat":"lab07", "Patterns":"lab09"}
 Path("downloads").mkdir(exist_ok=True)
 for name, lab in packets.items():
@@ -90,22 +85,33 @@ with tempfile.TemporaryDirectory() as tmp:
     dest.mkdir()
     for f in ["_quarto.yml","_variables.yml","index.qmd","styles.css"]:
         shutil.copy2(f,dest)
-    for d in ["syllabus","labs","project","downloads","slides","assets"]:
+    for d in ["syllabus","schedule","readings","resources","labs","project","downloads","assets"]:
         shutil.copytree(d,dest/d,ignore=shutil.ignore_patterns("starter",".DS_Store",".quarto",".Rproj.user"))
     subprocess.run(["quarto","render"],cwd=dest,check=True)
     site = dest/"docs"
     (site/".nojekyll").touch()
     check_links(site)
+    for path in site.rglob("*"):
+        if not path.is_file():
+            continue
+        check_release(path, path.read_text() if path.suffix in {".html", ".json"} else None)
+        if path.suffix == ".zip":
+            if path.stem not in packets:
+                raise ValueError(f"Unexpected download: {path}")
+            with ZipFile(path) as z:
+                for entry in z.namelist():
+                    check_release(entry, z.read(entry).decode() if entry.endswith((".md", ".qmd", ".R")) else None)
     for p in ["index.html","syllabus/index.html","labs/index.html","project/index.html",
+              "schedule/index.html","readings/index.html","resources/index.html",
+              "assets/source-sans-pro-regular.woff","assets/source-sans-pro-semibold.woff",
               "labs/lab01/index.html","labs/lab02/index.html",
               "labs/lab03/index.html","labs/lab04/index.html","labs/lab05/index.html",
               "labs/vertical-city/index.html","labs/lab07/index.html","labs/lab08/index.html",
               "labs/lab09/index.html","labs/lab10/index.html","project/studio.html","search.json"]:
         assert (site/p).is_file(), p
-    for prefix in ["slides","downloads"]:
-        for p in Path(prefix).iterdir():
-            if p.is_file() and not p.name.startswith("."):
-                assert p.read_bytes()==(site/p).read_bytes(),p
+    for name in packets:
+        p = Path("downloads", name + ".zip")
+        assert p.read_bytes()==(site/p).read_bytes(),p
     if Path("docs").exists():
         if not (Path("docs")/"search.json").is_file():
             raise RuntimeError("Unexpected docs contents. Inspect before replacing generated output.")

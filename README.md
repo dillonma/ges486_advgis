@@ -4,16 +4,16 @@ Students start an individual research poster in RStudio and Quarto in the first 
 
 ## Spring 2027
 
-This is the reusable course base. [All ten labs](labs/index.qmd) have full instructions, portable projects, data, slides and grading criteria. See the [syllabus](syllabus/index.qmd) and [poster milestones](project/index.qmd).
+This is the reusable course base. [All ten labs](labs/index.qmd) have full instructions, portable projects, data and grading criteria. See the [syllabus](syllabus/index.qmd), [schedule](schedule/index.qmd), [readings](readings/index.qmd), [data and guides](resources/index.qmd) and [poster milestones](project/index.qmd).
 
 - **Course site:** [GitHub Pages](https://dillonma.github.io/ges486_advgis/) serves `docs/` from `main`.
 - **Classroom:** Use RStudio Desktop in Source mode for the live demonstrations. Each lecture starts with a short problem students try on their own computer before the walkthrough.
 - **Positron (optional):** If you already use [Positron for Quarto](https://positron.posit.co/quarto), you can use it for independent work. We teach, demonstrate and troubleshoot in RStudio Desktop, Source mode. You do not need to install a second editor.
-- **Instructor material:** keep solutions, keys and student work out of this public repository, including branches and commit history. Use only the student edition of each PowerPoint. The build checks for the teaching scripts’ standard cues, but read through all notes and comments before committing. None of the class projects require credentials.
+- **Instructor material:** keep solutions, keys and student work out of this public repository, including branches and commit history. Keep both lecture editions in the private teaching repository. The site build rejects presentations and links to them. None of the class projects require credentials.
 - **Housing sequence:** extract [Housing](labs/lab03/starter/) once. Render lab03.qmd (self-paced), lab04.qmd and lab05.qmd in order. Test the full Lab 2 export in `input/tracts.csv` and independent restarts. R packages: dplyr, ggplot2 and, from Lab 4, sf.
 - **Raster sequence:** open the same [Heat project](labs/lab07/starter/) both weeks. Use `source("R/get-scene.R")` once in the Console for the automated Landsat search and download. Both notebooks render offline. If you missed the first week, Lab 8 has a recovery raster.
 
-- **Spatial analysis and print sequence:** open [Patterns](labs/lab09/starter/) once. Install sf and spdep (1.3-5 or later). Lab 9 reads Heat/output/heat-tracts.csv after you copy it to input/. Lab 10 reads output/patterns.gpkg. Both have independent offline entry points. Keep the public PowerPoints separate from any teaching script.
+- **Spatial analysis and print sequence:** open [Patterns](labs/lab09/starter/) once. Install sf and spdep (1.3-5 or later). Lab 9 reads Heat/output/heat-tracts.csv after you copy it to input/. Lab 10 reads output/patterns.gpkg. Both have independent offline entry points.
 - **Poster studio:** [closing guide](project/studio.qmd), [worksheet](labs/lab01/starter/studio.qmd) and [rubric](project/index.qmd). Check both the draft and final handoffs. Students never need to publish work online.
 
 ## Build and check
@@ -31,7 +31,7 @@ Student projects are standalone. Extract each ZIP **outside** the course reposit
 
 Render `lab07.qmd` and `lab08.qmd` in Heat. Test once with no generated files and again with the previous week’s export. See the [raster input guide](labs/lab07/starter/data/README.md).
 
-When adding a lab, register its page in `_quarto.yml`, add its starter to `packets` in `tools/build.py`, and add its editable deck in `slides/`. Update the lab list, schedule, readings, assessment and poster milestone together. Add any new file types deliberately to the ZIP allowlist and test the extracted project.
+When adding a lab, register its page in `_quarto.yml`, add its starter to `packets` in `tools/build.py` if needed. Update the lab list, schedule, readings, assessment and poster milestone together. Add any new file types deliberately to the ZIP allowlist and test the extracted project.
 
 ## Branches and release
 
@@ -41,4 +41,4 @@ When adding a lab, register its page in `_quarto.yml`, add its starter to `packe
 
 ### Each time you teach it
 
-Update `_variables.yml` for dates and meeting details. Review `syllabus/_calendar.md` for every class, holiday and reading, and `syllabus/index.qmd` for the calendar link, deadlines, contact details, grading and policies. Check [UMBC’s syllabus language](https://ecr.umbc.edu/sample-title-ix-responsible-employee-syllabus-language/) and replace `syllabus/_campus.md` if it has changed. Review slide notes, lab submission dates, software screenshots and the poster rubric. Rebuild and test before publishing.
+Update `_variables.yml` for dates and meeting details. Review `syllabus/_calendar.md` for every class, holiday and reading, and `syllabus/index.qmd` for the calendar link, deadlines, contact details, grading and policies. Check [UMBC’s syllabus language](https://ecr.umbc.edu/sample-title-ix-responsible-employee-syllabus-language/) and replace `syllabus/_campus.md` if it has changed. Review private teaching materials, lab submission dates, software screenshots and the poster rubric. Rebuild and test before publishing.

@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -194,10 +205,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, April 16 at 11:59 p.m. Eastern</strong> · 3 lab points · The <a href="../../project/index.html#assessment">full poster draft</a> is a separate 10-point milestone on the same day.</p>
-<p><a href="../../downloads/Patterns.zip" class="primary-action">Same Patterns project</a> <a href="../../slides/10-what-should-the-reader-see-first.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><a href="../../downloads/Patterns.zip" class="primary-action">Same Patterns project</a> <a href="../../readings/index.html#lab10" class="next-action">Reading for Lab 10</a></p>
 <p>A reader points to a gray tract: “So the people who live here are safe?” If an accurate calculation invites that interpretation, the map still needs work. Your job is to find the first misreading, revise the figure and check whether the change helped.</p>
+<p><strong>Plan two work sessions.</strong> Use the first for the shared Patterns comparison. Before the second, bring your own map layer, the draft from March and the result of your method check. In the second session, repeat the export and reader test on your own question. Reuse the workflow, not the Baltimore conclusion. The two submissions are listed at the end.</p>
 <section id="encounter-cover-the-caption" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-cover-the-caption">Encounter: cover the caption</h2>
+<h2 data-anchor-id="encounter-cover-the-caption">Encounter: cover the caption</h2>
 <p>Open your <a href="../../labs/lab09/index.html">Lab 9</a> map. Hide the caption and show the figure to a partner for 30 seconds. Ask what the colors compare, what the pale areas mean and where the estimate may rest on very little observed ground. Record their first answer without a name. Do not explain the image first.</p>
 <p>Continue in <strong>Patterns</strong>. Open <code>lab10.qmd</code> in RStudio Desktop and run preflight. It checks the saved GeoPackage and prints the two-way table. Write down the count for every class of <code>q_flag</code> and the number below half coverage. If your notebook reports recovery mode, follow the alternative here.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -215,9 +227,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="demonstrate-from-an-analytical-layer-to-a-composition" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-from-an-analytical-layer-to-a-composition">Demonstrate: from an analytical layer to a composition</h2>
+<h2 data-anchor-id="demonstrate-from-an-analytical-layer-to-a-composition">Demonstrate: from an analytical layer to a composition</h2>
 <section id="keep-the-result-intact" class="level3">
-<h3 class="anchored" data-anchor-id="keep-the-result-intact">Keep the result intact</h3>
+<h3 data-anchor-id="keep-the-result-intact">Keep the result intact</h3>
 <ol type="1">
 <li>In QGIS start a new project. Save as <code>Patterns.qgz</code> beside <code>Patterns.Rproj</code>. In Project → Properties → General, save paths as <strong>relative</strong>. Set the project CRS to <strong>EPSG:26985</strong>. Open the GeoPackage through the Browser and add only <strong>patterns</strong>. Check 199 features in the attribute table. Compare counts for each code with the R table, using Select by Expression, then clear the selection.</li>
 <li>Open Layer Styling (F7) or Properties → Symbology. Choose <strong>Categorized</strong>, set Value to <code>q_flag</code> and click <strong>Classify</strong>. Keep the resulting codes intact. A graduated ramp for these codes would imply a numeric order. Inspect nulls before removing a catch-all category. Do not edit the values to fix the legend.</li>
@@ -231,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="build-a-layout-at-its-intended-size" class="level3">
-<h3 class="anchored" data-anchor-id="build-a-layout-at-its-intended-size">Build a layout at its intended size</h3>
+<h3 data-anchor-id="build-a-layout-at-its-intended-size">Build a layout at its intended size</h3>
 <ul>
 <li><strong>Page:</strong> Project → New Print Layout. Name it Poster map. Right-click the page → Page Properties. Choose Custom and set width <strong>300 mm</strong>, height <strong>335 mm</strong>, portrait. This is the map panel, not the 40 × 30 inch poster.</li>
 <li><strong>Frame:</strong> Add Item → Add Map. Draw a frame across the upper 275 mm. Use Move Item Content to center the whole city with a little space at every edge. Lock the layer list. Leave style locking off until both versions are done. Keep north up and set rotation to zero for this example.</li>
@@ -240,7 +252,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 <section id="revise-the-first-misreading" class="level3">
-<h3 class="anchored" data-anchor-id="revise-the-first-misreading">Revise the first misreading</h3>
+<h3 data-anchor-id="revise-the-first-misreading">Revise the first misreading</h3>
 <p>Double-click each symbol to change its appearance, then edit the legend text. Try burnt orange <code>#b44717</code> for HH, blue <code>#195d89</code> for LL and pale gray <code>#e3e6e6</code> for NS, with narrow white outlines. Identify contrast classes separately if present. Do not assign blank or missing records to NS. Check that the distinction survives grayscale or explain it with direct labels and a text alternative.</p>
 <p>Under <a href="https://docs.qgis.org/3.40/en/docs/user_manual/style_library/label_settings.html">Labels</a>, choose Single Labels. Select the expression button beside Value. Try this expression, then adapt the named tracts to your evidence:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span></span>
@@ -256,7 +268,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="export-then-inspect-the-file" class="level3">
-<h3 class="anchored" data-anchor-id="export-then-inspect-the-file">Export, then inspect the file</h3>
+<h3 data-anchor-id="export-then-inspect-the-file">Export, then inspect the file</h3>
 <ol type="1">
 <li>Choose Layout → <a href="https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/create_output.html">Export as Image</a>. Use PNG at 300 dpi, antialiasing on, crop to content off, world file off. The example produces about 3,543 × 3,956 px. Export the revision as <code>output/after.png</code>. Open both images outside QGIS. A screenshot of the interface is not your final map.</li>
 <li>Save the project. Close QGIS, reopen the saved project from a copy of the folder, then open Project → Layouts → Poster map. Check for missing data, clipped marks and mismatched keys. Count the crosses again. Return to RStudio and render <code>lab10.qmd</code> with both images in place.</li>
@@ -265,7 +277,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 <section id="critique-whose-argument-survives-the-export" class="level2">
-<h2 class="anchored" data-anchor-id="critique-whose-argument-survives-the-export">Critique: whose argument survives the export?</h2>
+<h2 data-anchor-id="critique-whose-argument-survives-the-export">Critique: whose argument survives the export?</h2>
 <p>For the <strong>individual full draft</strong>, carry the workflow to your own project. Import your own analytical result, choose an appropriate encoding, save the QGIS project and its authorized inputs inside your Portfolio and export only the composition to <code>figures/main-map.png</code>. Do not substitute our Baltimore figure for your research.</p>
 <p>In <code>poster.qmd</code>, replace the prompt and the commented image with one active line like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Your result, place, unit, period and source.](figures/main-map.png)</span>{width="98%"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -273,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Reading response:</strong> use a passage from <a href="https://doi.org/10.1068/a37326">Pavlovskaya</a> to reconsider what the map can represent. Identify one relationship your symbols omit, such as paid breaks, unpaid care or control over housing repairs. Change one mark, caption or distribution decision.</p>
 </section>
 <section id="submit-and-keep" class="level2">
-<h2 class="anchored" data-anchor-id="submit-and-keep">Submit and keep</h2>
+<h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
 <p>Use Blackboard for both submissions. For <strong>Lab 10</strong>, submit Patterns with your saved project, source layer, before and after PNGs, edited QMD and rendered HTML. Describe a matching detail, the reader test and the revision. For the <strong>full draft</strong>, submit the complete independent poster PDF separately. Keep its editable files for <a href="../../project/studio.html">critique and final handoff</a>.</p>
 <ul>
 <li><strong>Workflow (1):</strong> portable QGIS project, matching data, working layout and print-quality export.</li>
@@ -287,13 +299,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -797,8 +802,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -810,6 +820,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

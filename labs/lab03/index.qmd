@@ -5,7 +5,7 @@ subtitle: "Lab 3 · Sampling uncertainty in Baltimore’s rental housing estimat
 
 **Due {{< var labthree >}} at 11:59 p.m. Eastern** · 3 lab points · Self-paced, no regular meetings.
 
-[Download Housing.zip](../../downloads/Housing.zip){.primary-action} [Self-paced slides (.pptx)](../../slides/03-how-uncertain.pptx){.next-action}
+[Download Housing.zip](../../downloads/Housing.zip){.primary-action} [Reading for Lab 3](../../readings/index.qmd#lab3){.next-action}
 
 A tenant union can hold one evening of outreach. Tract 1303 has an estimated 549 renter-occupied homes. Tract 1509 has 550. Before reading the margins, choose where you would start if you wanted to reach more homes. Write the reason in one sentence. Keep it, even if you change your mind.
 
@@ -18,6 +18,8 @@ A tenant union can hold one evening of outreach. Tract 1303 has an estimated 549
 ![The Housing project in RStudio Desktop. Run setup in Source, then check which file the Console used.](../../assets/h-start3.png){fig-alt="The notebook is open in Source. The Console reports the recovery CSV and the two estimates, 549 and 550."}
 
 ## Demonstrate: draw the interval · 20 minutes
+
+**Check yourself before using the survey.** Imagine an estimate of 40 homes with a 90% margin of 6. Write the endpoints and width on paper. In the Console try `40 + c(-1, 1) * 6`. You should get 34 and 46, a width of 12. The point is the estimate. The line shows how much sampling uncertainty surrounds it. Neither shows an address.
 
 Use [ACS table B25003](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003) and its [field definitions](https://api.census.gov/data/2024/acs/acs5/groups/B25003.html). The 2020–2024 survey estimates occupied housing units, not people. `renter_moe` is a 90% margin in **housing units**. A margin of 111 units is not a margin of 111 percentage points on `pct`. A share has a related numerator and denominator and needs its own uncertainty calculation.
 
@@ -46,6 +48,8 @@ delta <- v$renter[1] - v$renter[2]
 se <- sqrt(sum((v$renter_moe / 1.645)^2))
 delta + c(-1, 1) * 1.645 * se
 ```
+
+**Check the order, then the units.** Print `v$tract` and `delta`. You should see 1509, then 1303, and a difference of **one housing unit**. If the sign is wrong, check the order in `match()`. If the interval is implausibly narrow, print `v$renter_moe`: you need two count margins, not two percentages. A difference interval that includes zero does not establish a winner. It does not prove the places identical, either.
 
 1. Explain the order of subtraction. Each 90% margin is approximately 1.645 standard errors. We add the squared standard errors, then take the square root. What does it mean if zero is inside the resulting interval? Why is this different from proving equality?
 2. Repeat with 1303 minus 806. Print the individual intervals alongside the interval for the difference. Can two intervals overlap even when zero falls outside the interval for the difference? Treat this as a teaching example, not a hunt for significant differences across the city.

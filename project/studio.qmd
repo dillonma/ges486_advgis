@@ -11,6 +11,8 @@ Use `studio.qmd` in Portfolio as a working record. If you already started, copy 
 
 ## Test the method · {{< var method >}} {#test}
 
+**Start with a method you have used.** Change the denominator from [Lab 2](../labs/lab02/index.qmd), a threshold from [Lab 5](../labs/lab05/index.qmd), the inclusion rule from [Lab 6](../labs/vertical-city/index.qmd) or the weights from [Lab 8](../labs/lab08/index.qmd). A clear comparison of one place under two rules is sufficient. Interpolation, regression and other methods below are options only if you already use them. You do not need to learn a new model before Wednesday.
+
 Bring one figure and the result of changing one assumption. State the target of your claim first. Compare the same outcome under two defensible choices. Hold other choices still where possible.
 
 | If your figure shows… | Try this | Report this |

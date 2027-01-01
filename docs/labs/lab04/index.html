@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -196,15 +207,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, February 19 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit the <a href="../../project/index.html#assessment">poster proposal</a> separately.</p>
-<p><a href="../../downloads/Housing.zip" class="primary-action">Housing project if needed</a> <a href="../../slides/04-what-does-a-projection-decide.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><a href="../../downloads/Housing.zip" class="primary-action">Housing project if needed</a> <a href="../../readings/index.html#lab4" class="next-action">Reading for Lab 4</a></p>
 <p>The tenant union receives a Baltimore map with 199 polygons and two blank renter shares. One blank belongs there. One is our mistake. Can you tell which is which before recommending where to canvass?</p>
 <section id="encounter-break-a-join-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-break-a-join-10-minutes">Encounter: break a join · 10 minutes</h2>
+<h2 data-anchor-id="encounter-break-a-join-10-minutes">Encounter: break a join · 10 minutes</h2>
 <p>Keep using <code>Housing.Rproj</code> from <a href="../../labs/lab03/index.html">Lab 3</a>. Open <code>lab04.qmd</code> in RStudio Desktop, <strong>Source</strong> mode. If needed run <code>install.packages("sf")</code> once in the Console. Work from <code>output/intervals.csv</code>, your <code>input/tracts.csv</code> or the bundled Lab 2 table, in that order. Record the path in your notebook.</p>
 <p>Run setup. It changes a single ID in a copy called <code>broken</code>. The <a href="https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip">2024 TIGER/Line boundaries</a> are unchanged. Compare <code>nrow(trial)</code>, <code>sum(is.na(trial$tract))</code> and <code>sum(is.na(trial$pct))</code>. Why can a left join preserve the expected row count and still lose a relationship?</p>
 </section>
 <section id="demonstrate-audit-before-repair-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-audit-before-repair-15-minutes">Demonstrate: audit before repair · 15 minutes</h2>
+<h2 data-anchor-id="demonstrate-audit-before-repair-15-minutes">Demonstrate: audit before repair · 15 minutes</h2>
+<p><strong>Read the join as a question.</strong> <code>left_join(tracts, tab, by = "GEOID")</code> starts with the polygons on the left and attaches matching attributes. <code>anti_join(ids, tab, by = "GEOID")</code> asks which polygons have no record. Reverse the inputs to ask which records have no polygon. Neither test tells you whether a matched rate has a valid denominator.</p>
 <p>The geometry records carry <code>tr_name</code>. The table carries <code>tract</code>. These are display labels. Use the full 11-character <code>GEOID</code> as a relationship key. The setup strips geometry from <code>ids</code> for the key audit only.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(ids<span class="sc">$</span>GEOID))</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(ids, broken, <span class="at">by =</span> <span class="st">"GEOID"</span>)</span>
@@ -216,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 </section>
 <section id="measure-the-same-two-polygons-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="measure-the-same-two-polygons-15-minutes">Measure the same two polygons · 15 minutes</h2>
+<h2 data-anchor-id="measure-the-same-two-polygons-15-minutes">Measure the same two polygons · 15 minutes</h2>
 <p>Inspect <code>st_crs(joined)$epsg</code>, <code>st_is_longlat(joined)</code> and <code>st_bbox(joined)</code>. The source uses NAD83 longitude and latitude. Use <a href="https://r-spatial.github.io/sf/reference/st_transform.html">st_transform</a> to change the coordinates. Assigning a different CRS label to the same numbers is not a transformation.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>city <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(joined, <span class="dv">26985</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">st_crs</span>(city)<span class="sc">$</span>units_gdal</span>
@@ -227,7 +239,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Pause and check.</strong> Confirm that both <code>GEOID</code> and <code>pct</code> are identical before and after transformation. If the coordinates still look like longitude and latitude, inspect the object you measured.</p>
 </section>
 <section id="change-the-relationship-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="change-the-relationship-10-minutes">Change the relationship · 10 minutes</h2>
+<h2 data-anchor-id="change-the-relationship-10-minutes">Change the relationship · 10 minutes</h2>
 <p>Run the <code>locate</code> chunk to read three instructor-selected points. Longitude comes first. These coordinates start in WGS84, not the tract file’s source CRS. Transform them to the same local CRS.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hits <span class="ot">&lt;-</span> <span class="fu">st_within</span>(centres, city)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lengths</span>(hits)</span>
@@ -237,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Explain what <a href="https://r-spatial.github.io/sf/reference/st_join.html">the predicate</a> means. Inspect a zero or multiple match before changing the rule. What if a center lies precisely on a shared boundary? These points locate <a href="../../labs/vertical-city/index.html">Lab 6</a> samples. They do not establish neighborhood boundaries.</p>
 </section>
 <section id="map-and-reopen-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="map-and-reopen-15-minutes">Map and reopen · 15 minutes</h2>
+<h2 data-anchor-id="map-and-reopen-15-minutes">Map and reopen · 15 minutes</h2>
 <p>Build <code>locator</code> with <code>ggplot()</code>. Add <code>geom_sf(data = city)</code> as context, <code>geom_sf(data = focus)</code> in a distinct fill and <code>geom_sf(data = centres)</code> in a contrasting point symbol. Label both comparison tracts, using leader lines or a key where needed. Include the place, unit, source, date and a statement of what the points represent. Save <code>output/locator.png</code> with <code>ggsave()</code>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -248,7 +260,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Close any QGIS layers using your files. Uncomment <code>export</code> and render. Reopen <code>output/housing.gpkg</code>, layer <code>housing</code>, with <code>use_map()</code>. Check the key order, CRS, validity and the missing share. A fresh <a href="../../labs/lab05/index.html">Lab 5</a> can use <code>data/restart.gpkg</code>, but that is not a substitute for your own Lab 4 export.</p>
 </section>
 <section id="critique-and-submit-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="critique-and-submit-10-minutes">Critique and submit · 10 minutes</h2>
+<h2 data-anchor-id="critique-and-submit-10-minutes">Critique and submit · 10 minutes</h2>
+<p><strong>For your proposal:</strong> open a sample from each proposed source, not just its landing page. Write down what one row represents, the dates, the geography and how the two sources could be compared. If they cannot be linked safely, narrow the question or use a side-by-side comparison. Include the decision in your existing proposal, not a second report.</p>
 <p>Explain which outreach decision could change if a lost key looked like zero renters. Distinguish a statistical tract from a place where tenants organize. Carry one measurement choice and one limit to your <strong>separate proposal</strong>, also due Friday, February 19.</p>
 <p><strong>Reading response, scored separately:</strong> use O’Sullivan chapter 3 or <a href="https://walker-data.com/census-r/census-geographic-data-and-applications-in-r.html">Walker chapter 5</a> to challenge your key, unit or map. Describe your revision.</p>
 <p>Submit one compressed Housing folder on Blackboard with source, inputs, HTML, audit, area comparison, three point matches, locator, GeoPackage and response. Keep the project for next week.</p>
@@ -264,13 +277,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -774,8 +780,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -787,6 +798,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

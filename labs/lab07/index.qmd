@@ -5,7 +5,7 @@ subtitle: "Lab 7 · What a satellite can measure"
 
 **Due {{< var labseven >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Download Heat.zip](../../downloads/Heat.zip){.primary-action} [Lecture slides (.pptx)](../../slides/07-how-hot-is-baltimore.pptx){.next-action}
+[Download Heat.zip](../../downloads/Heat.zip){.primary-action} [Reading for Lab 7](../../readings/index.qmd#lab7){.next-action}
 
 A worker center wants to know where to start documenting dangerous summer conditions. You have one daytime satellite image. Before you recommend a place to visit, find out why part of Baltimore looks colder than Antarctica.
 
@@ -35,6 +35,8 @@ Read `data/README.md` and inspect `scene.json`. Record acquisition time, scene I
 
 ### Crop, mask and screen
 
+**Read a single cell first.** A band is a grid of one kind of value. Use `names(scene)` to identify the bands and `scene[1, 1]` to inspect the top-left cell across them. A digital number is a stored code, not yet a temperature. The QA band holds several yes/no flags in the same integer. Test the supplied helper on `x$qa_pixel` after masking, not on the thermal band.
+
 Print `dim(scene)`, `names(scene)`, `ext(scene)`, `origin(scene)`, `res(scene)` and `crs(scene, describe = TRUE)`. Compare the city and grid before combining them.
 
 ```r
@@ -51,6 +53,8 @@ What is still inside the rectangle after cropping? The mask uses cell centers. B
 Use `ifel(condition, value, NA)` to keep clear land with a thermal digital number from 293 to 65535. Apply the [USGS conversion](https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products) once: `thermal_dn * 0.00341802 + 149 - 273.15`. Call the layer `temp`. Compare its minimum, maximum, mean and valid count with the unscreened calculation inside the same boundary. Show what happens to a fill value of zero.
 
 ### Compare temperature and greenness
+
+Before combining bands, print the screened minimum and maximum. Inspect one reason for exclusion. If the extreme cold value remains, check for thermal fill before reconsidering Baltimore’s weather. Keep the valid temperature mask separate from the more restrictive set of cells valid for both temperature and greenness.
 
 1. Convert red and near infrared **separately** with `DN * 0.0000275 - 0.2`. Retain reflectance between 0 and 1 on clear land. Require a positive sum.
 2. Compute [NDVI](https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index) as `(nir - red) / (nir + red)`. Check that finite values fall in [−1, 1]. Explain why using unscaled integers changes the result.

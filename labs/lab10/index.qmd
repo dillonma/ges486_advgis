@@ -5,9 +5,11 @@ subtitle: "Lab 10 · Finish a map in QGIS and place it on your poster"
 
 **Due {{< var labten >}} at 11:59 p.m. Eastern** · 3 lab points · The [full poster draft](../../project/index.qmd#assessment) is a separate 10-point milestone on the same day.
 
-[Same Patterns project](../../downloads/Patterns.zip){.primary-action} [Lecture slides (.pptx)](../../slides/10-what-should-the-reader-see-first.pptx){.next-action}
+[Same Patterns project](../../downloads/Patterns.zip){.primary-action} [Reading for Lab 10](../../readings/index.qmd#lab10){.next-action}
 
 A reader points to a gray tract: “So the people who live here are safe?” If an accurate calculation invites that interpretation, the map still needs work. Your job is to find the first misreading, revise the figure and check whether the change helped.
+
+**Plan two work sessions.** Use the first for the shared Patterns comparison. Before the second, bring your own map layer, the draft from March and the result of your method check. In the second session, repeat the export and reader test on your own question. Reuse the workflow, not the Baltimore conclusion. The two submissions are listed at the end.
 
 ## Encounter: cover the caption
 

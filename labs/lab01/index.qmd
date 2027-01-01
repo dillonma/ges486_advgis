@@ -3,9 +3,9 @@ title: "Who appears in a skyline?"
 subtitle: "Lab 1 · RStudio, Quarto and the beginnings of a poster"
 ---
 
-**Due {{< var labone >}}** · 3 lab points · Submit through Blackboard.
+**Due {{< var labone >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Download Portfolio.zip](../../downloads/Portfolio.zip){.primary-action} [Lecture slides (.pptx)](../../slides/01-thinking-geographically.pptx){.next-action}
+[Download Portfolio.zip](../../downloads/Portfolio.zip){.primary-action} [Reading for Lab 1](../../readings/index.qmd#lab1){.next-action}
 
 Maybe you know a block well enough to notice when a building is missing from a map. What if the map includes the footprint, but the database lacks its height? Start with a simple table. You’ll come back to the buildings in [Lab 6](../vertical-city/index.qmd).
 
@@ -56,6 +56,8 @@ Each square is 600 m on a side. A footprint is assigned by a point inside it, so
 Open `poster.qmd`. Replace the title and author, then write a paragraph under **Why this place?** Name a social or environmental process, a spatial comparison, and someone who might use or challenge your result. Change one more section to name a source and something it cannot tell you. Leave the other prompts intact.
 
 Render the poster. Check for **one landscape PDF page, 40 × 30 inches**. The starter includes the [sciposter extension](https://github.com/chrischizinski/quarto-sciposter). If the format is missing, restore the entire `_extensions` folder before trying again. Do not install a different template.
+
+**Reading response, scored separately:** use [this week’s reading](../../readings/index.qmd#lab1) to question one choice in your comparison. Name a particular passage and show how it changes the way you describe the gray footprints.
 
 ## Submit · 5 minutes
 

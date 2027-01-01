@@ -1,3 +1,5 @@
+@font-face{font-family:"Source Sans Pro";src:url("assets/source-sans-pro-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("assets/source-sans-pro-semibold.woff") format("woff");font-weight:600 700;font-display:swap}
 :root {
   --ink:#152e34; --green:#00665e; --muted:#415b60; --line:#ced9d8;
   --body-size:clamp(1rem,.97rem + .2vw,1.12rem);
@@ -6,25 +8,31 @@
   --section-size:clamp(1.7rem,1.47rem + .65vw,2.4rem);
   --third-size:clamp(1.28rem,1rem + .54vw,1.62rem);
 }
-body,.navbar,.nav-footer,.sidebar {font-family: "Source Sans Pro", "Segoe UI", sans-serif; color:var(--ink)}
+body,.navbar,.nav-footer,.sidebar {font-family: "Source Sans Pro", "Noto Sans", sans-serif; color:var(--ink)}
 body{font-size:var(--body-size);line-height:1.61}
-h1,h2,h3{font-family:Georgia,"Liberation Serif",serif;font-weight:600;color:var(--ink);text-wrap:balance;letter-spacing:-.023em}
+h1,h2,h3{font-family:"Liberation Serif","Noto Serif",serif;font-weight:600;color:var(--ink);text-wrap:balance;letter-spacing:-.023em}
 h2{font-size:var(--section-size);border-bottom:0;margin-top:2.35rem}
 h3{font-size:var(--third-size)}
 a,.navbar-nav .nav-link.active,#TOC a.nav-link.active {color:var(--green)!important;text-underline-offset:.17em}
 a:hover {text-decoration-thickness:2px}
 a:focus-visible{outline:3px solid #b55525;outline-offset:4px}
 .navbar{border-bottom:1px solid var(--line);padding-block:.9rem}
-.navbar-brand, .navbar .navbar-brand {font-weight:700;letter-spacing:.015em;color:var(--ink)!important}
+.navbar-brand, .navbar .navbar-brand {font-weight:700;font-size:1.24rem;letter-spacing:.015em;color:var(--ink)!important}
+.navbar-nav a:hover,.next-action:hover{color:var(--green)!important;text-decoration:underline}
+:is(button,input):focus-visible{outline:3px solid #ae4317;outline-offset:3px}
 .navbar .nav-link{color:var(--ink)!important;font-size:1.02rem}
 .navbar .navbar-nav{gap:.7rem}
 .navbar-nav .nav-link.active {font-weight:600}
 .opening,.below-fold,.source-credit{width:min(100%,77rem);margin-inline:auto}
-.opening{display:grid;grid-template-columns:41fr 59fr;gap:3%;align-items:center;padding:3rem 1rem 2.7rem}
+.opening{display:grid;grid-template-columns:43fr 57fr;gap:4%;align-items:center;padding:2.4rem 1rem 2rem}
+.intro-copy p:has(.meeting){margin:.4rem 0;line-height:1.4}
+.meeting{font-size:var(--small-size);color:var(--muted)}
+.intro-map{max-width:37rem;justify-self:end;width:100%}
+.intro-map img{display:block}
 .intro-copy h1{font-size:var(--display-size);margin:.6rem 0 1.2rem;line-height:1.02;letter-spacing:-.052em}
 .eyebrow{font-size:var(--small-size);color:var(--green);text-transform:uppercase;font-weight:650;letter-spacing:.115em}
 .intro-copy p{font-size:clamp(1.1rem,1.04rem + .32vw,1.36rem);line-height:1.52;max-width:31rem}
-.intro-copy p:last-child{margin-top:1.6rem}
+.intro-copy p:last-child{margin-top:1.25rem}
 a.primary-action{display:inline-block;padding:.65rem 1.05rem;border-radius:4px;background:var(--green);color:white!important;text-decoration:none;font-weight:600;font-size:1.04rem;margin:.3rem 1.1rem .35rem 0}
 a.primary-action:hover{background:#104459}
 a.next-action{display:inline-block;font-size:1.04rem;font-weight:600}
@@ -49,15 +57,39 @@ p,li,td{overflow-wrap:break-word}
 li{margin-block:.27rem}
 nav li{margin:0}
 #TOC{font-size:var(--small-size);line-height:1.4}
+main :is(p,li,td) > code{white-space:normal;overflow-wrap:anywhere}
+main img{max-width:100%;height:auto}
+main figure img{border:1px solid var(--line)}
+#title-block-header h1{line-height:1.13}
+.table td{vertical-align:top}
+.table td p:last-child{margin-bottom:0}
+.table :is(td,th){width:auto!important}
+.table colgroup{display:none}
+.table tr:nth-child(2n) td{background:#f5f9f8}
+.table td:first-child,.table th:first-child{padding-left:.5rem}
+.table a{font-weight:600}
+#weekly-plan td:first-child{min-width:5rem}
+@media(max-width:1040px){.opening{padding-inline:0}}
 @media(max-width:800px) {
+  .intro-map{justify-self:center}
+  .intro-copy p{max-width:100%}
   main :is(p, li, td) > code {white-space:normal!important;overflow-wrap:anywhere}
   .opening,.pathway,.panel-pair{grid-template-columns:1fr;gap:1rem}
-  .opening{padding:.6rem 0 1.5rem}
+  .opening{padding:.4rem 0 1.1rem}
   .below-fold,.source-credit{padding-left:0;padding-right:0}
   .intro-copy p:last-child{margin-top:1rem}
   .navbar .navbar-nav{gap:0}
   .table td:first-child{min-width:3.4rem}
   .table td,.table th{overflow-wrap:anywhere;padding:.5rem .35rem .6rem 0}
   .route p:last-child{margin-bottom:.4rem}
+}
+@media(max-width:600px) {
+  .intro-copy h1{font-size:clamp(2.65rem,12.8vw,3.35rem)}
+  .table:has(th:nth-child(3)),.table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;width:100%}
+  .table:has(th:nth-child(3)) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .table:has(th:nth-child(3)) tbody tr{padding:.5rem 0;border-bottom:1px solid var(--line)}
+  .table:has(th:nth-child(3)) tbody td{border:0;text-align:left!important;padding:.27rem .5rem}
+  .table:has(th:nth-child(3)) td > p:only-child{display:inline}
+  .table:has(th:nth-child(3)) td[data-heading]:not(:first-child)::before{content:attr(data-heading) ": ";font-weight:600;color:var(--green)}
 }
 @media print{a.primary-action{background:white;color:black!important}.navbar,.nav-footer,#TOC{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}

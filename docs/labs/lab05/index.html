@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -196,15 +207,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, February 26 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
-<p><a href="../../downloads/Housing.zip" class="primary-action">Housing project if needed</a> <a href="../../slides/05-which-classification.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><a href="../../downloads/Housing.zip" class="primary-action">Housing project if needed</a> <a href="../../readings/index.html#lab5" class="next-action">Reading for Lab 5</a></p>
 <p>A field team will send extra canvassers only to tracts in the darkest class. Tract 203 has a renter share just under 80%. Predict what happens if the lower edge of the darkest class shifts to 75%. What changed for residents?</p>
 <section id="encounter-inspect-your-layer-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-inspect-your-layer-10-minutes">Encounter: inspect your layer · 10 minutes</h2>
+<h2 data-anchor-id="encounter-inspect-your-layer-10-minutes">Encounter: inspect your layer · 10 minutes</h2>
 <p>Open <code>Housing.Rproj</code> and <code>lab05.qmd</code> in RStudio Desktop, <strong>Source</strong> mode. Run setup. It reads <a href="../../labs/lab04/index.html">Lab 4’s</a> <code>output/housing.gpkg</code> first, then <code>data/restart.gpkg</code> if the export is absent. If a damaged export stops the check, keep a copy under another name and explain the restart. Record the path.</p>
 <p>Read <code>summary(p)</code>. Confirm 199 polygons, 198 defined percentages and one undefined share. The universe is occupied housing units, not households contacted. Do not discard a polygon, round the percentages or replace missingness with zero.</p>
 </section>
 <section id="demonstrate-write-three-rules-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-write-three-rules-15-minutes">Demonstrate: write three rules · 15 minutes</h2>
+<h2 data-anchor-id="demonstrate-write-three-rules-15-minutes">Demonstrate: write three rules · 15 minutes</h2>
 <p>Each map has five ordered classes. Give each rule six strictly increasing endpoints. Keep the unrounded break table in your notebook.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>equal <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">20</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>quintile <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">unname</span>(<span class="fu">quantile</span>(p, (<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)<span class="sc">/</span><span class="dv">5</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">type =</span> <span class="dv">7</span>)), <span class="dv">100</span>)</span>
@@ -217,14 +228,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Uncomment <code>cuts</code> in the notebook and print <code>do.call(rbind, cuts)</code>. If you prefer another invitation rule, test it <strong>after</strong> the common three.</p>
 </section>
 <section id="test-the-edges-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="test-the-edges-15-minutes">Test the edges · 15 minutes</h2>
+<h2 data-anchor-id="test-the-edges-15-minutes">Test the edges · 15 minutes</h2>
+<p><strong>First function:</strong> put one repeatable decision inside braces. In the Console try this smaller example, then change the threshold. The last expression supplies the result. The function only uses the values you pass in.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>eligible <span class="ot">&lt;-</span> <span class="cf">function</span>(x, threshold) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(threshold) <span class="sc">==</span> <span class="dv">1</span>L, <span class="fu">is.finite</span>(threshold))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  x <span class="sc">&gt;=</span> threshold</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">eligible</span>(<span class="fu">c</span>(<span class="dv">74</span>, <span class="dv">75</span>, <span class="dv">80</span>, <span class="cn">NA</span>), <span class="dv">75</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Which values changed, and which stayed unknown? Your <code>band()</code> function will return class numbers instead of yes or no. Use <code>length(b)</code>, <code>all(is.finite(b))</code> and <code>all(diff(b) &gt; 0)</code> to check the breaks before running the classification.</p>
 <p>Use <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html">cut</a> to write <code>band(x, b)</code>. Check six finite, strictly increasing boundaries from 0 to 100. Reject out-of-range nonmissing values. Inside the function use:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span>(x, <span class="at">breaks =</span> b, <span class="at">labels =</span> <span class="cn">FALSE</span>, <span class="at">right =</span> <span class="cn">FALSE</span>, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span>(x, <span class="at">breaks =</span> b, <span class="at">labels =</span> <span class="cn">FALSE</span>, <span class="at">right =</span> <span class="cn">FALSE</span>, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run the supplied <code>probe</code> through the equal and parity rules. Exactly 45 enters the middle parity band, 55 enters the next, 100 belongs to class 5 and an undefined share stays missing. Test two identical values on a break and one deliberately repeated boundary in the Console. Do not leave a failing command in the render. If empirical breaks coincide, reconsider the class count instead of splitting ties arbitrarily.</p>
 <p>Use <code>lapply(cuts, function(b) band(p, b))</code> to build <code>classes</code>. For each method count <code>table(factor(v, levels = 1:5), useNA = "always")</code>, where <code>v</code> is one vector of assignments. Each column should sum to 199, including the undefined category.</p>
+<p><strong>Read the list one method at a time.</strong> <code>cuts[[1]]</code> is the first vector of breaks. <code>lapply()</code> repeats the same function for each vector and keeps the names. Check <code>identical(classes[[1]], band(p, cuts[[1]]))</code> before making the maps. Use <code>na.rm = TRUE</code> when counting switches, but report the undefined share separately.</p>
 </section>
 <section id="hold-the-map-still-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="hold-the-map-still-15-minutes">Hold the map still · 15 minutes</h2>
+<h2 data-anchor-id="hold-the-map-still-15-minutes">Hold the map still · 15 minutes</h2>
 <p>Uncomment the <code>maps</code> chunk. Open <code>R/panels.R</code> to see how the helper keeps extent, order, palette and boundaries fixed. It draws your assignments, not a new classification. Check the saved PNG, not just a small Plots pane. Which tracts draw attention under one rule but not another?</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -236,7 +255,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Trace 203, 1303, 1509, 1003 and one tract of your choice through the three legends. Contrast a switch with a stable class. What does the map leave out about the sampling margins from <a href="../../labs/lab03/index.html">Lab 3</a>?</p>
 </section>
 <section id="check-the-handoff-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="check-the-handoff-10-minutes">Check the handoff · 10 minutes</h2>
+<h2 data-anchor-id="check-the-handoff-10-minutes">Check the handoff · 10 minutes</h2>
 <p>Complete <code>export</code>. Save <code>breaks.csv</code>, <code>classes.csv</code> and <code>classes.gpkg</code> under <code>output/</code>. Reopen the layer with <code>st_read()</code> and check 199 keys and the same missing category. Install <a href="https://qgis.org/download/">QGIS</a> by next week.</p>
 <p><strong>Optional QGIS preview:</strong> add the <code>classes</code> layer and choose <strong>Properties → Symbology → Categorized</strong>. Use the expression <code>coalesce("fixed", 0)</code>. Classify, set code 0 to brown and label it “Undefined share.” Use sequential colors for 1–5, relabel them with your break ranges and check tract 203 with Identify. The zero is a display code only. Do not recalculate the percentages. Close the layer before another render.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -247,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="critique-and-submit-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="critique-and-submit-10-minutes">Critique and submit · 10 minutes</h2>
+<h2 data-anchor-id="critique-and-submit-10-minutes">Critique and submit · 10 minutes</h2>
 <p>Write <strong>about 100 words</strong> to the field team. Choose a rule, explain a consequence for one tract and say what else organizers would need before using it. A tract’s renter share cannot tell us whether a landlord controls several buildings or who has time to attend. Name a sensitivity check for your own poster.</p>
 <p><strong>Reading response, scored separately:</strong> use <a href="https://doi.org/10.1111/j.1467-8306.2006.00513.x">Schuurman</a> or O’Sullivan chapter 5 to revise one category or legend. GES 687: also use <a href="https://doi.org/10.1080/00330120903143466">Carter</a>. If you map racial categories, identify who defined them, where they overlap and what your grouping suppresses.</p>
 <p>Submit one compressed Housing folder with notebook, HTML, inputs, helper files, maps, break and class tables, GeoPackage, recommendation, response and credits. Keep the classification comparison for the <a href="../../project/index.html#assessment">first poster draft</a>. In <a href="../../labs/vertical-city/index.html">Lab 6</a>, ask what it means when an entire building disappears from a skyline.</p>
@@ -263,13 +282,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -773,8 +785,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -786,6 +803,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

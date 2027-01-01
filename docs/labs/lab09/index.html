@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -194,10 +205,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, April 9 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
-<p><a href="../../downloads/Patterns.zip" class="primary-action">Patterns project for Labs 9 and 10</a> <a href="../../slides/09-is-a-cluster-an-explanation.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><a href="../../downloads/Patterns.zip" class="primary-action">Patterns project for Labs 9 and 10</a> <a href="../../readings/index.html#lab9" class="next-action">Reading for Lab 9</a></p>
 <p>A cooling coalition can pay for a short series of field visits. It wants to start where hotter surfaces cluster. A city analyst proposes counting every tract that touches another. A worker asks whether a road, a gate or a shift schedule matters more. Which relationship can you actually measure today?</p>
 <section id="encounter-name-the-neighbors" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-name-the-neighbors">Encounter: name the neighbors</h2>
+<h2 data-anchor-id="encounter-name-the-neighbors">Encounter: name the neighbors</h2>
 <ol type="1">
 <li>Extract <strong>Patterns</strong> once and open <code>Patterns.Rproj</code> in RStudio Desktop. In the Console, install missing packages with <code>install.packages(c("sf", "spdep"))</code>. Use spdep 1.3-5 or later. Open <code>lab09.qmd</code> in Source mode.</li>
 <li>Copy your complete, unrounded <a href="../../labs/lab08/index.html">Lab 8</a> <code>heat-tracts.csv</code> to <code>input/</code>. Without it, setup reads <code>data/restart.csv</code>. State which you used. If setup rejects a present file, inspect it rather than deleting rows.</li>
@@ -211,14 +222,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="demonstrate-make-the-rule-explicit" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-make-the-rule-explicit">Demonstrate: make the rule explicit</h2>
+<h2 data-anchor-id="demonstrate-make-the-rule-explicit">Demonstrate: make the rule explicit</h2>
 <section id="check-the-table-before-the-statistic" class="level3">
-<h3 class="anchored" data-anchor-id="check-the-table-before-the-statistic">Check the table before the statistic</h3>
+<h3 data-anchor-id="check-the-table-before-the-statistic">Check the table before the statistic</h3>
 <p>Open <code>R/prepare.R</code>. Find the lines that test uniqueness, match GEOIDs, project to Maryland meters and give x its names. In your notebook, print the input, sample size, missing values and range of coverage. Explain why <code>nrow()</code> alone cannot catch a shuffled table. Why does a missing renter percentage not automatically exclude a tract from this analysis?</p>
 <p><code>x</code> contains one <strong>valid-area mean land surface temperature</strong> per tract for <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1">16 July 2024</a>. Give each tract one observation. Do not substitute population, air temperature or personal exposure. Find the four tracts with less than half coverage. Retain them for this comparison, mark them on both maps and discuss one.</p>
 </section>
 <section id="construct-two-graphs" class="level3">
-<h3 class="anchored" data-anchor-id="construct-two-graphs">Construct two graphs</h3>
+<h3 data-anchor-id="construct-two-graphs">Construct two graphs</h3>
 <p>Type the code into the matching chunks. Use <a href="https://r-spatial.github.io/spdep/reference/poly2nb.html">queen contiguity</a> as the primary specification. A shared vertex suffices. The 0.01 m tolerance addresses tiny coordinate differences, not a ten-meter search radius. For the alternative, connect <a href="https://r-spatial.github.io/spdep/reference/knearneigh.html">four nearest</a> interior points and keep a link selected in either direction. Verify which rule actually gives 1304 more neighbors.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>queen <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(city, <span class="at">queen =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> id, <span class="at">snap =</span> .<span class="dv">01</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>four <span class="ot">&lt;-</span> <span class="fu">knn2nb</span>(<span class="fu">knearneigh</span>(xy, <span class="at">k =</span> <span class="dv">4</span>), <span class="at">row.names =</span> id, <span class="at">sym =</span> <span class="cn">TRUE</span>)</span>
@@ -236,7 +247,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Report links, degree range, islands and components. Reciprocal links count twice in the total. With <a href="https://r-spatial.github.io/spdep/reference/nb2listw.html">W weights</a>, each row sums to one. Compute the weight of one link from 1304 in each graph. A symmetric neighborhood relation need not give symmetric weights. If a row has no neighbors, stop and investigate boundaries and excluded observations. Do not assign a lag of zero by accident.</p>
 </section>
 <section id="test-a-global-pattern" class="level3">
-<h3 class="anchored" data-anchor-id="test-a-global-pattern">Test a global pattern</h3>
+<h3 data-anchor-id="test-a-global-pattern">Test a global pattern</h3>
+<p><strong>Pause at the graph.</strong> For tract 1304, write one neighbor’s ID, that link’s weight and the units of the weighted average. Only move on once the weights sum to one and the IDs match. The global test asks about one pattern across the city. The local screen asks 199 questions about particular tracts. A citywide result cannot tell you which tract to label.</p>
 <p>Ask whether similar values lie near each other more often than under random reassignment of the same observations to a fixed graph. The random-label expectation is (-1/(n-1)). With 199 tracts this is about −0.005, not −1. Use the upper tail because we specified positive association before looking at the result.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">9999</span>L</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>seed <span class="ot">&lt;-</span> <span class="dv">486</span>L</span>
@@ -251,7 +263,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>For each graph, report the observed I, reference expectation, seed, number of permutations and <a href="https://r-spatial.github.io/spdep/reference/moran.mc.html">Monte Carlo p-value</a>. What is the smallest possible upper-tail p-value with this many draws? Explain why smooth sensor measurements or uneven coverage complicate a random-label comparison. A global result cannot tell the coalition where to visit.</p>
 </section>
 <section id="read-a-local-result" class="level3">
-<h3 class="anchored" data-anchor-id="read-a-local-result">Read a local result</h3>
+<h3 data-anchor-id="read-a-local-result">Read a local result</h3>
 <p>Center the tract means. Under row standardization, the lag is a weighted neighbor average. In each pair the first letter describes the focal tract and the second its neighbors. H and L mean above and below the unweighted mean of tract means. HH and LL indicate similar values, HL and LH a contrast. A sign pair alone is not evidence against a null.</p>
 <p>In <a href="https://r-spatial.github.io/spdep/reference/localmoran.html">conditional local permutations</a>, keep the focal value fixed and reassign others without repeating a draw within a row. Use the two-sided simulated rank column, not the normal approximation or folded column. Inspect <code>colnames(perm)</code> inside the function if your version differs.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>screen_local <span class="ot">&lt;-</span> <span class="cf">function</span>(w) {</span>
@@ -279,7 +291,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Compare raw and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html">Benjamini–Hochberg adjusted</a> counts at 0.05. Treat 199 local tests in the primary graph as one family. Repeat separately for sensitivity, not as a second chance to claim a finding. Shared neighbors create dependence. Use this as an exploratory screen, not a guarantee under arbitrary dependence. Report your versions and one-core setting. Differences near the threshold are worth investigating, not reasons to try seeds until a tract qualifies.</p>
 </section>
 <section id="make-a-comparison-someone-else-can-read" class="level3">
-<h3 class="anchored" data-anchor-id="make-a-comparison-someone-else-can-read">Make a comparison someone else can read</h3>
+<h3 data-anchor-id="make-a-comparison-someone-else-can-read">Make a comparison someone else can read</h3>
 <p>Choose at least one changing and one stable tract yourself. Replace or extend the example list. Keep one palette and extent. Add a caption naming <strong>all observed categories</strong>, the meaning of a cross, the scene date, unit and sources. Close the layer in QGIS before rendering.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(a<span class="sc">$</span>GEOID, id), <span class="fu">identical</span>(b<span class="sc">$</span>GEOID, id))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>city<span class="sc">$</span>q_flag <span class="ot">&lt;-</span> a<span class="sc">$</span>flag</span>
@@ -313,15 +325,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Under this palette orange is HH, blue LL, purple HL, green LH, tan a tie and gray <strong>no detection</strong> (NS). Crosses mark less than half coverage. A missing temperature would require a separate symbol and reconsideration of the graph. Gray is neither missing nor a claim of safety.</p>
 </section>
+<section id="optional-from-a-map-to-a-process" class="level3">
+<h3 data-anchor-id="optional-from-a-map-to-a-process">Optional: from a map to a process</h3>
+<p>Suppose an organizing coalition has a contact in tract 1304. In each round, every reached tract can relay a notice to each neighbor once. Before running the code, predict which graph will reach more tracts by round two. Use the graph objects from this notebook.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>reach <span class="ot">&lt;-</span> <span class="cf">function</span>(nb, start, <span class="at">rounds =</span> <span class="dv">3</span>L) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  reached <span class="ot">&lt;-</span> start</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  counts <span class="ot">&lt;-</span> <span class="fu">length</span>(reached)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (step <span class="cf">in</span> <span class="fu">seq_len</span>(rounds)) {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    reached <span class="ot">&lt;-</span> <span class="fu">union</span>(reached, <span class="fu">unlist</span>(nb[reached], <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    counts <span class="ot">&lt;-</span> <span class="fu">c</span>(counts, <span class="fu">length</span>(reached))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setNames</span>(counts, <span class="fu">paste0</span>(<span class="st">"round_"</span>, <span class="dv">0</span><span class="sc">:</span>rounds))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(graphs, reach, <span class="at">start =</span> i)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The starting group and relay rule stay fixed. Only the graph changes. This is a model of a hypothetical process, not an observation of organizing. What happens if a shared workplace matters more than a shared edge, or if nobody has paid time to relay the notice? There is no additional submission.</p>
+</section>
 </section>
 <section id="critique-what-would-you-investigate" class="level2">
-<h2 class="anchored" data-anchor-id="critique-what-would-you-investigate">Critique: what would you investigate?</h2>
+<h2 data-anchor-id="critique-what-would-you-investigate">Critique: what would you investigate?</h2>
 <p>Write 100–150 words to the coalition. Trace one change through the tract mean, lag and adjusted value. Contrast it with one stable result. Name a process that could produce the pattern, a plausible rival and a way to distinguish them without publishing household locations. Who controls shade investment, the pace of work or the timing of a rest break? What evidence would workers or caregivers want collected before the map travels?</p>
 <p>For the <a href="../../project/index.html#method">April 7 method studio</a>, bring one figure from your own project, a rival method and one result of changing an assumption. You do not have to put Moran’s I on your poster.</p>
 <p><strong>Reading response:</strong> use O’Sullivan chapter 6 to defend or revise one relationship in your analysis. GES 687: bring <a href="https://doi.org/10.1080/00330120902931952">Wyly</a> into conversation with Carter. Which part of this comparison can support a political argument, and what else would you need?</p>
 </section>
 <section id="submit-and-keep" class="level2">
-<h2 class="anchored" data-anchor-id="submit-and-keep">Submit and keep</h2>
+<h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
 <p>Submit the edited Patterns project, self-contained HTML, diagnostic table, two-panel map and caption, coalition note, reading response, <code>output/local.csv</code> and <code>output/patterns.gpkg</code>. Keep that project for <a href="../../labs/lab10/index.html">Lab 10</a>.</p>
 <ul>
 <li><strong>Workflow (1):</strong> reproducible keyed join, two defensible graphs and readable exports.</li>
@@ -335,13 +362,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -845,8 +865,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -858,6 +883,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

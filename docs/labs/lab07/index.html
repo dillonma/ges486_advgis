@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -194,10 +205,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, March 26 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
-<p><a href="../../downloads/Heat.zip" class="primary-action">Download Heat.zip</a> <a href="../../slides/07-how-hot-is-baltimore.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><a href="../../downloads/Heat.zip" class="primary-action">Download Heat.zip</a> <a href="../../readings/index.html#lab7" class="next-action">Reading for Lab 7</a></p>
 <p>A worker center wants to know where to start documenting dangerous summer conditions. You have one daytime satellite image. Before you recommend a place to visit, find out why part of Baltimore looks colder than Antarctica.</p>
 <section id="encounter-find-the-coldest-cell" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-find-the-coldest-cell">Encounter: find the coldest cell</h2>
+<h2 data-anchor-id="encounter-find-the-coldest-cell">Encounter: find the coldest cell</h2>
 <p>In <a href="../../labs/vertical-city/index.html">Lab 6</a> a flat footprint did not mean a building was absent. Today the missing observation may be stored as a number. What would a map of the raw minimum tell the worker center?</p>
 <p>Extract <strong>Heat</strong> once for both weeks. Open <code>Heat.Rproj</code> and <code>lab07.qmd</code> in RStudio Desktop, Source mode. Run <code>install.packages(c("terra", "jsonlite", "dplyr"))</code> in the Console if needed. You also need knitr and rmarkdown from Lab 1. Run the setup chunk. Write down your minimum and two possible explanations. Which could you check without a thermometer?</p>
 <div class="quarto-figure quarto-figure-center">
@@ -208,7 +219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="demonstrate-acquire-and-inspect-the-scene" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-acquire-and-inspect-the-scene">Demonstrate: acquire and inspect the scene</h2>
+<h2 data-anchor-id="demonstrate-acquire-and-inspect-the-scene">Demonstrate: acquire and inspect the scene</h2>
 <p>In the <strong>Console</strong>, run the command once, not on every render:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/get-scene.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The script searches the <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2">Planetary Computer catalog</a> for summer 2024 Landsat 8 and 9 scenes, checks coverage and required bands, and ranks eligible scenes by cloud cover. It downloads four bands of the <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1">July 16 Landsat 9 item</a> over Baltimore into a new folder under <code>output/acquired/</code>. It checks the metadata, grid and values. It never overwrites <code>data/</code>.</p>
@@ -216,7 +227,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>No connection or a changed scene?</strong> Continue with the supplied scene and candidate list, for the same credit. If a request stalls, press Escape and run <code>scene &lt;- open_scene()</code>. Keep acquisition out of the notebook. Render from the archive so everyone analyzes the same pixels.</p>
 <p>Read <code>data/README.md</code> and inspect <code>scene.json</code>. Record acquisition time, scene ID, sensor, full-scene cloud percentage and the next candidate. Why might the ranking differ if you measured clouds only over the city?</p>
 <section id="crop-mask-and-screen" class="level3">
-<h3 class="anchored" data-anchor-id="crop-mask-and-screen">Crop, mask and screen</h3>
+<h3 data-anchor-id="crop-mask-and-screen">Crop, mask and screen</h3>
+<p><strong>Read a single cell first.</strong> A band is a grid of one kind of value. Use <code>names(scene)</code> to identify the bands and <code>scene[1, 1]</code> to inspect the top-left cell across them. A digital number is a stored code, not yet a temperature. The QA band holds several yes/no flags in the same integer. Test the supplied helper on <code>x$qa_pixel</code> after masking, not on the thermal band.</p>
 <p>Print <code>dim(scene)</code>, <code>names(scene)</code>, <code>ext(scene)</code>, <code>origin(scene)</code>, <code>res(scene)</code> and <code>crs(scene, describe = TRUE)</code>. Compare the city and grid before combining them.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">same.crs</span>(scene, city))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">crop</span>(scene, city, <span class="at">snap =</span> <span class="st">"out"</span>)</span>
@@ -228,7 +240,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Use <code>ifel(condition, value, NA)</code> to keep clear land with a thermal digital number from 293 to 65535. Apply the <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">USGS conversion</a> once: <code>thermal_dn * 0.00341802 + 149 - 273.15</code>. Call the layer <code>temp</code>. Compare its minimum, maximum, mean and valid count with the unscreened calculation inside the same boundary. Show what happens to a fill value of zero.</p>
 </section>
 <section id="compare-temperature-and-greenness" class="level3">
-<h3 class="anchored" data-anchor-id="compare-temperature-and-greenness">Compare temperature and greenness</h3>
+<h3 data-anchor-id="compare-temperature-and-greenness">Compare temperature and greenness</h3>
+<p>Before combining bands, print the screened minimum and maximum. Inspect one reason for exclusion. If the extreme cold value remains, check for thermal fill before reconsidering Baltimore’s weather. Keep the valid temperature mask separate from the more restrictive set of cells valid for both temperature and greenness.</p>
 <ol type="1">
 <li>Convert red and near infrared <strong>separately</strong> with <code>DN * 0.0000275 - 0.2</code>. Retain reflectance between 0 and 1 on clear land. Require a positive sum.</li>
 <li>Compute <a href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index">NDVI</a> as <code>(nir - red) / (nir + red)</code>. Check that finite values fall in [−1, 1]. Explain why using unscaled integers changes the result.</li>
@@ -241,17 +254,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Compare the original maximum with the maximum of the block means. Record both cell sizes and explain how missing values enter a block. The <a href="https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites">thermal instrument</a> samples at 100 m before resampling to a 30 m grid. Can you assign a separate reading to each rowhouse?</p>
 </section>
 <section id="wednesday-studio-prepare-the-handoff" class="level3">
-<h3 class="anchored" data-anchor-id="wednesday-studio-prepare-the-handoff">Wednesday studio: prepare the handoff</h3>
+<h3 data-anchor-id="wednesday-studio-prepare-the-handoff">Wednesday studio: prepare the handoff</h3>
 <p>Finish the export chunk. Write <code>output/surface.tif</code> with two bands named <code>temp_c</code> and <code>ndvi</code>, in that order. Reopen it and compare geometry, names and valid counts. In QGIS add the GeoTIFF twice. Under <strong>Layer Properties → Symbology</strong>, choose <strong>Singleband pseudocolor</strong> and select a different band on each copy. Record the legend endpoints and the treatment of NoData. Close both layers before rerendering.</p>
 </section>
 </section>
 <section id="critique-revise-the-request" class="level2">
-<h2 class="anchored" data-anchor-id="critique-revise-the-request">Critique: revise the request</h2>
+<h2 data-anchor-id="critique-revise-the-request">Critique: revise the request</h2>
 <p>Write a 100–150 word recommendation to the worker center. Give one comparison with units, date and time. Explain why surface temperature does not measure indoor air, the length of a shift or access to paid breaks. Propose a safe follow-up that workers would help design. For your own poster, replace one claim about people with a more precise statement about what your source observes.</p>
 <p><strong>Reading response:</strong> use <a href="https://r.geocompx.org/raster-vector">Geocomputation with R §6.2</a> or <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged">USGS on gaps in temperature retrievals</a> to change a mask, legend or caption. Explain what changed. Do not assume all gaps have the same cause.</p>
 </section>
 <section id="submit-and-keep" class="level2">
-<h2 class="anchored" data-anchor-id="submit-and-keep">Submit and keep</h2>
+<h2 data-anchor-id="submit-and-keep">Submit and keep</h2>
 <p>Submit the Heat folder with project, scripts, data, edited notebook, rendered HTML, paired maps, recommendation and GeoTIFF. Omit the duplicate <code>output/acquired/</code> downloads. Keep your working copy for <a href="../../labs/lab08/index.html">Lab 8</a>.</p>
 <ul>
 <li><strong>Workflow (1):</strong> a fresh render from the documented scene and a readable two-band GeoTIFF.</li>
@@ -265,13 +278,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -775,8 +781,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -788,6 +799,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

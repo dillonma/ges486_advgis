@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -195,10 +206,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Due Friday, February 5 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
-<p><a href="../../downloads/Tenure.zip" class="primary-action">Download Tenure.zip</a> <a href="../../slides/02-who-gets-counted.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><a href="../../downloads/Tenure.zip" class="primary-action">Download Tenure.zip</a> <a href="../../readings/index.html#lab2" class="next-action">Reading for Lab 2</a></p>
 <p>A Baltimore tenant union has enough volunteers to start in one tract this evening. One organizer wants to reach the largest possible number of renter households. Another wants to start where renting is most common. Would you send them to the same place?</p>
 <section id="encounter-choose-a-tract" class="level2">
-<h2 class="anchored" data-anchor-id="encounter-choose-a-tract">Encounter: choose a tract</h2>
+<h2 data-anchor-id="encounter-choose-a-tract">Encounter: choose a tract</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/tenure-tracts.png" class="img-fluid figure-img" style="width:82.0%" alt="Tract 402 touches the northwest part of tract 2201. Both are highlighted against nearby tracts."></p>
@@ -234,10 +245,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 </section>
 <section id="demonstrate-rebuild-the-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="demonstrate-rebuild-the-comparison">Demonstrate: rebuild the comparison</h2>
+<h2 data-anchor-id="demonstrate-rebuild-the-comparison">Demonstrate: rebuild the comparison</h2>
 <p>Extract <strong>Tenure</strong> and open <code>Tenure.Rproj</code>, then <code>lab02.qmd</code> in RStudio Desktop, <strong>Source</strong> mode. Use R 4.1 or later. If needed, run <code>install.packages(c("dplyr", "ggplot2"))</code> once in the Console. You also need knitr and rmarkdown from <a href="../../labs/lab01/index.html">Lab 1</a>. The data are included. You can finish the entire assignment without an API key.</p>
 <section id="check-the-records" class="level3">
-<h3 class="anchored" data-anchor-id="check-the-records">Check the records</h3>
+<h3 data-anchor-id="check-the-records">Check the records</h3>
 <p>Read <code>data/README.md</code> alongside the <a href="https://api.census.gov/data/2024/acs/acs5/groups/B25003.html">Census field definitions</a>. Identify the universe, the set of units eligible for this table, and distinguish it from the geography of a row. The estimates refer to housing units, not people. Run the setup and import chunks, then add checks such as:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(housing)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(housing<span class="sc">$</span>GEOID)</span>
@@ -252,21 +263,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="find-a-fraction-that-fails" class="level3">
-<h3 class="anchored" data-anchor-id="find-a-fraction-that-fails">Find a fraction that fails</h3>
+<h3 data-anchor-id="find-a-fraction-that-fails">Find a fraction that fails</h3>
+<p><strong>From one column to a table.</strong> In Lab 1, <code>windows$footprints</code> returned a column. Try the two lines below in the Console. They select the same values, but which result still has a column name and rows? Check with <code>class()</code> or <code>str()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(housing<span class="sc">$</span>renter, <span class="dv">3</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>housing <span class="sc">|&gt;</span> <span class="fu">select</span>(renter) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read a pipe from left to right. Start with a table, use <code>filter()</code> to keep rows, <code>select()</code> to keep columns and <code>mutate()</code> to add a column. A pipeline does not overwrite the original table unless you assign its result back to that name.</p>
 <p>Type this in the audit chunk. The pipe <code>|&gt;</code> passes a result to the next function. The single <code>|</code> inside the test means “or.”</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>housing <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(occupied) <span class="sc">|</span> occupied <span class="sc">&lt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(GEOID, tract, occupied, renter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>housing <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(occupied) <span class="sc">|</span> occupied <span class="sc">&lt;=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(GEOID, tract, occupied, renter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compare <code>0 / 0</code> with <code>0 / 100</code> in the Console. Explain why mapping both values as 0% would be misleading. If a negative code appears, consult the data dictionary before proceeding.</p>
 <p>Use <a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a> to add a percentage called <code>pct</code> to a new object called <code>city</code>. Inside the calculation, <a href="https://dplyr.tidyverse.org/reference/na_if.html">na_if(occupied, 0)</a> turns a zero divisor into a missing value without changing the original count. Keep the entire row. Report the number of missing shares and check that every defined share lies between 0 and 100. Round only for display.</p>
 </section>
 <section id="make-two-charts" class="level3">
-<h3 class="anchored" data-anchor-id="make-two-charts">Make two charts</h3>
+<h3 data-anchor-id="make-two-charts">Make two charts</h3>
 <p>Use the two full IDs supplied in the notebook. Create a smaller object with <code>pair &lt;- city |&gt; filter(GEOID %in% ids)</code>. Check that it contains exactly two rows. Print tract, renter, occupied and pct together.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pair, <span class="fu">aes</span>(tract, renter)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#006860"</span>, <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Census tract"</span>, <span class="at">y =</span> <span class="st">"Renter-occupied units"</span>) <span class="sc">+</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pair, <span class="fu">aes</span>(tract, renter)) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#006860"</span>, <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Census tract"</span>, <span class="at">y =</span> <span class="st">"Renter-occupied units"</span>) <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol type="1">
 <li>Make a second chart for <code>pct</code>. Keep tract order fixed, label the new axis and use a 0 to 100 scale. Do not put two units on one axis.</li>
 <li>Compare your charts with <code>ggplot(pair, aes(tract)) + geom_bar()</code>. Why do two bars of height one appear? See the <a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">ggplot2 distinction between counting and plotting values</a>.</li>
@@ -275,18 +290,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 <section id="critique-revise-your-claim" class="level2">
-<h2 class="anchored" data-anchor-id="critique-revise-your-claim">Critique: revise your claim</h2>
+<h2 data-anchor-id="critique-revise-your-claim">Critique: revise your claim</h2>
 <p>Consider an apartment occupied without rent, with its owner living elsewhere. Where does the <a href="https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf">ACS tenure definition</a> put it? What happens to a vacant apartment or a bed in group quarters? Revise the sentence “97.4% of people in tract 402 pay rent and face eviction.” Identify each claim the table cannot support.</p>
 <p>A single landlord could own many units. A tenant might lose a day’s wages waiting for a repair. Pick one of those relationships. Name evidence you would need beyond B25003 and explain how you would protect the people involved.</p>
 <section id="wednesday-studio" class="level3">
-<h3 class="anchored" data-anchor-id="wednesday-studio">Wednesday studio</h3>
+<h3 data-anchor-id="wednesday-studio">Wednesday studio</h3>
+<p><strong>Before the self-paced week:</strong> find the <code>renter</code> and <code>renter_moe</code> columns for one tract. Say the unit of each aloud. If one estimate were a single housing unit higher than another, what would you need to know before ranking them? Keep that question for Lab 3.</p>
 <p>Choose <strong>two other tracts</strong> with positive occupied totals. Predict the ordering, then report their counts and shares. The order need not reverse. Decide which measure, if either, you would recommend to the union. Explain the limits of judging a whole city from selected pairs.</p>
 <p>For your <a href="../../project/index.html">poster</a>, finish: “I count ___ among <strong><em>. That choice leaves out </em></strong>. To understand <strong><em>, I would also need </em></strong>.” Use your own topic, even if it has nothing to do with housing.</p>
 <p><strong>Reading response, scored separately.</strong> Read <a href="https://data-feminism.mitpress.mit.edu/pub/h1w0nbqp/release/2">D’Ignazio and Klein, chapter 4</a> and <a href="https://walker-data.com/census-r/">Walker, chapters 2 and 3</a>. Name a specific argument, identify the decision it challenges and show how it changed a category, label or claim in your work.</p>
 </section>
 </section>
 <section id="submit-and-keep-a-copy" class="level2">
-<h2 class="anchored" data-anchor-id="submit-and-keep-a-copy">Submit and keep a copy</h2>
+<h2 data-anchor-id="submit-and-keep-a-copy">Submit and keep a copy</h2>
 <p>Export the full <code>city</code> table to <code>output/tracts.csv</code> using <code>write.csv()</code> with <code>row.names = FALSE</code>. Read the file back with the same <code>colClasses</code>. Check all 199 keys, the three count margins and the undefined share. Save and render from a fresh session. Open the HTML outside RStudio.</p>
 <p>Submit a single project folder compressed for Blackboard, including the source notebook, HTML, original data, data dictionary and exported table. Retain your editable copy for <a href="../../labs/lab03/index.html">Lab 3</a>. A count’s margin of error is in housing units. It does not become a margin in percentage points.</p>
 <table class="caption-top table">
@@ -317,16 +333,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </section>
 <section id="optional-trace-the-download" class="level2">
-<h2 class="anchored" data-anchor-id="optional-trace-the-download">Optional: trace the download</h2>
+<h2 data-anchor-id="optional-trace-the-download">Optional: trace the download</h2>
 <p>The <a href="https://github.com/dillonma/ges486_advgis/blob/main/data_prep/tenure.R">course extraction script</a> reads the Census summary file without a key. If you already have a Census key configured privately, use <a href="https://walker-data.com/tidycensus/reference/get_acs.html">Walker’s get_acs() guide</a> to compare the same fields. Run this separately, not during projection or in your submitted notebook. The live query is not graded.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>api_check <span class="ot">&lt;-</span> tidycensus<span class="sc">::</span><span class="fu">get_acs</span>(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">geography =</span> <span class="st">"tract"</span>, <span class="at">state =</span> <span class="st">"24"</span>, <span class="at">county =</span> <span class="st">"510"</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(<span class="at">occupied =</span> <span class="st">"B25003_001"</span>, <span class="at">owner =</span> <span class="st">"B25003_002"</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">renter =</span> <span class="st">"B25003_003"</span>),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">year =</span> <span class="dv">2024</span>, <span class="at">survey =</span> <span class="st">"acs5"</span>, <span class="at">output =</span> <span class="st">"wide"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometry =</span> <span class="cn">FALSE</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">setequal</span>(api_check<span class="sc">$</span>GEOID, housing<span class="sc">$</span>GEOID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>api_check <span class="ot">&lt;-</span> tidycensus<span class="sc">::</span><span class="fu">get_acs</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">geography =</span> <span class="st">"tract"</span>, <span class="at">state =</span> <span class="st">"24"</span>, <span class="at">county =</span> <span class="st">"510"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(<span class="at">occupied =</span> <span class="st">"B25003_001"</span>, <span class="at">owner =</span> <span class="st">"B25003_002"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">renter =</span> <span class="st">"B25003_003"</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">year =</span> <span class="dv">2024</span>, <span class="at">survey =</span> <span class="st">"acs5"</span>, <span class="at">output =</span> <span class="st">"wide"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">geometry =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">setequal</span>(api_check<span class="sc">$</span>GEOID, housing<span class="sc">$</span>GEOID)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Use the supplied CSV for submission. Never paste a key into code, screenshots or files you share.</p>
 
 
@@ -335,13 +351,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -845,8 +854,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -858,6 +872,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

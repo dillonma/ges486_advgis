@@ -5,7 +5,7 @@ subtitle: "Lab 4 · A missing tract, two ways to join and a first map"
 
 **Due {{< var labfour >}} at 11:59 p.m. Eastern** · 3 lab points · Submit the [poster proposal](../../project/index.qmd#assessment) separately.
 
-[Housing project if needed](../../downloads/Housing.zip){.primary-action} [Lecture slides (.pptx)](../../slides/04-what-does-a-projection-decide.pptx){.next-action}
+[Housing project if needed](../../downloads/Housing.zip){.primary-action} [Reading for Lab 4](../../readings/index.qmd#lab4){.next-action}
 
 The tenant union receives a Baltimore map with 199 polygons and two blank renter shares. One blank belongs there. One is our mistake. Can you tell which is which before recommending where to canvass?
 
@@ -16,6 +16,8 @@ Keep using `Housing.Rproj` from [Lab 3](../lab03/index.qmd). Open `lab04.qmd` in
 Run setup. It changes a single ID in a copy called `broken`. The [2024 TIGER/Line boundaries](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip) are unchanged. Compare `nrow(trial)`, `sum(is.na(trial$tract))` and `sum(is.na(trial$pct))`. Why can a left join preserve the expected row count and still lose a relationship?
 
 ## Demonstrate: audit before repair · 15 minutes
+
+**Read the join as a question.** `left_join(tracts, tab, by = "GEOID")` starts with the polygons on the left and attaches matching attributes. `anti_join(ids, tab, by = "GEOID")` asks which polygons have no record. Reverse the inputs to ask which records have no polygon. Neither test tells you whether a matched rate has a valid denominator.
 
 The geometry records carry `tr_name`. The table carries `tract`. These are display labels. Use the full 11-character `GEOID` as a relationship key. The setup strips geometry from `ids` for the key audit only.
 
@@ -68,6 +70,8 @@ Build `locator` with `ggplot()`. Add `geom_sf(data = city)` as context, `geom_sf
 Close any QGIS layers using your files. Uncomment `export` and render. Reopen `output/housing.gpkg`, layer `housing`, with `use_map()`. Check the key order, CRS, validity and the missing share. A fresh [Lab 5](../lab05/index.qmd) can use `data/restart.gpkg`, but that is not a substitute for your own Lab 4 export.
 
 ## Critique and submit · 10 minutes
+
+**For your proposal:** open a sample from each proposed source, not just its landing page. Write down what one row represents, the dates, the geography and how the two sources could be compared. If they cannot be linked safely, narrow the question or use a side-by-side comparison. Include the decision in your existing proposal, not a second report.
 
 Explain which outreach decision could change if a lost key looked like zero renters. Distinguish a statistical tract from a place where tenants organize. Carry one measurement choice and one limit to your **separate proposal**, also due {{< var proposal >}}.
 

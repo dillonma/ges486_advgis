@@ -5,13 +5,15 @@ subtitle: "Lab 6 · Building footprints, missing heights and 3D cartography"
 
 **Due {{< var labsix >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Download VerticalCity.zip](../../downloads/VerticalCity.zip){.primary-action} [Lecture slides (.pptx)](../../slides/06-the-vertical-city.pptx){.next-action}
+[Download VerticalCity.zip](../../downloads/VerticalCity.zip){.primary-action} [Reading for Lab 6](../../readings/index.qmd#lab6){.next-action}
 
 Downtown and Upper Fells Point have 45 and 43 supplied heights in our samples. One square contains more than ten times as many footprints as the other. What might a skyline suggest about the geography of investment if it left the rest out?
 
 ![Downtown in QGIS. All footprints remain visible on the plan. Only buildings with a supplied height rise in the 3D view.](../../assets/qgis.jpg){fig-alt="QGIS with gray and teal building footprints, the Layers panel at left and a floating 3D view of the same Downtown sample."}
 
 ## Prepare and inspect · 15 minutes
+
+**Work in two passes.** Start in R with the coverage audit and the two scenarios. Before switching programs, reopen the four layers and check the counts. In studio, make and save the plan first. Only then open the 3D view. If a driver fails, use the equivalent R view here rather than spending the session troubleshooting graphics.
 
 Extract the project and open `VerticalCity.Rproj` in RStudio Desktop, **Source** mode. Install `sf`, `dplyr`, `knitr` and `rmarkdown` once if needed. Open `vertical-city.qmd`. Read `data/README.md`, record your prediction and run the first chunk. Before looking at the 3D view, try this in your Console:
 
@@ -45,6 +47,8 @@ The result is a partial envelope volume in cubic meters, not floor area, housing
 ![Downtown under the 3 m per floor scenario. Ochre adds 17 prisms to the 45 teal ones. Gray remains unknown.](../../assets/scenario.png){fig-alt="Simplified R view of Downtown with supplied heights in teal, floor-based scenarios in ochre and unknown footprints flat."}
 
 ## Make the plan in QGIS · 15 minutes
+
+Use the [first-layout walkthrough](../../resources/index.qmd#layout) if the layout window is unfamiliar. Save the QGIS project beside `VerticalCity.Rproj`. The project stores your layer choices and styles, not the data itself.
 
 Render the notebook. Look for `output/city.gpkg` and `output/coverage.csv`. The GeoPackage contains four layers. In a blank QGIS project, use the Browser panel to open it, or **Layer → Add Layer → Add Vector Layer**. Use the project CRS EPSG:26985.
 

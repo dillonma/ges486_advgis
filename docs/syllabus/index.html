@@ -41,7 +41,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -104,12 +103,24 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -166,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
 <strong>Office hours:</strong> By appointment. Email to arrange a time.<br>
 <strong>Preparation:</strong> GES 486 requires a C or better in GES 386. Bring your desktop GIS skills. We’ll start R together.</p>
 <section id="what-you-will-learn" class="level2">
-<h2 class="anchored" data-anchor-id="what-you-will-learn">What you will learn</h2>
+<h2 data-anchor-id="what-you-will-learn">What you will learn</h2>
 <p>A concentration of vacant building notices can tell us something about the city’s enforcement practices. It cannot, by itself, explain why capital left a block, who keeps homes habitable or how tenants experience the threat of displacement. Those distinctions shape which records we join, how we define a neighborhood and whether we publish a map at all.</p>
 <p>By the showcase you will be able to:</p>
 <ul>
@@ -179,7 +190,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 <section id="how-we-work" class="level2">
-<h2 class="anchored" data-anchor-id="how-we-work">How we work</h2>
+<h2 data-anchor-id="how-we-work">How we work</h2>
 <p>We start with a geographic problem you can try on your own computer. You might compare two Baltimore blocks, diagnose a missing file or decide whether a gray footprint means a vacant home. Save your first attempt, even if the code fails. We will work through it live and compare the claims our different choices support.</p>
 <p>Mondays combine discussion with live coding. Wednesdays move from a short exercise into project studio. Bring your working folder and a question. During the self-paced week, use the assigned notebook and Blackboard discussion instead of attending a regular meeting.</p>
 <p>Start with <a href="https://cran.r-project.org/">R</a>, <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a> and <a href="https://quarto.org/docs/get-started/">Quarto</a>. We use RStudio Desktop in Source mode for all live coding and screenshots. Install <a href="https://qgis.org/download/">QGIS</a> by Week 6. Use a lab computer or your laptop. No public GitHub account or paid printing is required.</p>
@@ -189,102 +200,16 @@ ul.task-list li input[type="checkbox"] {
 <p><a href="../labs/lab09/index.html">Lab 9</a> and <a href="../labs/lab10/index.html">Lab 10</a> share Patterns. Install sf and spdep before April 5. Compare two definitions of proximity, then take the results to QGIS. Transfer the workflow to your independent full draft. The <a href="../project/studio.html">closing studios</a> cover critique, revision, reproducibility and the showcase.</p>
 </section>
 <section id="readings" class="level2">
-<h2 class="anchored" data-anchor-id="readings">Readings</h2>
-<p>Use David O’Sullivan’s <a href="https://www.routledge.com/Computing-Geographically-Bridging-Giscience-and-Geography/OSullivan/p/book/9781462553938">Computing Geographically</a> as our core text. Walker refers to <a href="https://walker-data.com/census-r/">Analyzing US Census Data</a>. Online references include <a href="https://r4ds.hadley.nz/">R for Data Science</a> and <a href="https://r.geocompx.org/">Geocomputation with R</a>. Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code.</p>
+<h2 data-anchor-id="readings">Readings</h2>
+<p>See the <a href="../readings/index.html">weekly readings and prompts</a> and <a href="../resources/index.html">software and project guide</a>. Use David O’Sullivan’s <a href="https://www.routledge.com/Computing-Geographically-Bridging-Giscience-and-Geography/OSullivan/p/book/9781462553938">Computing Geographically</a> as our core text. Walker refers to <a href="https://walker-data.com/census-r/">Analyzing US Census Data</a>. Online references include <a href="https://r4ds.hadley.nz/">R for Data Science</a> and <a href="https://r.geocompx.org/">Geocomputation with R</a>. Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code.</p>
 </section>
 <section id="calendar" class="level2">
-<h2 class="anchored" data-anchor-id="calendar">Schedule</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Week of</th>
-<th style="text-align: left;">Question and reading</th>
-<th style="text-align: left;">Studio and submission</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Jan 25</td>
-<td style="text-align: left;"><strong>Who is the map for?</strong> O’Sullivan 1 and <a href="https://doi.org/10.14288/acme.v21i4.2247">Mahmoudi &amp; Shelton</a>.</td>
-<td style="text-align: left;"><a href="../labs/lab01/index.html">Lab 1</a>: RStudio, Quarto and a poster question. For next week, install dplyr and ggplot2. The Census key is optional.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Feb 1</td>
-<td style="text-align: left;"><strong>Who gets counted?</strong> <a href="https://data-feminism.mitpress.mit.edu/pub/h1w0nbqp/release/2">Data Feminism 4</a> and Walker 2–3.</td>
-<td style="text-align: left;"><a href="../labs/lab02/index.html">Lab 2</a>: compare renter counts and shares in two Baltimore tracts, test a denominator and bring a revised caption to studio. <strong>Due Friday, February 5.</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Feb 8</td>
-<td style="text-align: left;"><strong>How sure are we?</strong> <a href="https://europepmc.org/articles/PMC4232960">Spielman, Folch &amp; Nagle</a>.</td>
-<td style="text-align: left;">Self-paced, no regular meetings. <a href="../labs/lab03/index.html">Lab 3</a>: count intervals, a data biography and Blackboard discussion. Install sf for next week. <strong>Due Friday, February 12.</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Feb 15</td>
-<td style="text-align: left;"><strong>What does a projection decide?</strong> O’Sullivan 3 and Walker 5.</td>
-<td style="text-align: left;"><a href="../labs/lab04/index.html">Lab 4</a>: key audit, projections, spatial join and first map. <strong>Lab: Friday, February 19. Separate proposal: Friday, February 19.</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Feb 22</td>
-<td style="text-align: left;"><strong>Who draws the classes?</strong> O’Sullivan 5 and <a href="https://doi.org/10.1111/j.1467-8306.2006.00513.x">Schuurman</a>.</td>
-<td style="text-align: left;"><a href="../labs/lab05/index.html">Lab 5</a>: one variable, three classifications. <strong>Due Friday, February 26.</strong> Install QGIS for next week. Graduate students add <a href="https://doi.org/10.1080/00330120903143466">Carter</a>.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Mar 1</td>
-<td style="text-align: left;"><strong>Whose skyline?</strong> <a href="https://doi.org/10.1111/1467-8306.00309">Kwan</a>.</td>
-<td style="text-align: left;"><a href="../labs/vertical-city/index.html">Lab 6</a>: GeoPackage, QGIS, a plan and an oblique view. <strong>Due Friday, March 5.</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Mar 8</td>
-<td style="text-align: left;"><strong>What is your argument?</strong> Bring a draft, not a new reading.</td>
-<td style="text-align: left;"><strong>Draft 1: Wednesday, March 10.</strong> Studio critique. Before the break install terra and jsonlite and open the <a href="../labs/lab07/index.html">Heat project</a>.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Mar 15</td>
-<td style="text-align: left;">Spring break, March 14–21.</td>
-<td style="text-align: left;">No meetings or submission.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Mar 22</td>
-<td style="text-align: left;"><strong>How hot is Baltimore?</strong> <a href="https://r.geocompx.org/raster-vector">Geocomputation with R §6.2</a> and <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged">USGS on missing temperatures</a>.</td>
-<td style="text-align: left;"><a href="../labs/lab07/index.html">Lab 7</a>: Landsat acquisition, masks, NDVI and resolution. <strong>Due Friday, March 26.</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Mar 29</td>
-<td style="text-align: left;"><strong>Who bears the heat?</strong> <a href="https://r.geocompx.org/raster-vector">Geocomputation with R §6.3</a> and <a href="https://research.fs.usda.gov/treesearch/56190">Grove et al.</a>.</td>
-<td style="text-align: left;"><a href="../labs/lab08/index.html">Lab 8</a>: raster alignment, zonal summaries, scale and weighting. <strong>Due Friday, April 2.</strong> Install sf and spdep for next week.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Apr 5</td>
-<td style="text-align: left;"><strong>Is a cluster an explanation?</strong> O’Sullivan 6. Graduate students add <a href="https://doi.org/10.1080/00330120902931952">Wyly</a>.</td>
-<td style="text-align: left;"><a href="../labs/lab09/index.html">Lab 9</a>: global and local Moran’s I under two graphs. <strong><a href="../project/studio.html#test">Method studio</a>: Wednesday, April 7. Lab due Friday, April 9.</strong> Use O’Sullivan 8 or <a href="https://www.jstor.org/stable/143793">Smith</a> as appropriate.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Apr 12</td>
-<td style="text-align: left;"><strong>What should the reader see first?</strong> <a href="https://doi.org/10.1068/a37326">Pavlovskaya</a>.</td>
-<td style="text-align: left;"><a href="../labs/lab10/index.html">Lab 10</a>: QGIS layout, reader test and export. <strong>Lab and separate <a href="../project/studio.html#draft">full draft</a>: Friday, April 16.</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Apr 19</td>
-<td style="text-align: left;"><strong>Who can challenge your evidence?</strong> O’Sullivan 9.</td>
-<td style="text-align: left;"><strong><a href="../project/studio.html#review">Two written critiques</a>: Wednesday, April 21.</strong> Revise one analytical and one design decision.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Apr 26</td>
-<td style="text-align: left;"><strong>Who should see this?</strong> <a href="https://direct.mit.edu/books/book/4660/Data-Feminism">Data Feminism 7</a>.</td>
-<td style="text-align: left;"><a href="../project/studio.html#handoff">Revise and test the portable project</a>. Optional <a href="https://urcad.umbc.edu/">URCAD</a> participation or a one-page Quarto site. No public posting required.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">May 3</td>
-<td style="text-align: left;"><strong>What did you learn?</strong></td>
-<td style="text-align: left;"><strong><a href="../project/studio.html#showcase">Showcase</a>: Wednesday, May 5.</strong> Bring a screen-ready PDF and a short presentation.</td>
-</tr>
-</tbody>
-</table>
-<p><strong><a href="../project/studio.html#final">Final files and GES 687 memo</a>:</strong> At the start of the scheduled final exam period for this section. Check Blackboard for the confirmed slot.</p>
+<h2 data-anchor-id="calendar">Schedule</h2>
+<p><a href="../schedule/index.html">Open the weekly schedule</a> for class topics, readings, the self-paced week and spring break. The <a href="../schedule/index.html#due-dates">due dates</a> distinguish the two Fridays when a lab and a separate poster submission coincide.</p>
 <p>The <a href="https://registrar.umbc.edu/spring-undergraduate-academic-calendar/">UMBC calendar</a> lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2. The final exam window is May 11–17. Use the <a href="https://registrar.umbc.edu/calendars/final-exams/">Registrar’s section schedule</a> and Blackboard for the exact final submission time.</p>
 </section>
 <section id="grading" class="level2">
-<h2 class="anchored" data-anchor-id="grading">Grading</h2>
+<h2 data-anchor-id="grading">Grading</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -321,16 +246,16 @@ ul.task-list li input[type="checkbox"] {
 <strong>GES 687 thresholds (draft):</strong> A 93%, A− 90%, B+ 87%, B 83%, B− 80%, C+ 77%, C 73%, C− 70%, D 67%, F below 60%. The range from 60% to below 67% is pending instructor confirmation.</p>
 </section>
 <section id="expectations-and-support" class="level2">
-<h2 class="anchored" data-anchor-id="expectations-and-support">Expectations and support</h2>
+<h2 data-anchor-id="expectations-and-support">Expectations and support</h2>
 <p><strong>Deadlines.</strong> Work through the labs in order. Lab submissions are due Friday of the assigned week at 11:59 p.m. Eastern unless the schedule specifies a class critique. Bring critique materials to the start of class. Late work loses 5% for each 24-hour period after the deadline. Request an extension before the deadline when possible. Contact me promptly if unexpected circumstances intervene.</p>
-<p><strong>Academic integrity.</strong> Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Fabrication, plagiarism, cheating and helping someone misrepresent work violate <a href="https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.03%20Undergraduate%20Student%20Academic%20Conduct%20Policy.pdf">UMBC’s academic conduct policy</a>.</p>
+<p><strong>Academic integrity.</strong> Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Do not fabricate data, plagiarize, cheat or help someone misrepresent their work. See UMBC’s <a href="https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.03%20Undergraduate%20Student%20Academic%20Conduct%20Policy.pdf">undergraduate academic conduct policy for GES 486</a> and <a href="https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.02%20Policy%20and%20Procedures%20for%20Graduate%20Student%20Academic%20Misconduct.pdf">graduate academic misconduct policy for GES 687</a>.</p>
 <p><strong>Care in mapping.</strong> Do not publish a tenant’s address, a shelter location, a sensitive interview transcript or an API key. Choose an appropriate level of aggregation and discuss risks before collecting personal information. You do not have to disclose a personal experience to complete a project.</p>
 </section>
 <section id="university-notices-and-resources" class="level2">
-<h2 class="anchored" data-anchor-id="university-notices-and-resources">University notices and resources</h2>
+<h2 data-anchor-id="university-notices-and-resources">University notices and resources</h2>
 <p>The following language comes from the <a href="https://ecr.umbc.edu/sample-title-ix-responsible-employee-syllabus-language/">UMBC Office of Equity and Civil Rights, 2026–27</a>.</p>
 <section id="accessibility-and-disability-accommodations-guidance-and-resources-required" class="level3">
-<h3 class="anchored" data-anchor-id="accessibility-and-disability-accommodations-guidance-and-resources-required">Accessibility and Disability Accommodations, Guidance and Resources (required)</h3>
+<h3 data-anchor-id="accessibility-and-disability-accommodations-guidance-and-resources-required">Accessibility and Disability Accommodations, Guidance and Resources (required)</h3>
 <p>Accommodations for students with disabilities are provided for all students with a qualified disability under the Americans with Disabilities Act (ADA &amp; ADAAA) and Section 504 of the Rehabilitation Act who request and are eligible for accommodations. The Office of Disability Access and Resources (DAAR) is the UMBC department designated to coordinate accommodations that creates equal access for students when barriers to participation exist in University courses, programs, or activities.</p>
 <p>If you have a documented disability and need to request academic accommodations in your courses, please refer to the Office of Disability Access and Resources (DAAR) website at <a href="https://accessibility.umbc.edu/">accessibility.umbc.edu</a> for registration information and office procedures.</p>
 <p><strong>Office of Disability Access and Resources</strong> (DAAR)<br>
@@ -339,7 +264,7 @@ Phone: <a href="tel:410-455-2459">410-455-2459</a></p>
 <p>If you will be using the Office of Disability Access and Resources (DAAR) approved accommodations in this class, please contact the instructor to discuss implementation of the accommodations. During remote instruction requirements due to COVID, communication and flexibility will be essential for success.</p>
 </section>
 <section id="sexual-assault-sexual-harassment-and-gender-based-violence-and-discrimination-required" class="level3">
-<h3 class="anchored" data-anchor-id="sexual-assault-sexual-harassment-and-gender-based-violence-and-discrimination-required">Sexual Assault, Sexual Harassment, and Gender Based Violence and Discrimination (required)</h3>
+<h3 data-anchor-id="sexual-assault-sexual-harassment-and-gender-based-violence-and-discrimination-required">Sexual Assault, Sexual Harassment, and Gender Based Violence and Discrimination (required)</h3>
 <p><a href="https://ecr.umbc.edu/interim-policy-on-sex-discrimination-sex-based-harassment-and-sexual-misconduct-august-1-2024/">UMBC Policy</a> in addition to federal and state law (to include Title IX) prohibits discrimination and harassment on the basis of sex, sexual orientation, and gender identity in University programs and activities. Any student who is impacted by sexual harassment, sexual assault, domestic violence, dating violence, stalking, sexual exploitation, gender discrimination, pregnancy discrimination, gender-based harassment, or related retaliation should contact the University’s Title IX Coordinator to make a report and/or access support and resources. The Title IX Coordinator can be reached at <a href="mailto:ecr@umbc.edu" class="email">ecr@umbc.edu</a>&nbsp;or 410-455-1717.</p>
 <p>You can access support and resources even if you do not want to take any further action. You will not be forced to file a formal complaint or police report. Please be aware that the University may take action on its own if essential to protect the safety of the community.</p>
 <p>If you are interested in making a report, please use the <a href="https://umbc-advocate.symplicity.com/titleix_report/index.php/pid364290?">Online Reporting/Referral Form</a>.&nbsp; Please note that, if you report anonymously, the University’s ability to respond will be limited.</p>
@@ -357,16 +282,16 @@ Phone: <a href="tel:410-455-2459">410-455-2459</a></p>
 <p>Please note that Maryland law and&nbsp;<a href="https://education.umbc.edu/child-abuse-reporting-policy//" style="color: #008080">UMBC policy</a> require that faculty report all disclosures or suspicions of child abuse or neglect to the Department of Social Services and<em>/</em>or the police even if the person who experienced the abuse or neglect is now over 18.</p>
 </section>
 <section id="pregnant-and-parenting-students-required" class="level3">
-<h3 class="anchored" data-anchor-id="pregnant-and-parenting-students-required">Pregnant and Parenting Students (required)</h3>
+<h3 data-anchor-id="pregnant-and-parenting-students-required">Pregnant and Parenting Students (required)</h3>
 <p>UMBC’s <a href="https://ecr.umbc.edu/interim-policy-on-sex-discrimination-sex-based-harassment-and-sexual-misconduct-august-1-2024/" style="color: #008080">Interim Policy on Sex Discrimination, Sex-Based Harassment, and Sexual Misconduct</a>&nbsp;expressly prohibits all forms of discrimination and harassment on the basis of sex, including pregnancy. Resources for pregnant, parenting and breastfeeding students are available through the University’s <a href="https://ecr.umbc.edu/students/" style="color: #000000">Office of Equity and Civil Rights</a>.&nbsp; Pregnant and parenting students are encouraged to contact the Title IX Coordinator to discuss plans and ensure ongoing access to their academic program with respect to a leave of absence – returning following leave, or any other accommodation that may be needed related to pregnancy, childbirth, adoption, breastfeeding, and/or the early months of parenting.</p>
 <p>In addition, students who are pregnant and have an impairment related to their pregnancy that qualifies as disability under the ADA may be entitled to accommodations through the <a href="https://sds.umbc.edu/accommodations/registering-with-sds/" style="color: #008080" target="_blank" rel="noopener">Office of Disability Access and Resources (DAR)</a>.</p>
 </section>
 <section id="religious-observances-accommodations" class="level3">
-<h3 class="anchored" data-anchor-id="religious-observances-accommodations">Religious Observances &amp; Accommodations</h3>
+<h3 data-anchor-id="religious-observances-accommodations">Religious Observances &amp; Accommodations</h3>
 <p>UMBC <a href="https://ecr.umbc.edu/faith-based-and-religious-accommodations/">Policy</a> provides that students should not be penalized because of observances of their religious beliefs, and that students shall be given an opportunity, whenever feasible, to make up within a reasonable time any academic assignment that is missed due to individual participation in religious observances. It is the responsibility of the student to inform the instructor of any intended absences or requested modifications for religious observances in advance, and as early as possible. For questions or guidance regarding religious observances and accommodations, please contact the Office of Equity and Civil Rights at <a href="mailto:ecr@umbc.edu" style="color: #008080">ecr@umbc.edu</a>.</p>
 </section>
 <section id="hate-bias-discrimination-and-harassment" class="level3">
-<h3 class="anchored" data-anchor-id="hate-bias-discrimination-and-harassment">Hate, Bias, Discrimination and Harassment</h3>
+<h3 data-anchor-id="hate-bias-discrimination-and-harassment">Hate, Bias, Discrimination and Harassment</h3>
 <p>UMBC values safety, cultural and ethnic diversity, social responsibility, lifelong learning, equity, and civic engagement.</p>
 <p>Consistent with these principles, <a href="https://ecr.umbc.edu/discrimination-and-bias/">UMBC Policy</a> prohibits discrimination and harassment in its educational programs and activities or with respect to employment terms and conditions based on race, creed, color, religion, sex, gender, pregnancy, ancestry, age, gender identity or expression, national origin, veterans status, marital status, sexual orientation, physical or mental disability, or genetic information.</p>
 
@@ -377,13 +302,6 @@ Phone: <a href="tel:410-455-2459">410-455-2459</a></p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -887,8 +805,13 @@ Phone: <a href="tel:410-455-2459">410-455-2459</a></p>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -900,6 +823,13 @@ Phone: <a href="tel:410-455-2459">410-455-2459</a></p>
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

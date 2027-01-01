@@ -5,7 +5,7 @@ subtitle: "Lab 9 · Spatial weights, permutation tests and neighborhood change"
 
 **Due {{< var labnine >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Patterns project for Labs 9 and 10](../../downloads/Patterns.zip){.primary-action} [Lecture slides (.pptx)](../../slides/09-is-a-cluster-an-explanation.pptx){.next-action}
+[Patterns project for Labs 9 and 10](../../downloads/Patterns.zip){.primary-action} [Reading for Lab 9](../../readings/index.qmd#lab9){.next-action}
 
 A cooling coalition can pay for a short series of field visits. It wants to start where hotter surfaces cluster. A city analyst proposes counting every tract that touches another. A worker asks whether a road, a gate or a shift schedule matters more. Which relationship can you actually measure today?
 
@@ -48,6 +48,8 @@ sapply(weights, function(w) sum(w$weights[[i]]))
 Report links, degree range, islands and components. Reciprocal links count twice in the total. With [W weights](https://r-spatial.github.io/spdep/reference/nb2listw.html), each row sums to one. Compute the weight of one link from 1304 in each graph. A symmetric neighborhood relation need not give symmetric weights. If a row has no neighbors, stop and investigate boundaries and excluded observations. Do not assign a lag of zero by accident.
 
 ### Test a global pattern
+
+**Pause at the graph.** For tract 1304, write one neighbor’s ID, that link’s weight and the units of the weighted average. Only move on once the weights sum to one and the IDs match. The global test asks about one pattern across the city. The local screen asks 199 questions about particular tracts. A citywide result cannot tell you which tract to label.
 
 Ask whether similar values lie near each other more often than under random reassignment of the same observations to a fixed graph. The random-label expectation is \(-1/(n-1)\). With 199 tracts this is about −0.005, not −1. Use the upper tail because we specified positive association before looking at the result.
 
@@ -137,6 +139,25 @@ sessionInfo()
 ```
 
 Under this palette orange is HH, blue LL, purple HL, green LH, tan a tie and gray **no detection** (NS). Crosses mark less than half coverage. A missing temperature would require a separate symbol and reconsideration of the graph. Gray is neither missing nor a claim of safety.
+
+### Optional: from a map to a process
+
+Suppose an organizing coalition has a contact in tract 1304. In each round, every reached tract can relay a notice to each neighbor once. Before running the code, predict which graph will reach more tracts by round two. Use the graph objects from this notebook.
+
+```r
+reach <- function(nb, start, rounds = 3L) {
+  reached <- start
+  counts <- length(reached)
+  for (step in seq_len(rounds)) {
+    reached <- union(reached, unlist(nb[reached], use.names = FALSE))
+    counts <- c(counts, length(reached))
+  }
+  setNames(counts, paste0("round_", 0:rounds))
+}
+sapply(graphs, reach, start = i)
+```
+
+The starting group and relay rule stay fixed. Only the graph changes. This is a model of a hypothetical process, not an observation of organizing. What happens if a shared workplace matters more than a shared edge, or if nobody has paid time to relay the notice? There is no additional submission.
 
 ## Critique: what would you investigate?
 

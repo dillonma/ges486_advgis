@@ -25,6 +25,18 @@ Submit one page. Name your question and audience (2), the process and a competin
 
 ### First draft · {{< var first >}} · 10 points
 
+**From the shared exercise to your own data.** Start from Portfolio, not a copy of Housing. Put a permitted sample in `data/`, record its producer and date, and make one small analysis notebook beside `poster.qmd`. Inspect its unit and keys before joining. The Baltimore restart files and validation helpers check a specific city and are not general tools for other places.
+
+For example, to study repair enforcement, first check whether your data describe inspections, notices or properties. Compare counts with rates per eligible property if the inventory supports that comparison. Show where a high count becomes an ordinary rate. Neither map tells you who actually repaired a home, who paid or who went without heat. Name the evidence needed for that claim.
+
+For the first draft, export a working map to `figures/main-map.png` and replace the main map prompt in `poster.qmd` with a line like this. Change the description to match your figure and render the PDF again.
+
+```markdown
+![What the map shows, where and when. Give the unit and source.](figures/main-map.png){width="98%"}
+```
+
+A working map is enough at this stage. Save the editable layers and project so that [Lab 10](../labs/lab10/index.qmd) is a revision, not your first attempt at an independent map.
+
 Bring a rendered poster with a specific question (2), a working map (3), an account of how the data were made and who is missing (3), and the comparison you will test next (2). Label unfinished claims as questions. The room should be able to tell you what would make the argument stronger.
 
 ### Method check · {{< var method >}} {#method}

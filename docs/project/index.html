@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -41,7 +76,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -104,12 +138,24 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../project/index.html" aria-current="page"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -160,37 +206,42 @@ ul.task-list li input[type="checkbox"] {
 <p>Your poster should change how someone understands a place. You can work on housing, transportation, labor, environmental justice, land use or another geographic problem. The shared Baltimore examples teach methods. Your own project does not have to be about buildings.</p>
 <p><a href="../downloads/Portfolio.zip" class="primary-action">Download the portfolio starter</a> <a href="../project/studio.html" class="next-action">Critique and showcase guide</a></p>
 <section id="choose-a-relationship" class="level2">
-<h2 class="anchored" data-anchor-id="choose-a-relationship">Choose a relationship</h2>
+<h2 data-anchor-id="choose-a-relationship">Choose a relationship</h2>
 <p>“Vacancy in Baltimore” identifies a topic. “Do city vacancy notices concentrate among parcels held by repeat owners, and how might inspection practices shape that pattern?” identifies a relationship and a rival explanation. You would need a parcel inventory to construct an ownership denominator, not just a list of notices. Do not publish identifiable household records.</p>
 <p>After <a href="../labs/lab02/index.html">Lab 2</a>, add a working sentence to your poster notes: “I count ___ among <strong><em>. That choice leaves out </em></strong>.” If a rate does not suit your project, name the records eligible to enter your comparison instead. Revisit that choice in the proposal.</p>
 <p>Use <a href="../labs/lab03/index.html">Lab 3</a> to write your own data biography. In <a href="../labs/lab04/index.html">Lab 4</a>, identify what your proposed spatial relationship leaves unmatched. After <a href="../labs/lab05/index.html">Lab 5</a>, save two versions of one figure and note who or what changes category. For <a href="../labs/vertical-city/index.html">Lab 6</a>, decide whether a second perspective clarifies your claim or hides the missing observations. These are working notes for the existing milestones, not extra assignments.</p>
 </section>
 <section id="assessment" class="level2">
-<h2 class="anchored" data-anchor-id="assessment">Milestones</h2>
+<h2 data-anchor-id="assessment">Milestones</h2>
 <p>Each number below is a percentage point toward the course grade. The five pieces total <strong>50 points</strong>.</p>
 <section id="proposal-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070726f706f73616c203e7d7d-10-points" class="level3">
-<h3 class="anchored" data-anchor-id="proposal-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070726f706f73616c203e7d7d-10-points">Proposal · Friday, February 19 · 10 points</h3>
+<h3 data-anchor-id="proposal-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070726f706f73616c203e7d7d-10-points">Proposal · Friday, February 19 · 10 points</h3>
 <p>Submit one page. Name your question and audience (2), the process and a competing explanation (2), two feasible data sources and their producers (2), a geographic unit and comparison (2), and an ethical risk with a concrete response (2).</p>
 </section>
 <section id="first-draft-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669727374203e7d7d-10-points" class="level3">
-<h3 class="anchored" data-anchor-id="first-draft-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669727374203e7d7d-10-points">First draft · Wednesday, March 10 · 10 points</h3>
+<h3 data-anchor-id="first-draft-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206669727374203e7d7d-10-points">First draft · Wednesday, March 10 · 10 points</h3>
+<p><strong>From the shared exercise to your own data.</strong> Start from Portfolio, not a copy of Housing. Put a permitted sample in <code>data/</code>, record its producer and date, and make one small analysis notebook beside <code>poster.qmd</code>. Inspect its unit and keys before joining. The Baltimore restart files and validation helpers check a specific city and are not general tools for other places.</p>
+<p>For example, to study repair enforcement, first check whether your data describe inspections, notices or properties. Compare counts with rates per eligible property if the inventory supports that comparison. Show where a high count becomes an ordinary rate. Neither map tells you who actually repaired a home, who paid or who went without heat. Name the evidence needed for that claim.</p>
+<p>For the first draft, export a working map to <code>figures/main-map.png</code> and replace the main map prompt in <code>poster.qmd</code> with a line like this. Change the description to match your figure and render the PDF again.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="al">![What the map shows, where and when. Give the unit and source.](figures/main-map.png)</span>{width="98%"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A working map is enough at this stage. Save the editable layers and project so that <a href="../labs/lab10/index.html">Lab 10</a> is a revision, not your first attempt at an independent map.</p>
 <p>Bring a rendered poster with a specific question (2), a working map (3), an account of how the data were made and who is missing (3), and the comparison you will test next (2). Label unfinished claims as questions. The room should be able to tell you what would make the argument stronger.</p>
 </section>
 <section id="method" class="level3">
-<h3 class="anchored" data-anchor-id="method">Method check · Wednesday, April 7</h3>
+<h3 data-anchor-id="method">Method check · Wednesday, April 7</h3>
 <p>Use the <a href="../labs/lab07/index.html">Lab 7</a> measurement audit and the <a href="../labs/lab08/index.html">Lab 8</a> comparison of units to revisit your own evidence. What can your instrument or record observe? Whose work or living conditions fall outside that frame? You do not need a raster on your poster. Use <a href="../labs/lab09/index.html">Lab 9</a> to think through a rival method and <a href="../project/studio.html#test">choose one diagnostic</a>.</p>
 <p>Bring one figure and explain why you chose this method over another. Test one assumption: vary a bandwidth and consider the population at risk, withhold points and report interpolation error, compare raster alignment and scale, change a neighborhood rule or check regression residuals for spatial dependence. Use the result in the full draft. This is studio preparation, not an eleventh lab or an additional graded milestone.</p>
 </section>
 <section id="full-draft-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722066756c6c203e7d7d-10-points" class="level3">
-<h3 class="anchored" data-anchor-id="full-draft-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722066756c6c203e7d7d-10-points">Full draft · Friday, April 16 · 10 points</h3>
+<h3 data-anchor-id="full-draft-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722066756c6c203e7d7d-10-points">Full draft · Friday, April 16 · 10 points</h3>
 <p>Show a claim with supporting evidence (3), a main map finished in QGIS (3), a second analytical figure or sensitivity test (2), and readable labels, credits and limits (2). Bring the whole page, not a collection of files. Use the <a href="../labs/lab10/index.html">Lab 10 export procedure</a> on your own data. The lab and the draft have distinct submissions.</p>
 </section>
 <section id="peer-critique-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206372697469717565203e7d7d-5-points" class="level3">
-<h3 class="anchored" data-anchor-id="peer-critique-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206372697469717565203e7d7d-5-points">Peer critique · Wednesday, April 21 · 5 points</h3>
+<h3 data-anchor-id="peer-critique-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20766172206372697469717565203e7d7d-5-points">Peer critique · Wednesday, April 21 · 5 points</h3>
 <p>Review two posters. For each, restate the argument in your own words, identify a spatial or statistical assumption, and recommend one specific change to the figure or caption (2 points per review). Then explain one revision you will make to your own work (1). Use the <a href="../project/studio.html#review">two-review protocol</a>.</p>
 </section>
 <section id="final-poster-and-files-15-points" class="level3">
-<h3 class="anchored" data-anchor-id="final-poster-and-files-15-points">Final poster and files · 15 points</h3>
+<h3 data-anchor-id="final-poster-and-files-15-points">Final poster and files · 15 points</h3>
 <p>Use the <a href="../project/studio.html#handoff">handoff test</a> and present at the <strong>Wednesday, May 5</strong> <a href="../project/studio.html#showcase">showcase</a>. Final files: At the start of the scheduled final exam period for this section. Check Blackboard for the confirmed slot.</p>
 <ul>
 <li><strong>Geographic argument (4):</strong> connect a mapped relation to a process and consider a plausible alternative.</li>
@@ -203,7 +254,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="prepare-the-page" class="level2">
-<h2 class="anchored" data-anchor-id="prepare-the-page">Prepare the page</h2>
+<h2 data-anchor-id="prepare-the-page">Prepare the page</h2>
 <p>Use the supplied 40 × 30 inch landscape template. Aim for at least 28 pt for body text and labels at the final size. Confirm that the PDF is one page. A screen presentation is sufficient. If you plan to apply to <a href="https://ur.umbc.edu/urcad/resources/posters-guidelines/">URCAD</a>, check its current eligibility, format and printing rules separately.</p>
 <ol type="1">
 <li>Export only the map composition from QGIS to <code>figures/main-map.png</code>. Keep the QGIS project and style settings.</li>
@@ -219,13 +270,6 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -729,8 +773,13 @@ ul.task-list li input[type="checkbox"] {
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -742,6 +791,13 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 

@@ -5,7 +5,7 @@ subtitle: "Lab 8 · Raster alignment, boundaries and population weights"
 
 **Due {{< var labeight >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Open the shared Heat download](../../downloads/Heat.zip){.primary-action} [Lecture slides (.pptx)](../../slides/08-who-bears-the-heat.pptx){.next-action}
+[Open the shared Heat download](../../downloads/Heat.zip){.primary-action} [Reading for Lab 8](../../readings/index.qmd#lab8){.next-action}
 
 A tenants’ organization asks whether the hottest land is also where residents live. One map will go into a meeting about cooling and housing repairs. What would change if we gave people, rather than square meters, more weight?
 
@@ -65,6 +65,8 @@ zones <- pixels |>
 Check that every group remains and coverage runs from zero to one. Count groups without a temperature and sum their estimated populations. Inspect one low-coverage location. Distinguish missing observations from water and from a published population estimate of zero.
 
 ### Change the unit, then change the weight
+
+**Trace one row before grouping.** In the Console, run `one <- zones |> filter(tract_id == "24510130400")`. Print `one |> select(bg_c, cells, population)`. Try `avg(one$bg_c, one$cells)` and then change only the second argument to `one$population`. After grouping, find the same tract in your result. The two computed means should reproduce that hand check.
 
 Complete the `by_tract()` scaffold. Within each `tract_id`, calculate two means of the **same block-group temperatures**:
 

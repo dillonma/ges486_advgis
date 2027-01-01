@@ -40,11 +40,11 @@ Labs 7 and 8 share one RStudio project. We will acquire a satellite image in R a
 
 ## Readings
 
-Use David O’Sullivan’s [Computing Geographically](https://www.routledge.com/Computing-Geographically-Bridging-Giscience-and-Geography/OSullivan/p/book/9781462553938) as our core text. Walker refers to [Analyzing US Census Data](https://walker-data.com/census-r/). Online references include [R for Data Science](https://r4ds.hadley.nz/) and [Geocomputation with R](https://r.geocompx.org/). Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code.
+See the [weekly readings and prompts](../readings/index.qmd) and [software and project guide](../resources/index.qmd). Use David O’Sullivan’s [Computing Geographically](https://www.routledge.com/Computing-Geographically-Bridging-Giscience-and-Geography/OSullivan/p/book/9781462553938) as our core text. Walker refers to [Analyzing US Census Data](https://walker-data.com/census-r/). Online references include [R for Data Science](https://r4ds.hadley.nz/) and [Geocomputation with R](https://r.geocompx.org/). Read the assigned concepts before the first meeting of each week. Use technical chapters alongside your code.
 
 ## Schedule {#calendar}
 
-{{< include _calendar.md >}}
+[Open the weekly schedule](../schedule/index.qmd) for class topics, readings, the self-paced week and spring break. The [due dates](../schedule/index.qmd#due-dates) distinguish the two Fridays when a lab and a separate poster submission coincide.
 
 The [UMBC calendar](https://registrar.umbc.edu/spring-undergraduate-academic-calendar/) lists February 5 as the schedule adjustment deadline and April 2 as the individual course withdrawal deadline. Expect feedback on your first poster draft before April 2. The final exam window is May 11–17. Use the [Registrar’s section schedule](https://registrar.umbc.edu/calendars/final-exams/) and Blackboard for the exact final submission time.
 
@@ -66,7 +66,7 @@ Each lab includes one reading response worth 1 course point. Cite a specific arg
 
 **Deadlines.** Work through the labs in order. Lab submissions are due Friday of the assigned week at 11:59 p.m. Eastern unless the schedule specifies a class critique. Bring critique materials to the start of class. Late work loses 5% for each 24-hour period after the deadline. Request an extension before the deadline when possible. Contact me promptly if unexpected circumstances intervene.
 
-**Academic integrity.** Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Fabrication, plagiarism, cheating and helping someone misrepresent work violate [UMBC’s academic conduct policy](https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.03%20Undergraduate%20Student%20Academic%20Conduct%20Policy.pdf).
+**Academic integrity.** Share debugging strategies and credit your collaborators. Your submission must reflect your own decisions and you must be able to explain and rerun it. Cite data, borrowed code, text, images and help from others. Do not fabricate data, plagiarize, cheat or help someone misrepresent their work. See UMBC’s [undergraduate academic conduct policy for GES 486](https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.03%20Undergraduate%20Student%20Academic%20Conduct%20Policy.pdf) and [graduate academic misconduct policy for GES 687](https://www2.umbc.edu/policies/pdfs/UMBC%20III%201.10.02%20Policy%20and%20Procedures%20for%20Graduate%20Student%20Academic%20Misconduct.pdf).
 
 **Care in mapping.** Do not publish a tenant’s address, a shelter location, a sensitive interview transcript or an API key. Choose an appropriate level of aggregation and discuss risks before collecting personal information. You do not have to disclose a personal experience to complete a project.
 

@@ -1,0 +1,68 @@
+---
+title: "Data & guides"
+subtitle: "Six RStudio projects for ten labs and one research poster"
+---
+
+Download a project only when you start it. Extract the whole folder before opening the `.Rproj` file. Keep **Portfolio** all semester. When a later lab reuses a project, open your existing copy instead of extracting over your work.
+
+## Project downloads {#downloads}
+
+| Project | Open in RStudio | What to keep |
+|:--|:--|:--|
+| [Portfolio.zip](../downloads/Portfolio.zip) | [Lab 1](../labs/lab01/index.qmd) · `lab01.qmd`, then `poster.qmd` | Three Baltimore building samples, your poster, `_extensions/`, `figures/` and the later `studio.qmd` worksheet. |
+| [Tenure.zip](../downloads/Tenure.zip) | [Lab 2](../labs/lab02/index.qmd) · `lab02.qmd` | ACS counts, margins and your 199-row `output/tracts.csv`. Keep text IDs and unrounded shares. |
+| [Housing.zip](../downloads/Housing.zip) | [Lab 3](../labs/lab03/index.qmd), [4](../labs/lab04/index.qmd) and [5](../labs/lab05/index.qmd) · `lab03.qmd` through `lab05.qmd` | Intervals, boundaries, projection checks and three classifications. Keep the entire project together. |
+| [VerticalCity.zip](../downloads/VerticalCity.zip) | [Lab 6](../labs/vertical-city/index.qmd) · `vertical-city.qmd` | Building footprints, the four-layer GeoPackage, QGIS project, plan and oblique view. |
+| [Heat.zip](../downloads/Heat.zip) | [Lab 7](../labs/lab07/index.qmd) and [8](../labs/lab08/index.qmd) · `lab07.qmd`, `lab08.qmd` | Landsat, impervious cover, zones, `output/surface.tif` and both summary tables. |
+| [Patterns.zip](../downloads/Patterns.zip) | [Lab 9](../labs/lab09/index.qmd) and [10](../labs/lab10/index.qmd) · `lab09.qmd`, `lab10.qmd` | Tracts, comparison table, GeoPackage, QGIS project and both versions of your map. |
+
+Each download includes a `data/README.md` with source information. Keep inputs unchanged, write new files to the specified folders and cite the original producers, not just the course.
+
+## Set up RStudio {#setup}
+
+Install [R](https://cran.r-project.org/) first, then [RStudio Desktop](https://posit.co/download/rstudio-desktop/) and [Quarto](https://quarto.org/docs/get-started/). Use R 4.1 or newer with versions of the packages compatible with your system. On a lab computer, check what is installed first. Open a notebook in **Source** mode to match the [first walkthrough](../labs/lab01/index.qmd).
+
+In the **Console**, run only the lines for packages you need. Keep installation commands out of your notebooks. If a shared computer blocks installation, note the package, R version and first error and ask for help.
+
+```r
+install.packages(c("knitr", "rmarkdown"))  # Lab 1
+install.packages(c("dplyr", "ggplot2"))  # Lab 2
+install.packages("sf")                   # Lab 4
+install.packages(c("terra", "jsonlite")) # Lab 7
+install.packages("spdep")                # Lab 9
+```
+
+Before Lab 9, check `packageVersion("spdep") >= "1.3.5"`. Install [QGIS Desktop](https://qgis.org/download/) before Lab 6. Neither a Census key nor a live satellite connection is required for a graded result.
+
+## Move work between labs {#recovery}
+
+When a check stops, read the first error. Keep a copy of the failed file under a different name before trying a recovery input. Record which file you used and why. A supplied input helps you continue. It does not replace the analysis you owe for the earlier lab.
+
+- **2 to 3:** copy `Tenure/output/tracts.csv` to `Housing/input/tracts.csv`. Without it, Lab 3 uses `data/lab02.csv`. A two-tract extract is not enough.
+- **3 to 4 to 5:** stay in Housing. Lab 4 uses `output/intervals.csv`, then the Lab 2 input or its bundled copy. Lab 5 uses `output/housing.gpkg` or `data/restart.gpkg`.
+- **5 to 6:** start VerticalCity, not another Housing notebook. Compare your three coverage counts with Lab 1. The Lab 5 QGIS preview is optional.
+- **7 to 8:** in Heat, run `source("R/get-scene.R")` once in the Console after setup. If the service fails, use the archived July 16 scene. Lab 8 reads the two-band `output/surface.tif` or `data/restart.tif`. A wrong grid needs repair, not a new CRS label.
+- **8 to 9:** copy `Heat/output/heat-tracts.csv` to `Patterns/input/heat-tracts.csv`. Use the tract table, not the block groups. Without it, setup reads `data/restart.csv`.
+- **9 to 10:** stay in Patterns. Use `output/patterns.gpkg`. Without that file, the notebook builds `output/coverage.gpkg`. Map the observed fraction using the [coverage instructions](../labs/lab10/index.qmd), not a claim about spatial clusters.
+
+## First QGIS layout {#layout}
+
+1. Save a new QGIS project in the extracted project folder. In **Project → Properties → General**, choose relative paths. Expand the GeoPackage in the Browser panel. Add only the layers named in your guide.
+2. Check the project CRS, layer order and feature count. In [Lab 6](../labs/vertical-city/index.qmd), keep the gray base beneath the teal layer. If only teal buildings remain, inspect the source and filter for each layer.
+3. Choose **Project → New Print Layout**, name it and use **Add Item → Add Map** to draw a frame. Use **Move Item Content** to adjust the view inside the frame. Add a title, key, source and date. Link the scale bar to the map.
+4. Export the image to the folder specified in the lab. Save the project and reopen the exported image outside QGIS. Can someone tell a missing value from zero without your explanation? For the poster, use the [Lab 10 dimensions and export settings](../labs/lab10/index.qmd).
+
+If 3D rendering fails, keep the QGIS plan and use the R oblique view in Lab 6. Close layers in QGIS before R replaces their GeoPackage. If a folder has moved, repair the layer path to the copy inside the project, not your original desktop.
+
+## Check the submission {#check}
+
+Restart R, open the project and render without first running Console commands. If an object is missing, move the commands that create it into the notebook above the first use. If a relative path fails, check the project name and Files pane instead of inserting an absolute path.
+
+Open the HTML or PDF outside RStudio. For a map, include a sentence explaining the pattern, unit and exception so a reader need not rely on color. For a poster, keep the exported figure and editable QGIS project. Try the [folder move test](../project/studio.qmd#handoff) before submitting privately on Blackboard.
+
+## Data sources and credits
+
+- **Buildings:** [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), December 2026 release, including OpenStreetMap contributors and Microsoft Global ML Building Footprints. A missing height is not evidence of a missing building.
+- **Housing and population:** U.S. Census Bureau, 2020–2024 ACS [B25003](https://data.census.gov/table/ACSDT5Y2024.B25003?q=B25003) and [B01003](https://data.census.gov/table/ACSDT5Y2024.B01003), with [2024 TIGER/Line tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_24_tract.zip) and [block groups](https://www2.census.gov/geo/tiger/TIGER2024/BG/tl_2024_24_bg.zip). Counts of housing units and estimates of residents have different universes.
+- **Heat and land cover:** [Landsat 9, July 16, 2024](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_015033_20240716_02_T1) and [USGS Annual NLCD fractional impervious surface](https://www.usgs.gov/centers/eros/science/annual-nlcd-fractional-impervious-surface). One daytime view cannot establish a person’s exposure over a shift.
+- **Tools and type:** the Portfolio project includes the [sciposter extension](https://github.com/chrischizinski/quarto-sciposter) and its license. This website serves Source Sans Pro locally under the [SIL Open Font License](../assets/source-sans-pro-license.txt).

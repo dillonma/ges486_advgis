@@ -5,7 +5,7 @@ subtitle: "Lab 5 · Three maps of the same Baltimore housing estimates"
 
 **Due {{< var labfive >}} at 11:59 p.m. Eastern** · 3 lab points · Submit through Blackboard.
 
-[Housing project if needed](../../downloads/Housing.zip){.primary-action} [Lecture slides (.pptx)](../../slides/05-which-classification.pptx){.next-action}
+[Housing project if needed](../../downloads/Housing.zip){.primary-action} [Reading for Lab 5](../../readings/index.qmd#lab5){.next-action}
 
 A field team will send extra canvassers only to tracts in the darkest class. Tract 203 has a renter share just under 80%. Predict what happens if the lower edge of the darkest class shifts to 75%. What changed for residents?
 
@@ -33,6 +33,18 @@ Uncomment `cuts` in the notebook and print `do.call(rbind, cuts)`. If you prefer
 
 ## Test the edges · 15 minutes
 
+**First function:** put one repeatable decision inside braces. In the Console try this smaller example, then change the threshold. The last expression supplies the result. The function only uses the values you pass in.
+
+```r
+eligible <- function(x, threshold) {
+  stopifnot(length(threshold) == 1L, is.finite(threshold))
+  x >= threshold
+}
+eligible(c(74, 75, 80, NA), 75)
+```
+
+Which values changed, and which stayed unknown? Your `band()` function will return class numbers instead of yes or no. Use `length(b)`, `all(is.finite(b))` and `all(diff(b) > 0)` to check the breaks before running the classification.
+
 Use [cut](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html) to write `band(x, b)`. Check six finite, strictly increasing boundaries from 0 to 100. Reject out-of-range nonmissing values. Inside the function use:
 
 ```r
@@ -42,6 +54,8 @@ cut(x, breaks = b, labels = FALSE, right = FALSE, include.lowest = TRUE)
 Run the supplied `probe` through the equal and parity rules. Exactly 45 enters the middle parity band, 55 enters the next, 100 belongs to class 5 and an undefined share stays missing. Test two identical values on a break and one deliberately repeated boundary in the Console. Do not leave a failing command in the render. If empirical breaks coincide, reconsider the class count instead of splitting ties arbitrarily.
 
 Use `lapply(cuts, function(b) band(p, b))` to build `classes`. For each method count `table(factor(v, levels = 1:5), useNA = "always")`, where `v` is one vector of assignments. Each column should sum to 199, including the undefined category.
+
+**Read the list one method at a time.** `cuts[[1]]` is the first vector of breaks. `lapply()` repeats the same function for each vector and keeps the names. Check `identical(classes[[1]], band(p, cuts[[1]]))` before making the maps. Use `na.rm = TRUE` when counting switches, but report the undefined share separately.
 
 ## Hold the map still · 15 minutes
 

@@ -76,7 +76,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
@@ -139,12 +138,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Syllabus</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../../schedule/index.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../readings/index.html"> 
+<span class="menu-text">Readings</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../labs/index.html"> 
-<span class="menu-text">Labs &amp; slides</span></a>
+<span class="menu-text">Labs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../project/index.html"> 
 <span class="menu-text">Research poster</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources/index.html"> 
+<span class="menu-text">Data &amp; guides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -195,17 +206,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Due Friday, January 29</strong> · 3 lab points · Submit through Blackboard.</p>
-<p><a href="../../downloads/Portfolio.zip" class="primary-action">Download Portfolio.zip</a> <a href="../../slides/01-thinking-geographically.pptx" class="next-action">Lecture slides (.pptx)</a></p>
+<p><strong>Due Friday, January 29 at 11:59 p.m. Eastern</strong> · 3 lab points · Submit through Blackboard.</p>
+<p><a href="../../downloads/Portfolio.zip" class="primary-action">Download Portfolio.zip</a> <a href="../../readings/index.html#lab1" class="next-action">Reading for Lab 1</a></p>
 <p>Maybe you know a block well enough to notice when a building is missing from a map. What if the map includes the footprint, but the database lacks its height? Start with a simple table. You’ll come back to the buildings in <a href="../../labs/vertical-city/index.html">Lab 6</a>.</p>
 <section id="before-class" class="level2">
-<h2 class="anchored" data-anchor-id="before-class">Before class</h2>
+<h2 data-anchor-id="before-class">Before class</h2>
 <p>Install <a href="https://cran.r-project.org/">R</a> first, then <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a> and <a href="https://quarto.org/docs/get-started/">Quarto</a>. On a lab computer, check what is already installed. In the RStudio Console, run the following once if these packages are missing. Do not put installation commands inside your notebook.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Next week’s <a href="../../labs/lab02/index.html">Lab 2</a> includes the Census data. Request a <a href="https://api.census.gov/data/key_signup.html">Census API key</a> privately only if you plan to try the optional live query. Never put it in your notebook, ZIP, screenshot or public repository.</p>
 </section>
 <section id="open-the-project-10-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="open-the-project-10-minutes">Open the project · 10 minutes</h2>
+<h2 data-anchor-id="open-the-project-10-minutes">Open the project · 10 minutes</h2>
 <ol type="1">
 <li>Download and extract the entire ZIP. Move <strong>Portfolio</strong> somewhere you can find it next week.</li>
 <li>Open <code>Portfolio.Rproj</code>. The project name should appear in the upper right. Open <code>lab01.qmd</code> from the Files pane. Choose Source if you want your screen to match the example.</li>
@@ -219,7 +230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="read-the-three-rows-20-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="read-the-three-rows-20-minutes">Read the three rows · 20 minutes</h2>
+<h2 data-anchor-id="read-the-three-rows-20-minutes">Read the three rows · 20 minutes</h2>
 <p>Open <code>data/README.md</code>. Tell a partner what a row counts. Run the first chunk with the small green triangle, then the next chunk. The <code>&lt;-</code> operator stores a result. The <code>$</code> operator selects one column. The Console is a place to experiment. Save the commands that matter in your notebook.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>windows <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/windows.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>windows<span class="sc">$</span>footprints</span>
@@ -234,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Your turn.</strong> Replace <code>NA_real_</code> in the last chunk with a calculation using the two relevant columns. Compute a percentage for each row, not one percentage for the entire table. Check that your results lie between 0 and 100. Compare two windows using both counts and shares. Would a blank entry tell you whether anyone lives there?</p>
 </section>
 <section id="render-and-break-something-15-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="render-and-break-something-15-minutes">Render and break something · 15 minutes</h2>
+<h2 data-anchor-id="render-and-break-something-15-minutes">Render and break something · 15 minutes</h2>
 <ol type="1">
 <li>Replace the author and write your interpretation. Save. Use <strong>Render</strong> to produce <code>lab01.html</code>. Open it outside RStudio.</li>
 <li>Change the input path from <code>windows.csv</code> to <code>window.csv</code> and render again. Read the first useful error with a partner. Restore the correct path.</li>
@@ -243,12 +254,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="https://quarto.org/docs/get-started/hello/rstudio.html">Quarto’s RStudio tutorial</a> and <a href="https://docs.posit.co/ide/user/ide/guide/code/projects.html">Posit’s project guide</a> show these controls.</p>
 </section>
 <section id="give-your-poster-a-question-25-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="give-your-poster-a-question-25-minutes">Give your poster a question · 25 minutes</h2>
+<h2 data-anchor-id="give-your-poster-a-question-25-minutes">Give your poster a question · 25 minutes</h2>
 <p>Open <code>poster.qmd</code>. Replace the title and author, then write a paragraph under <strong>Why this place?</strong> Name a social or environmental process, a spatial comparison, and someone who might use or challenge your result. Change one more section to name a source and something it cannot tell you. Leave the other prompts intact.</p>
 <p>Render the poster. Check for <strong>one landscape PDF page, 40 × 30 inches</strong>. The starter includes the <a href="https://github.com/chrischizinski/quarto-sciposter">sciposter extension</a>. If the format is missing, restore the entire <code>_extensions</code> folder before trying again. Do not install a different template.</p>
+<p><strong>Reading response, scored separately:</strong> use <a href="../../readings/index.html#lab1">this week’s reading</a> to question one choice in your comparison. Name a particular passage and show how it changes the way you describe the gray footprints.</p>
 </section>
 <section id="submit-5-minutes" class="level2">
-<h2 class="anchored" data-anchor-id="submit-5-minutes">Submit · 5 minutes</h2>
+<h2 data-anchor-id="submit-5-minutes">Submit · 5 minutes</h2>
 <p>Zip the project folder with both source files, data, extension, rendered HTML and poster PDF. Include your short response to this week’s reading in the notebook. Keep your editable copy for the <a href="../../project/index.html">next milestone</a>.</p>
 <ul>
 <li><strong>1 point:</strong> the notebook renders in a fresh session using a relative path.</li>
@@ -263,13 +275,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -773,8 +778,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="../../syllabus/index.html#calendar">
-<p>Schedule</p>
+    <a class="nav-link" href="../../schedule/index.html#due-dates">
+<p>Due dates</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../labs/index.html#lab-rubric">
+<p>Lab rubric</p>
 </a>
   </li>  
     <li class="nav-item">
@@ -786,6 +796,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
+<script>
+for (const table of document.querySelectorAll("main table.table")) {
+  const labels = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+  for (const row of table.querySelectorAll("tbody tr"))
+    [...row.cells].forEach((cell,i) => cell.dataset.heading = labels[i] || "");
+}
+</script>
 
 
 
