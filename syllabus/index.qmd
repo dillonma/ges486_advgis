@@ -1,13 +1,19 @@
 ---
-title: "Syllabus"
-subtitle: "Advanced Applications of Geographic Information Systems"
+title: "Syllabus: Advanced Applications of Geographic Information Systems"
+body-classes: course-syllabus
 ---
 
-[GES 486](https://umbc.edu/academics/courses/ges-486/) and [GES 687](https://umbc.edu/academics/courses/ges-687/) · **{{< var term >}}** · 3 credits · {{< var meeting >}} · {{< var room >}}
+**{{< var term >}} · UMBC · Geography and Environmental Systems · 3 credits**
 
-**Instructor:** {{< var instructor >}} (he/him) · [{{< var contact >}}](mailto:dillonm@umbc.edu)  
-**Office hours:** {{< var office >}}  
-**Preparation:** GES 486 requires a C or better in GES 386. Bring your desktop GIS skills. We’ll start R together.
+[Schedule and readings](../schedule/index.qmd) · [Grading](#grading) · [Labs and rubric](../labs/index.qmd#lab-rubric) · [Research poster and rubric](../project/index.qmd#assessment) · [Support](#expectations-and-support)
+
+| Course information | Details |
+|:--|:--|
+| Class | [GES 486](https://umbc.edu/academics/courses/ges-486/) and [GES 687](https://umbc.edu/academics/courses/ges-687/) meet {{< var meeting >}} Eastern, in person in **{{< var room >}}**. |
+| Instructor | Associate Professor {{< var instructor >}} (he/him, mah-moo-dee) · [{{< var contact >}}](mailto:dillonm@umbc.edu) |
+| Office | {{< var office >}} |
+| Required preparation | GES 486 requires a C or better in [GES 386](https://umbc.edu/academics/courses/ges-386/). Bring your desktop GIS skills. We’ll start R together. |
+| Course materials | Use the [schedule](../schedule/index.qmd) for dates, the [readings](../readings/index.qmd) for weekly assignments and [Blackboard](https://my3.my.umbc.edu/go/blackboard) for announcements, assigned chapters, submissions, feedback and grades. |
 
 ## What you will learn
 

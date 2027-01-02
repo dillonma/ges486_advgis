@@ -81,6 +81,7 @@ main figure img{border:1px solid var(--line)}
   .navbar .navbar-nav{gap:0}
   .table td:first-child{min-width:3.4rem}
   .table td,.table th{overflow-wrap:anywhere;padding:.5rem .35rem .6rem 0}
+  .course-syllabus main > .table:first-of-type :is(th,td):first-child{overflow-wrap:normal}
   .route p:last-child{margin-bottom:.4rem}
 }
 @media(max-width:600px) {
